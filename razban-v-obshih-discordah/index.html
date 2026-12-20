@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Обжалование наказаний — Atlantia RP</title>
 <meta name="description" content="Обжалование наказаний и заявки на разбан на проекте Atlantia RP.">
-<link rel="icon" href="/logo.png" type="image/png">
+<link rel="icon" href="/logoweb.ico" type="image/x-icon">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -23,15 +23,7 @@
   --green:#22c55e;
   --red:#ef4444;
   --gold:#f59e0b;
-  --purple:#a855f7;
-  --orange:#f97316;
-  --blue:#3b82f6;
-  --teal:#14b8a6;
-  --pink:#ec4899;
-  --sky:#38bdf8;
-  --gray:#64748b;
   --r:16px;
-  --r-sm:12px;
 }
 html{scroll-behavior:smooth}
 body{
@@ -62,10 +54,7 @@ input,textarea,select{font-family:inherit}
   height:72px;display:flex;align-items:center;gap:14px;
 }
 .logo{height:44px;display:flex;align-items:center;flex-shrink:0}
-.logo img{height:44px;width:auto;max-width:200px;object-fit:contain;display:block}
-.brand{display:flex;flex-direction:column;line-height:1.1}
-.brand-name{font-weight:800;font-size:15px;color:#fff}
-.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.logo img{height:44px;width:auto;max-width:220px;object-fit:contain;display:block}
 .header-spacer{flex:1}
 .h-btn{
   display:inline-flex;align-items:center;gap:7px;
@@ -101,7 +90,6 @@ input,textarea,select{font-family:inherit}
   background:linear-gradient(135deg,var(--cyan),var(--cyan2));
 }
 .user-chip .uname{font-weight:700;font-size:13px;color:#fff}
-.user-chip .role-badge{margin-top:2px}
 
 /* ROLE BADGES */
 .role-badge{
@@ -122,8 +110,6 @@ input,textarea,select{font-family:inherit}
 
 /* MAIN */
 .main{max-width:1200px;margin:0 auto;padding:36px 22px 70px}
-
-/* HERO */
 .hero{margin-bottom:28px}
 .hero-badge{
   display:inline-flex;align-items:center;gap:8px;
@@ -141,7 +127,6 @@ input,textarea,select{font-family:inherit}
 }
 .hero p{color:var(--dim);font-size:14.5px;max-width:720px}
 
-/* RULE */
 .rule-box{
   position:relative;display:flex;gap:14px;
   padding:18px 22px;border-radius:var(--r);
@@ -163,21 +148,13 @@ input,textarea,select{font-family:inherit}
 .rule-text{font-size:14px;font-weight:600;color:#fff}
 .rule-text b{color:#b7c3ff}
 
-/* GRID LAYOUT */
-.grid{
-  display:grid;grid-template-columns:1.15fr .85fr;
-  gap:24px;align-items:start;
-}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
 
-/* PANEL */
 .panel{
-  background:var(--card);
-  border:1px solid var(--border2);
-  border-radius:var(--r);
-  padding:22px;
-  backdrop-filter:blur(14px);
-  box-shadow:0 18px 50px rgba(0,0,0,.4);
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:22px;
+  backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);
   margin-bottom:22px;
 }
 .panel-title{
@@ -191,19 +168,15 @@ input,textarea,select{font-family:inherit}
 }
 .panel-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
 
-/* FORM */
 .f-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .f-row label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.2px}
 .f-row input,.f-row textarea,.f-row select{
   width:100%;padding:11px 13px;border-radius:11px;
-  border:1px solid var(--border);
-  background:rgba(8,16,30,.85);
-  color:var(--text);font-size:14px;
-  transition:.2s;
+  border:1px solid var(--border);background:rgba(8,16,30,.85);
+  color:var(--text);font-size:14px;transition:.2s;
 }
 .f-row input:focus,.f-row textarea:focus,.f-row select:focus{
-  outline:none;border-color:var(--cyan);
-  box-shadow:0 0 0 3px rgba(30,167,255,.15);
+  outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(30,167,255,.15);
 }
 .f-row textarea{min-height:96px;resize:vertical}
 .f-row select option{background:#0e1a2e;color:var(--text)}
@@ -212,177 +185,83 @@ input,textarea,select{font-family:inherit}
   padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;
   border:1px solid transparent;transition:.2s;
 }
-.btn-primary{
-  background:linear-gradient(135deg,var(--discord),var(--discord2));
-  color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35);
-}
+.btn-primary{background:linear-gradient(135deg,var(--discord),var(--discord2));color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35)}
 .btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn-cyan{
-  background:linear-gradient(135deg,var(--cyan),var(--cyan2));
-  color:#fff;box-shadow:0 8px 22px rgba(30,167,255,.32);
-}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff;box-shadow:0 8px 22px rgba(30,167,255,.32)}
 .btn-cyan:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
 .btn-green:hover{filter:brightness(1.1)}
 .btn-red{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff}
 .btn-red:hover{filter:brightness(1.1)}
-.btn-ghost{
-  background:rgba(16,32,56,.75);border-color:var(--border2);color:var(--text);
-}
+.btn-ghost{background:rgba(16,32,56,.75);border-color:var(--border2);color:var(--text)}
 .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
 .btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
 .btn-full{width:100%}
 
-/* REQUESTS LIST */
-.req-card{
-  background:rgba(8,16,30,.6);
-  border:1px solid var(--border);
-  border-radius:14px;padding:14px 16px;margin-bottom:12px;
-}
+.req-card{background:rgba(8,16,30,.6);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .req-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .req-author{font-weight:800;font-size:13px;color:#fff}
 .req-date{font-size:11px;color:var(--muted);margin-left:auto}
 .req-row{font-size:12.5px;color:var(--dim);margin-bottom:4px}
 .req-row b{color:var(--text)}
-.req-text{
-  margin-top:8px;padding:10px 12px;border-radius:10px;
-  background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.12);
-  font-size:12.5px;color:var(--dim);white-space:pre-wrap;
-}
-.req-verdict{
-  margin-top:8px;padding:9px 12px;border-radius:10px;
-  font-size:12.5px;font-weight:600;
-}
+.req-text{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.12);font-size:12.5px;color:var(--dim);white-space:pre-wrap}
+.req-verdict{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600}
 .req-verdict.approved{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#86efac}
 .req-verdict.rejected{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
-.status-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:3px 9px;border-radius:999px;
-  font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
-}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
 .status-pending{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
 .status-approved{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4)}
 .status-rejected{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
 
-/* INFO BLOCK */
-.info-block{
-  display:flex;gap:14px;padding:16px 18px;border-radius:14px;
-  background:rgba(30,167,255,.07);
-  border:1px solid rgba(30,167,255,.25);
-  margin-bottom:18px;font-size:13px;color:var(--dim);
-}
+.info-block{display:flex;gap:14px;padding:16px 18px;border-radius:14px;background:rgba(30,167,255,.07);border:1px solid rgba(30,167,255,.25);margin-bottom:18px;font-size:13px;color:var(--dim)}
 .info-block .ico{font-size:20px;flex-shrink:0}
 
-/* DISCORD CARDS */
-.dc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
-.dc-card{
-  display:flex;flex-direction:column;gap:10px;
-  padding:16px 16px 14px;border-radius:14px;
-  background:rgba(8,16,30,.65);
-  border:1px solid var(--border);
-  transition:.22s;
-}
+.dc-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
+.dc-card{display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border-radius:14px;background:rgba(8,16,30,.65);border:1px solid var(--border);transition:.22s}
 .dc-card:hover{border-color:rgba(88,101,242,.55);box-shadow:0 0 22px rgba(88,101,242,.18);transform:translateY(-2px)}
 .dc-card h4{font-size:13.5px;font-weight:800;color:#fff}
 .dc-card p{font-size:12px;color:var(--dim);flex:1}
-.dc-link{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 14px;border-radius:10px;
-  font-weight:700;font-size:12.5px;color:#fff;
-  background:linear-gradient(135deg,var(--discord),var(--discord2));
-  box-shadow:0 6px 18px rgba(88,101,242,.32);
-}
+.dc-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:#fff;background:linear-gradient(135deg,var(--discord),var(--discord2));box-shadow:0 6px 18px rgba(88,101,242,.32)}
 .dc-link.alt{background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
 
-/* MODAL */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:100;
-  background:rgba(0,0,0,.78);backdrop-filter:blur(7px);
-  display:none;align-items:center;justify-content:center;padding:20px;
-}
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.open{display:flex}
-.modal{
-  width:100%;max-width:460px;max-height:90vh;overflow:auto;
-  background:#0d182b;border:1px solid rgba(88,101,242,.35);
-  border-radius:18px;padding:26px;
-  box-shadow:0 30px 80px rgba(0,0,0,.75);
-}
+.modal{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#0d182b;border:1px solid rgba(88,101,242,.35);border-radius:18px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.75)}
 .modal.wide{max-width:900px}
 .modal h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px}
 .modal p.sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
-.modal .close{
-  float:right;width:32px;height:32px;border-radius:9px;
-  border:1px solid var(--border);background:rgba(16,32,56,.8);
-  color:var(--dim);font-size:16px;line-height:1;
-}
+.modal .close{float:right;width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:rgba(16,32,56,.8);color:var(--dim);font-size:16px;line-height:1}
 .modal .close:hover{border-color:var(--red);color:var(--red)}
 .modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
-/* TABS */
 .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap}
-.tab{
-  padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;
-  color:var(--dim);cursor:pointer;border:1px solid transparent;
-  background:transparent;transition:.2s;
-}
+.tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
 .tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
 .tab.active{color:#fff;background:rgba(88,101,242,.22);border-color:rgba(88,101,242,.45)}
 
-/* ADMIN USERS */
-.admin-user-row{
-  display:flex;align-items:center;gap:10px;
-  padding:10px 12px;border-radius:11px;
-  background:rgba(8,16,30,.6);border:1px solid var(--border);
-  margin-bottom:8px;flex-wrap:wrap;
-}
+.admin-user-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(8,16,30,.6);border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
 .admin-user-row .name{font-weight:700;font-size:13px;color:#fff}
-.admin-user-row select{
-  padding:7px 10px;border-radius:9px;
-  border:1px solid var(--border);background:#0e1a2e;color:var(--text);
-  font-size:12.5px;
-}
+.admin-user-row select{padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#0e1a2e;color:var(--text);font-size:12.5px}
 .admin-user-row .actions{margin-left:auto;display:flex;gap:6px}
 
-/* FILTERS */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filter-btn{
-  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;
-  border:1px solid var(--border);background:rgba(16,32,56,.7);color:var(--dim);
-  cursor:pointer;transition:.2s;
-}
+.filter-btn{padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--border);background:rgba(16,32,56,.7);color:var(--dim);cursor:pointer;transition:.2s}
 .filter-btn:hover{color:var(--text);border-color:var(--cyan)}
 .filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
 
-/* FOOTER */
 .footer{border-top:1px solid rgba(88,101,242,.18);background:rgba(5,9,18,.7);margin-top:20px}
-.footer-inner{
-  max-width:1200px;margin:0 auto;padding:22px;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);
-}
+.footer-inner{max-width:1200px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 .footer a{color:var(--dim);font-weight:600}
 .footer a:hover{color:var(--cyan)}
 
-/* TOAST */
-.toast{
-  position:fixed;bottom:24px;right:24px;z-index:200;
-  padding:12px 18px;border-radius:12px;
-  background:#0d182b;border:1px solid var(--cyan);
-  color:#fff;font-size:13px;font-weight:600;
-  box-shadow:0 12px 36px rgba(0,0,0,.6);
-  opacity:0;transform:translateY(10px);transition:.25s;
-  pointer-events:none;
-}
+.toast{position:fixed;bottom:24px;right:24px;z-index:200;padding:12px 18px;border-radius:12px;background:#0d182b;border:1px solid var(--cyan);color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{border-color:var(--red)}
 .toast.success{border-color:var(--green)}
 
-/* RESPONSIVE */
 @media(max-width:720px){
   .header-inner{height:64px;padding:0 14px;gap:8px}
   .logo,.logo img{height:36px}
-  .brand-name{font-size:13px}
-  .brand-sub{font-size:8.5px;letter-spacing:1.6px}
   .h-btn{padding:8px 11px;font-size:12px}
   .main{padding:24px 14px 50px}
   .hero h1{font-size:24px}
@@ -395,20 +274,14 @@ input,textarea,select{font-family:inherit}
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
   <div class="header-inner">
     <a href="/" class="logo"><img src="/logo.png" alt="Atlantia RP"></a>
-    <div class="brand">
-      <span class="brand-name">Atlantia</span>
-      <span class="brand-sub">RP</span>
-    </div>
     <div class="header-spacer"></div>
     <div id="authArea"></div>
   </div>
 </header>
 
-<!-- MAIN -->
 <main class="main">
 
   <section class="hero">
@@ -437,12 +310,10 @@ input,textarea,select{font-family:inherit}
   </div>
 
   <div class="grid">
-    <!-- LEFT: form + my requests -->
     <div>
       <div class="panel">
         <div class="panel-title">Подать заявку на разбан</div>
         <div class="panel-sub">Заполните форму. После отправки заявка появится в списке ниже со статусом «На рассмотрении».</div>
-        <div id="formNotice"></div>
         <form id="appealForm" style="display:none">
           <div class="f-row">
             <label>Ваш Discord (никнейм или ID)</label>
@@ -482,26 +353,15 @@ input,textarea,select{font-family:inherit}
       </div>
     </div>
 
-    <!-- RIGHT: discord cards -->
     <div>
       <div class="panel">
         <div class="panel-title">Официальные каналы</div>
         <div class="panel-sub">Дополнительные площадки для обжалования</div>
         <div class="dc-cards">
           <div class="dc-card">
-            <h4>💬 Общий Discord проекта</h4>
-            <p>Апелляции на блокировки в основном сервере и общих каналах</p>
-            <a href="#" class="dc-link" target="_blank" rel="noopener">🎧 Перейти в Discord</a>
-          </div>
-          <div class="dc-card">
-            <h4>🛒 Торговая площадка / Фракции</h4>
-            <p>Обжалование наказаний на торговой площадке и в дискордах фракций</p>
-            <a href="#" class="dc-link" target="_blank" rel="noopener">🎧 Перейти в Discord</a>
-          </div>
-          <div class="dc-card">
-            <h4>📋 Официальный форум</h4>
-            <p>Заявки на разбан игрового аккаунта и обжалование действий администрации</p>
-            <a href="#" class="dc-link alt" target="_blank" rel="noopener">🌐 Открыть форум</a>
+            <h4>📋 Официальный форум с правилами.</h4>
+            <p>Правила проекта, заявки на разбан игрового аккаунта и обжалование действий администрации</p>
+            <a href="https://atlantia-rp.github.io/" class="dc-link alt" target="_blank" rel="noopener">🌐 Открыть форум</a>
           </div>
         </div>
       </div>
@@ -519,7 +379,6 @@ input,textarea,select{font-family:inherit}
 
 </main>
 
-<!-- FOOTER -->
 <footer class="footer">
   <div class="footer-inner">
     <span>© 2026 Atlantia RP. Все права защищены.</span>
@@ -527,23 +386,21 @@ input,textarea,select{font-family:inherit}
   </div>
 </footer>
 
-<!-- MODAL BACKDROP -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal" id="modalBox"></div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
 /* ============================================================
-   ВАЖНО: Пароль супер-админа smokeswag по умолчанию: admin123
-   Измените его в SUPER_ADMIN_PASS ниже, если нужно.
+   СУПЕР-АДМИН: логин и пароль
+   Поменяй SUPER_ADMIN_PASS на свой пароль здесь:
    ============================================================ */
-(function(){
-  const SUPER_ADMIN_LOGIN = 'smokeswag';
-  const SUPER_ADMIN_PASS = 'GgSmokeswagGg170217Code';
+const SUPER_ADMIN_LOGIN = 'smokeswag';
+const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛЬ
 
+(function(){
   const ROLES = [
     {id:'leader', name:'Руководство', cls:'role-leader'},
     {id:'tech', name:'Технический Админ', cls:'role-tech'},
@@ -556,31 +413,30 @@ input,textarea,select{font-family:inherit}
   ];
   const ROLE_BY_ID = Object.fromEntries(ROLES.map(r=>[r.id,r]));
 
-  const LS_USERS = 'atlantia_razban_users';
-  const LS_REQS = 'atlantia_razban_requests';
-  const LS_SESSION = 'atlantia_razban_session';
+  const LS_USERS = 'atlantia_razban_users_v3';
+  const LS_REQS = 'atlantia_razban_requests_v3';
+  const LS_SESSION = 'atlantia_razban_session_v3';
 
   const DB = {
-    getUsers(){ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); },
+    getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); }catch(e){ return []; } },
     saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); },
-    getReqs(){ return JSON.parse(localStorage.getItem(LS_REQS) || '[]'); },
+    getReqs(){ try{ return JSON.parse(localStorage.getItem(LS_REQS) || '[]'); }catch(e){ return []; } },
     saveReqs(r){ localStorage.setItem(LS_REQS, JSON.stringify(r)); },
-    getSession(){ return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); },
+    getSession(){ try{ return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); }catch(e){ return null; } },
     saveSession(s){ localStorage.setItem(LS_SESSION, JSON.stringify(s)); },
     clearSession(){ localStorage.removeItem(LS_SESSION); }
   };
 
-  // Инициализация супер-админа
   function ensureSuperAdmin(){
     const users = DB.getUsers();
-    const idx = users.findIndex(u => u.login === SUPER_ADMIN_LOGIN);
-    if(idx === -1){
+    let u = users.find(x => x.login === SUPER_ADMIN_LOGIN);
+    if(!u){
       users.push({login: SUPER_ADMIN_LOGIN, password: SUPER_ADMIN_PASS, role:'leader'});
-      DB.saveUsers(users);
     } else {
-      users[idx].role = 'leader';
-      DB.saveUsers(users);
+      u.password = SUPER_ADMIN_PASS;
+      u.role = 'leader';
     }
+    DB.saveUsers(users);
   }
 
   function currentUser(){
@@ -612,7 +468,8 @@ input,textarea,select{font-family:inherit}
     return `<span class="status-badge ${cls}">${label}</span>`;
   }
 
-  // ---------- HEADER AUTH ----------
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
   function renderHeader(){
     const area = document.getElementById('authArea');
     const user = currentUser();
@@ -624,7 +481,7 @@ input,textarea,select{font-family:inherit}
           <div class="user-chip">
             <div class="ava">${user.login[0].toUpperCase()}</div>
             <div>
-              <div class="uname">${user.login}</div>
+              <div class="uname">${esc(user.login)}</div>
               <div class="role-badge ${ROLE_BY_ID[user.role].cls}">${ROLE_BY_ID[user.role].name}</div>
             </div>
           </div>
@@ -638,46 +495,29 @@ input,textarea,select{font-family:inherit}
         renderMyRequests();
         toast('Вы вышли из аккаунта');
       };
-      if(canAdmin){
-        document.getElementById('adminBtn').onclick = openAdminPanel;
-      }
+      if(canAdmin) document.getElementById('adminBtn').onclick = openAdminPanel;
     } else {
-      area.innerHTML = `
-        <button class="h-btn primary" id="openAuthBtn">Войти / Профиль</button>
-      `;
+      area.innerHTML = `<button class="h-btn primary" id="openAuthBtn">Войти / Профиль</button>`;
       document.getElementById('openAuthBtn').onclick = () => openAuthModal('login');
     }
   }
 
-  // ---------- FORM STATE ----------
   function renderFormState(){
     const user = currentUser();
     const form = document.getElementById('appealForm');
     const locked = document.getElementById('formLocked');
-    if(user){
-      form.style.display = 'block';
-      locked.style.display = 'none';
-    } else {
-      form.style.display = 'none';
-      locked.style.display = 'block';
-    }
+    if(user){ form.style.display='block'; locked.style.display='none'; }
+    else { form.style.display='none'; locked.style.display='block'; }
   }
 
   document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
 
-  // ---------- MY REQUESTS ----------
   function renderMyRequests(){
     const el = document.getElementById('myRequests');
     const user = currentUser();
-    if(!user){
-      el.innerHTML = '<div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div>';
-      return;
-    }
+    if(!user){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div>'; return; }
     const reqs = DB.getReqs().filter(r => r.author === user.login).sort((a,b)=>b.id-a.id);
-    if(!reqs.length){
-      el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>';
-      return;
-    }
+    if(!reqs.length){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>'; return; }
     el.innerHTML = reqs.map(r => renderReqCard(r, false)).join('');
   }
 
@@ -687,11 +527,9 @@ input,textarea,select{font-family:inherit}
     ` : r.status === 'rejected' ? `
       <div class="req-verdict rejected">❌ Заявка отклонена${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
     ` : '';
-
     const resolved = r.resolvedBy ? `
       <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole)}</div>
     ` : '';
-
     const adminForm = adminMode && r.status === 'pending' ? `
       <div style="margin-top:10px">
         <div class="f-row">
@@ -704,7 +542,6 @@ input,textarea,select{font-family:inherit}
         </div>
       </div>
     ` : '';
-
     return `
       <div class="req-card">
         <div class="req-head">
@@ -724,9 +561,6 @@ input,textarea,select{font-family:inherit}
     `;
   }
 
-  function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-  // ---------- SUBMIT FORM ----------
   document.getElementById('appealForm').addEventListener('submit', e => {
     e.preventDefault();
     const user = currentUser();
@@ -737,7 +571,6 @@ input,textarea,select{font-family:inherit}
     const screenshot = document.getElementById('fShot').value.trim();
     const description = document.getElementById('fDesc').value.trim();
     if(!discord || !description){ toast('Заполните обязательные поля', 'error'); return; }
-
     const reqs = DB.getReqs();
     const id = reqs.length ? Math.max(...reqs.map(r=>r.id)) + 1 : 1;
     reqs.push({
@@ -751,7 +584,6 @@ input,textarea,select{font-family:inherit}
     toast('Заявка отправлена на рассмотрение', 'success');
   });
 
-  // ---------- AUTH MODAL ----------
   function openAuthModal(mode){
     const backdrop = document.getElementById('modalBackdrop');
     const box = document.getElementById('modalBox');
@@ -825,7 +657,6 @@ input,textarea,select{font-family:inherit}
     backdrop.classList.add('open');
   }
 
-  // ---------- ADMIN PANEL ----------
   function openAdminPanel(){
     const user = currentUser();
     if(!user || !['leader','tech'].includes(user.role)) return;
@@ -844,7 +675,6 @@ input,textarea,select{font-family:inherit}
     `;
     document.getElementById('mClose').onclick = () => { backdrop.classList.remove('open'); box.classList.remove('wide'); };
     backdrop.classList.add('open');
-
     const tabs = box.querySelectorAll('.tab');
     tabs.forEach(t => t.onclick = () => {
       tabs.forEach(x=>x.classList.remove('active'));
@@ -861,9 +691,9 @@ input,textarea,select{font-family:inherit}
     const users = DB.getUsers();
     cont.innerHTML = `
       <div class="panel" style="margin-bottom:14px">
-        <div class="panel-title" style="font-size:14px">Выдать роль по нику</div>
+        <div class="panel-title" style="font-size:14px">Выдать роль по логину</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <input id="grantLogin" type="text" placeholder="Никнейм" style="flex:1;min-width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text)">
+          <input id="grantLogin" type="text" placeholder="Логин игрока" style="flex:1;min-width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text)">
           <select id="grantRole" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0e1a2e;color:var(--text)">
             ${ROLES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}
           </select>
@@ -881,13 +711,13 @@ input,textarea,select{font-family:inherit}
       const role = document.getElementById('grantRole').value;
       const err = document.getElementById('grantErr');
       err.textContent = '';
-      if(login.length < 2){ err.textContent = 'Введите никнейм'; return; }
+      if(login.length < 2){ err.textContent = 'Введите логин'; return; }
       const list = DB.getUsers();
       let u = list.find(x => x.login === login);
       if(!u){
         list.push({login, password:'', role});
         DB.saveUsers(list);
-        toast('Пользователь создан с ролью ' + ROLE_BY_ID[role].name, 'success');
+        toast('Логин создан с ролью ' + ROLE_BY_ID[role].name, 'success');
       } else {
         if(u.login === SUPER_ADMIN_LOGIN){ err.textContent = 'Нельзя изменить роль супер-админа'; return; }
         u.role = role;
@@ -900,7 +730,7 @@ input,textarea,select{font-family:inherit}
     const listEl = document.getElementById('userList');
     listEl.innerHTML = users.map(u => `
       <div class="admin-user-row">
-        <div class="ava" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff">${u.login[0].toUpperCase()}</div>
+        <div class="ava" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff">${esc(u.login[0].toUpperCase())}</div>
         <span class="name">${esc(u.login)}</span>
         ${roleBadge(u.role)}
         <div class="actions">
@@ -967,13 +797,11 @@ input,textarea,select{font-family:inherit}
     toast(status === 'approved' ? 'Разбан одобрен' : 'Заявка отклонена', status === 'approved' ? 'success' : 'error');
   }
 
-  // ---------- INIT ----------
   ensureSuperAdmin();
   renderHeader();
   renderFormState();
   renderMyRequests();
 
-  // close modal on backdrop
   document.getElementById('modalBackdrop').addEventListener('click', e => {
     if(e.target.id === 'modalBackdrop'){
       e.target.classList.remove('open');
