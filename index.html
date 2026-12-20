@@ -1,452 +1,701 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atlantia RP — Правила проекта</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlantia RP — Правила</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#040912;
+  --card:rgba(14,26,46,.72);
+  --border:rgba(30,167,255,.18);
+  --accent:#1ea7ff;
+  --accent2:#0b6fff;
+  --glow:rgba(30,167,255,.35);
+  --text:#e8f2ff;
+  --dim:#8aa6c8;
+  --muted:#5a7599;
+  --badge:#ff2e7e;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 15% -5%,rgba(30,167,255,.18),transparent 60%),
+    radial-gradient(700px 500px at 90% 10%,rgba(11,111,255,.14),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Inter',Arial,Helvetica,sans-serif;
+  font-size:14px;line-height:1.55;min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea{font-family:inherit}
+
+/* TOPBAR */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(4,9,18,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1320px;margin:0 auto;padding:0 24px;
+  height:68px;display:flex;align-items:center;gap:28px;
+}
+.brand-logo{
+  height:44px;
+  display:flex;
+  align-items:center;
+}
+.brand-logo img{
+  height:44px;
+  width:auto;
+  max-width:220px;
+  object-fit:contain;
+  display:block;
+}
+.nav{display:flex;gap:6px;flex:1}
+.nav-link{
+  color:var(--dim);font-weight:600;font-size:13px;
+  text-transform:uppercase;letter-spacing:.8px;
+  padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;
+}
+.nav-link:hover{color:var(--text);background:rgba(30,167,255,.1)}
+.nav-link.active{color:var(--accent);background:rgba(30,167,255,.14);box-shadow:inset 0 0 0 1px rgba(30,167,255,.25)}
+.auth-area{display:flex;gap:8px;align-items:center}
+.btn{
+  padding:9px 16px;border-radius:10px;border:1px solid var(--border);
+  background:rgba(16,35,61,.7);color:var(--text);font-weight:600;font-size:13px;
+  transition:.2s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-color:transparent;color:#fff;
+}
+.btn-primary:hover{filter:brightness(1.12);color:#fff}
+.btn-danger{background:rgba(58,16,32,.7);border-color:rgba(122,30,58,.7);color:#ff9ec0}
+.btn-danger:hover{border-color:var(--badge);color:var(--badge);box-shadow:0 0 14px rgba(255,46,126,.3)}
+
+/* CONTAINER */
+.container{max-width:1320px;margin:0 auto;padding:30px 24px 70px}
+
+/* ALERT */
+.alert{
+  display:flex;gap:14px;padding:16px 20px;
+  background:linear-gradient(90deg,rgba(30,167,255,.14),rgba(11,111,255,.04));
+  border:1px solid rgba(30,167,255,.3);
+  border-left:4px solid var(--accent);
+  border-radius:12px;margin-bottom:24px;font-size:13px;
+  backdrop-filter:blur(10px);
+}
+.alert-icon{font-size:18px;color:var(--accent)}
+.alert-text{color:var(--dim)}
+.alert-text strong{color:var(--text)}
+
+/* PAGE HEAD */
+.page-head{margin-bottom:26px}
+.page-head h1{
+  font-size:30px;font-weight:800;letter-spacing:-.6px;margin-bottom:8px;
+  background:linear-gradient(90deg,#fff,#8fd4ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.breadcrumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.breadcrumbs .active{color:var(--accent)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+
+/* RULES BLOCK */
+.rules-block{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+.rules-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:17px 22px;
+  background:linear-gradient(90deg,rgba(30,167,255,.2),rgba(11,111,255,.05));
+  border-bottom:1px solid var(--border);
+  font-weight:700;font-size:15px;color:#fff;
+}
+.rules-header-title{display:flex;align-items:center;gap:10px}
+.rules-icon{font-size:17px}
+
+.rules-list{display:flex;flex-direction:column}
+.rule-item{
+  display:grid;grid-template-columns:44px 1fr auto auto;
+  align-items:center;gap:16px;padding:16px 22px;
+  border-bottom:1px solid rgba(28,51,88,.5);
+  cursor:pointer;transition:.18s;
+}
+.rule-item:last-child{border-bottom:none}
+.rule-item:hover{
+  background:linear-gradient(90deg,rgba(30,167,255,.1),transparent);
+}
+.rule-item:hover .rule-title{color:var(--accent)}
+.rule-icon{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(30,167,255,.12);border:1px solid rgba(30,167,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.rule-title{
+  font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:3px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;transition:.2s;
+}
+.badge{
+  background:var(--badge);color:#fff;font-size:9px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;
+  border-radius:5px;box-shadow:0 0 10px rgba(255,46,126,.45);
+}
+.rule-desc{font-size:12px;color:var(--muted)}
+.rule-stats{display:flex;gap:22px;text-align:center}
+.rule-stats>div{display:flex;flex-direction:column}
+.stat-num{font-weight:700;font-size:13.5px;color:var(--text)}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.rule-last{display:flex;align-items:center;gap:10px;min-width:170px}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;color:#fff;flex-shrink:0;
+  box-shadow:0 0 12px var(--glow);
+}
+.avatar.small{width:30px;height:30px;font-size:12px}
+.last-title{
+  font-size:12.5px;font-weight:600;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;
+}
+.last-meta{font-size:11px;color:var(--muted)}
+@media(max-width:900px){
+  .rule-item{grid-template-columns:44px 1fr}
+  .rule-stats,.rule-last{display:none}
+}
+
+/* WIKI */
+.wiki-block{
+  display:flex;align-items:center;gap:16px;margin-top:22px;
+  padding:18px 22px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r);
+  backdrop-filter:blur(14px);transition:.2s;
+}
+.wiki-block:hover{border-color:var(--accent);box-shadow:0 0 26px rgba(30,167,255,.15)}
+.wiki-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(30,167,255,.12);border:1px solid rgba(30,167,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.wiki-title{font-weight:700;font-size:14px;margin-bottom:2px}
+.wiki-desc{font-size:12px;color:var(--muted)}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:20px}
+.side-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;backdrop-filter:blur(14px);
+}
+.side-header{
+  display:flex;align-items:center;gap:8px;padding:14px 18px;
+  background:rgba(30,167,255,.08);border-bottom:1px solid var(--border);
+  font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;
+}
+.side-list{display:flex;flex-direction:column}
+.side-item{
+  display:flex;gap:12px;padding:14px 18px;
+  border-bottom:1px solid rgba(28,51,88,.4);cursor:pointer;transition:.18s;
+}
+.side-item:last-child{border-bottom:none}
+.side-item:hover{background:rgba(30,167,255,.08)}
+.side-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
+.side-meta{font-size:11px;color:var(--muted)}
+.stats-list{padding:14px 18px;display:flex;flex-direction:column;gap:10px;font-size:12.5px}
+.stats-list>div{display:flex;justify-content:space-between;color:var(--dim)}
+.stats-list b{color:var(--accent);font-weight:700}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);background:rgba(4,9,18,.7)}
+.footer-inner{
+  max-width:1320px;margin:0 auto;padding:22px 24px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:12px;color:var(--muted);
+}
+
+/* MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:100;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:420px;background:#0e1a2e;
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+.modal h2{font-size:21px;margin-bottom:16px;color:#fff}
+.modal label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;margin-top:13px;font-weight:600}
+.modal input{
+  width:100%;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--border);background:#08111f;color:var(--text);
+  font-size:14px;transition:.2s;
+}
+.modal input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,167,255,.15)}
+.modal-actions{display:flex;gap:8px;margin-top:22px;justify-content:flex-end}
+.modal-error{color:#ff6b6b;font-size:12px;margin-top:8px;min-height:16px}
+
+/* FORUM */
+.forum-section{display:none}
+.forum-section.active{display:block}
+.post-form{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px;margin-bottom:22px;backdrop-filter:blur(14px);
+}
+.post-form h3{font-size:15px;margin-bottom:14px;color:#fff}
+.post-form input,.post-form textarea{
+  width:100%;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--border);background:#08111f;color:var(--text);
+  font-size:14px;margin-bottom:10px;transition:.2s;
+}
+.post-form input:focus,.post-form textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,167,255,.15);
+}
+.post-form textarea{min-height:90px;resize:vertical}
+.post{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:18px 22px;margin-bottom:14px;backdrop-filter:blur(14px);
+}
+.post-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.post-author{font-weight:700;font-size:13px}
+.post-date{font-size:11px;color:var(--muted);margin-left:auto}
+.post-title{font-weight:700;font-size:15px;margin-bottom:5px;color:var(--accent)}
+.post-body{font-size:13px;color:var(--dim);white-space:pre-wrap}
+.empty{color:var(--muted);font-size:13px;padding:24px;text-align:center}
+
+/* USER BADGE */
+.user-badge{
+  display:flex;align-items:center;gap:8px;padding:6px 12px;
+  border-radius:10px;background:rgba(16,35,61,.7);border:1px solid var(--border);
+  font-size:13px;font-weight:600;
+}
+
+/* RULE DETAIL VIEW */
+.rule-detail{display:none}
+.rule-detail.open{display:block}
+.rule-back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 16px;border-radius:10px;
+  border:1px solid var(--border);background:rgba(16,35,61,.7);
+  color:var(--text);font-weight:600;font-size:13px;margin-bottom:20px;
+  cursor:pointer;transition:.2s;
+}
+.rule-back:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.rule-content{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px;backdrop-filter:blur(14px);
+}
+.rule-content h2{
+  font-size:22px;margin-bottom:18px;color:#fff;
+  padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.rule-content h3{
+  font-size:16px;margin:22px 0 10px;color:var(--accent);
+}
+.rule-content p{
+  font-size:13.5px;color:var(--dim);margin-bottom:10px;line-height:1.65;
+}
+.rule-content .clause{
+  padding:12px 16px;border-left:3px solid var(--accent);
+  background:rgba(30,167,255,.06);border-radius:0 10px 10px 0;
+  margin-bottom:10px;font-size:13.5px;color:var(--text);
+}
+</style>
 </head>
 <body>
 
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-logo">A</div>
-        <div class="brand-text">
-          <span class="brand-name">Atlantia</span>
-          <span class="brand-sub">RP</span>
-        </div>
-      </div>
-      <nav class="nav">
-        <a href="#" class="nav-link active">Главная</a>
-        <a href="#" class="nav-link">Форум</a>
-        <a href="#" class="nav-link">Что нового</a>
-      </nav>
-      <div class="topbar-actions">
-        <button class="icon-btn" title="Уведомления">🔔</button>
-        <button class="icon-btn" title="Сообщения">✉️</button>
-        <button class="icon-btn" title="Профиль">👤</button>
-      </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-logo">
+      <img src="logo.png" alt="Atlantia RP">
     </div>
-  </header>
+    <nav class="nav">
+      <span class="nav-link active" data-page="home">Главная</span>
+      <span class="nav-link" data-page="forum">Форум</span>
+    </nav>
+    <div class="auth-area" id="authArea"></div>
+  </div>
+</header>
 
-  <!-- ОСНОВНОЙ КОНТЕНТ -->
-  <main class="container">
+<main class="container">
 
-    <!-- УВЕДОМЛЕНИЕ -->
+  <div id="page-home">
     <div class="alert">
       <span class="alert-icon">ℹ️</span>
       <div class="alert-text">
-        <strong>В данный момент ваша учетная запись ожидает подтверждения.</strong>
-        Письмо с подтверждением было отправлено на адрес <b>player@atlantia-rp.ru</b>.
-        <a href="#" class="alert-link">Отправить письмо с подтверждением еще раз</a>
+        <strong>Добро пожаловать на форум Atlantia RP.</strong>
+        Здесь вы найдёте правила проекта, обсуждения и новости.
       </div>
     </div>
 
-    <!-- ЗАГОЛОВОК -->
-    <div class="page-head">
-      <h1>Общие правила проекта</h1>
-      <div class="breadcrumbs">
-        <span>🏠</span> <span>›</span> <span>Форум</span> <span>›</span> <span class="active">Правила проекта Atlantia RP</span>
+    <div id="rulesListView">
+      <div class="page-head">
+        <h1>Общие правила проекта</h1>
+        <div class="breadcrumbs">
+          <span>🏠</span><span>›</span><span>Форум</span><span>›</span>
+          <span class="active">Правила проекта Atlantia RP</span>
+        </div>
       </div>
-    </div>
 
-    <!-- СЕТКА: САЙДБАР + КОНТЕНТ -->
-    <div class="layout">
-
-      <!-- ЛЕВЫЙ КОНТЕНТ -->
-      <div class="content">
-
-        <!-- БЛОК ПРАВИЛ -->
-        <div class="rules-block">
-          <div class="rules-header">
-            <div class="rules-header-title">
-              <span class="rules-icon">📜</span>
-              <span>Правила проекта Atlantia RP</span>
+      <div class="layout">
+        <div>
+          <div class="rules-block">
+            <div class="rules-header">
+              <div class="rules-header-title">
+                <span class="rules-icon">📜</span>
+                <span>Правила проекта Atlantia RP</span>
+              </div>
             </div>
-            <span class="collapse-icon">⌃</span>
+            <div class="rules-list" id="rulesList"></div>
           </div>
 
-          <div class="rules-list">
-
-            <!-- 1 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Общие правила проекта <span class="badge">Новое</span></div>
-                <div class="rule-desc">Основные положения, аккаунт, чаты, RP процесс</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">15</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">29</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила ограблений и ...</div>
-                  <div class="last-meta">28.11.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 2 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила ограблений и похищений</div>
-                <div class="rule-desc">Ограбления, похищения, выкупы, жертвы</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">3</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">6</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила криминальных ...</div>
-                  <div class="last-meta">28.11.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 3 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила захвата цехов / дилеров <span class="badge">Новое</span></div>
-                <div class="rule-desc">Захват цехов, дилеров, мероприятия</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">1</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">2</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила государственн...</div>
-                  <div class="last-meta">28.11.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 4 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила нападения / территории Форта-Занкудо <span class="badge">Новое</span></div>
-                <div class="rule-desc">Нападение на Форт-Занкудо, SANG, гос. структуры</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">40</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">68</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила нападения / о...</div>
-                  <div class="last-meta">10.12.2026 · noonehears</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 5 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила ограбления бизнесов</div>
-                <div class="rule-desc">Ограбление бизнесов, заложники, союзы</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">4</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">8</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила ограбления биз...</div>
-                  <div class="last-meta">12.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 6 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила перехвата поставок</div>
-                <div class="rule-desc">Поставки, перехваты, матовозки, безопасные часы</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">6</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">12</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила перехвата поставок</div>
-                  <div class="last-meta">14.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 7 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила проведения игровых захватов</div>
-                <div class="rule-desc">Террористические акты, захваты зданий, поездов</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">5</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">10</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила проведения игр...</div>
-                  <div class="last-meta">15.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 8 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Общие правила семейных организаций</div>
-                <div class="rule-desc">Семьи, союзы, войны, территории</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">7</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">14</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Общие правила семей...</div>
-                  <div class="last-meta">16.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 9 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила игровых зон</div>
-                <div class="rule-desc">Зеленые, красные зоны, ограничения</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">8</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">16</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила игровых зон</div>
-                  <div class="last-meta">17.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 10 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила для лидеров фракций</div>
-                <div class="rule-desc">Лидеры, заместители, обязанности</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">9</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">18</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила для лидеров фр...</div>
-                  <div class="last-meta">18.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 11 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила нападения / обороны острова Кайо-Перико</div>
-                <div class="rule-desc">Кайо-Перико, нападение, оборона</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">10</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">20</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила нападения / об...</div>
-                  <div class="last-meta">19.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 12 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила ограбления банков</div>
-                <div class="rule-desc">Ограбление банков, Fleeca, Pacific</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">11</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">22</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила ограбления банков</div>
-                  <div class="last-meta">20.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 13 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила военного положения</div>
-                <div class="rule-desc">Военное положение, ограничения</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">12</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">24</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила военного полож...</div>
-                  <div class="last-meta">21.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 14 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила форума</div>
-                <div class="rule-desc">Форум, общение, модерация</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">13</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">26</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила форума</div>
-                  <div class="last-meta">22.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
-            <!-- 15 -->
-            <a href="#" class="rule-item">
-              <div class="rule-icon">💬</div>
-              <div class="rule-info">
-                <div class="rule-title">Правила проверки на стороннее ПО</div>
-                <div class="rule-desc">Проверка ПК, читы, запрещенное ПО</div>
-              </div>
-              <div class="rule-stats">
-                <div><span class="stat-num">14</span><span class="stat-label">Темы</span></div>
-                <div><span class="stat-num">28</span><span class="stat-label">Сообщения</span></div>
-              </div>
-              <div class="rule-last">
-                <div class="avatar">A</div>
-                <div>
-                  <div class="last-title">Правила проверки на сто...</div>
-                  <div class="last-meta">23.12.2026 · appolo</div>
-                </div>
-              </div>
-            </a>
-
+          <div class="wiki-block">
+            <div class="wiki-icon">🔗</div>
+            <div>
+              <div class="wiki-title">Atlantia Вики</div>
+              <div class="wiki-desc">Здесь Вы можете найти любую информацию о проекте и его системах</div>
+            </div>
           </div>
         </div>
 
-        <!-- БЛОК ВИКИ -->
-        <div class="wiki-block">
-          <div class="wiki-icon">🔗</div>
-          <div class="wiki-text">
-            <div class="wiki-title">Atlantia Вики</div>
-            <div class="wiki-desc">Здесь Вы можете найти любую информацию о проекте и его системах</div>
+        <aside class="sidebar">
+          <div class="side-card">
+            <div class="side-header"><span>📄</span><span>Недавний контент</span></div>
+            <div class="side-list" id="recentContent">
+              <div class="empty">Пока нет записей</div>
+            </div>
           </div>
-        </div>
 
+          <div class="side-card">
+            <div class="side-header"><span>📊</span><span>Статистика форума</span></div>
+            <div class="stats-list" id="forumStats">
+              <div><span>Темы:</span><b>0</b></div>
+              <div><span>Сообщения:</span><b>0</b></div>
+              <div><span>Пользователи:</span><b>0</b></div>
+              <div><span>Новый пользователь:</span><b>—</b></div>
+            </div>
+          </div>
+        </aside>
       </div>
-
-      <!-- ПРАВЫЙ САЙДБАР -->
-      <aside class="sidebar">
-
-        <div class="side-card">
-          <div class="side-header">
-            <span>📄</span>
-            <span>Недавний контент</span>
-          </div>
-          <div class="side-list">
-            <a href="#" class="side-item">
-              <div class="avatar small">A</div>
-              <div>
-                <div class="side-title">Тема "Основные правила проекта"</div>
-                <div class="side-meta">appolo · 07.04.2020</div>
-                <div class="side-meta">Ответы: 1</div>
-              </div>
-            </a>
-            <a href="#" class="side-item">
-              <div class="avatar small">A</div>
-              <div>
-                <div class="side-title">Тема "Правила государственных организаций"</div>
-                <div class="side-meta">appolo · 13.04.2020</div>
-                <div class="side-meta">Ответы: 1</div>
-              </div>
-            </a>
-            <a href="#" class="side-item">
-              <div class="avatar small">A</div>
-              <div>
-                <div class="side-title">Тема "Правила ограблений и похищений"</div>
-                <div class="side-meta">appolo · 09.04.2020</div>
-                <div class="side-meta">Ответы: 1</div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="side-card">
-          <div class="side-header">
-            <span>📊</span>
-            <span>Статистика форума</span>
-          </div>
-          <div class="stats-list">
-            <div><span>Темы:</span><b>3 633 456</b></div>
-            <div><span>Сообщения:</span><b>10 588 835</b></div>
-            <div><span>Пользователи:</span><b>639 157</b></div>
-            <div><span>Новый пользователь:</span><b>Alexander_Zhmysehenko</b></div>
-          </div>
-        </div>
-
-      </aside>
-
     </div>
 
-  </main>
-
-  <!-- ФУТЕР -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>Community platform by XenForo® © 2010-2026 XenForo Ltd. | Style by ThemeHouse</span>
-      <span>Atlantia RP — Все права защищены</span>
+    <div class="rule-detail" id="ruleDetailView">
+      <button class="rule-back" id="ruleBack">← Назад к списку</button>
+      <div class="rule-content" id="ruleContent"></div>
     </div>
-  </footer>
+  </div>
+
+  <div id="page-forum" class="forum-section">
+    <div class="page-head">
+      <h1>Форум</h1>
+      <div class="breadcrumbs">
+        <span>🏠</span><span>›</span><span class="active">Форум</span>
+      </div>
+    </div>
+
+    <div class="post-form" id="postForm" style="display:none">
+      <h3>Создать тему</h3>
+      <input type="text" id="postTitle" placeholder="Заголовок темы">
+      <textarea id="postBody" placeholder="Текст сообщения..."></textarea>
+      <button class="btn btn-primary" id="postSubmit">Опубликовать</button>
+    </div>
+
+    <div id="forumPosts"></div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>Atlantia RP — Все права защищены</span>
+    <span>Форум</span>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<script>
+const DB = {
+  getUsers(){ return JSON.parse(localStorage.getItem('atlantia_users') || '[]'); },
+  saveUsers(u){ localStorage.setItem('atlantia_users', JSON.stringify(u)); },
+  getSession(){ return JSON.parse(localStorage.getItem('atlantia_session') || 'null'); },
+  saveSession(s){ localStorage.setItem('atlantia_session', JSON.stringify(s)); },
+  clearSession(){ localStorage.removeItem('atlantia_session'); },
+  getPosts(){ return JSON.parse(localStorage.getItem('atlantia_posts') || '[]'); },
+  savePosts(p){ localStorage.setItem('atlantia_posts', JSON.stringify(p)); }
+};
+
+const RULES = [
+  {id:'general',title:'Общие правила проекта',desc:'Основные положения, аккаунт, чаты, RP процесс',content:[{h:'1. Общее положение',items:['1.1 Первостепенная задача администрации — помощь игрокам.','1.2 Проект позиционирует себя как русскоязычный.','1.4 Виды наказаний: PermBan, HardBan, Ban, Demorgan, GunBan, Mute, Warn.']},{h:'2. Аккаунт и персонаж',items:['2.1 Максимальное количество аккаунтов — один.','2.2 Запрещено передавать аккаунт 3-м лицам.','2.4 Запрещена продажа / обмен игровых аккаунтов.']},{h:'5. Role Play процесс',items:['5.2 DM — убийство без IC причины.','5.3 DB — наезд на игрока транспортом.','5.4 NonRP — поведение, не соответствующее логике.','5.5 NLR — правила новой жизни.','5.6 PG — преувеличение возможностей персонажа.']}]},
+  {id:'robbery',title:'Правила ограблений и похищений',desc:'Ограбления, похищения, выкупы, жертвы',content:[{h:'1. Общее положение',items:['1.4 Запрещено похищать/грабить более 6 человек за раз.','1.5 Грабителей должно быть вдвое больше чем жертв.','1.7 Ограбления разрешены только членам криминальных организаций.']},{h:'2. Ограбления',items:['2.1 Ограбления разрешено совершать исключительно через функционал сервера.','2.3 Минимальное количество грабителей — 2 человека.']},{h:'3. Похищения',items:['3.1 Минимальное количество похитителей — 4.','3.3 Весь процесс похищения должен быть записан на видео.']}]},
+  {id:'capture',title:'Правила захвата цехов / дилеров',desc:'Захват цехов, дилеров, мероприятия',content:[{h:'1. Общее положение',items:['1.1 В мероприятии могут участвовать игроки состоящие в бандах / семьях.','1.3 На мероприятиях действуют все правила сервера.','1.4 Запрещено DB.']},{h:'3. Запрещено',items:['3.1 Запрещено использование тазера, heavy sniper, стяжек.','3.2 Запрещен любой багоюз.','3.5 Запрещено респавнить транспорт.']}]},
+  {id:'fort',title:'Правила нападения / территории Форта-Занкудо',desc:'Нападение на Форт-Занкудо, SANG, гос. структуры',content:[{h:'Общие правила',items:['1.1 График нападения определяется Главным администратором.','1.3 Запрещено использование heavy sniper, StunGun, стяжек.','1.5 Запрещено намеренно уничтожать вражескую матовозку.']},{h:'Правила для криминальных фракций',items:['4.1 Разрешен один IC союз.','4.2 Минимальное количество участников — 10 человек.','4.3 Максимальное количество участников — 80 человек.']}]},
+  {id:'business',title:'Правила ограбления бизнесов',desc:'Ограбление бизнесов, заложники, союзы',content:[{h:'1. Общее положение',items:['1.1 Ограбления бизнесов проводятся с 12:00 до 01:00.','1.3 Запрещено приезжать на ограбления без оружия.','1.4 Запрещено караулить грабителей на респаунах.']},{h:'2. Правила для криминальных организаций',items:['2.1 Минимальное количество участников — 2.','2.3 Разрешено нападать на бизнес в союзе.']}]},
+  {id:'supply',title:'Правила перехвата поставок',desc:'Поставки, перехваты, матовозки, безопасные часы',content:[{h:'Общее положение',items:['1.1 Поставка — любое передвижение матовозки.','1.4 В случае нападения игроки обязаны остановиться и начать перестрелку.','1.9 Неприкосновенные поставки для гос. структур с 15:00 до 16:00.']},{h:'Правила для криминальных фракций',items:['4.3 Нападать на колонну можно только путем перекрытия дороги, минимум 4 авто.','4.6 При нападении разрешен 1 IC союз.']}]},
+  {id:'terror',title:'Правила проведения игровых захватов',desc:'Террористические акты, захваты зданий, поездов',content:[{h:'Общее положение',items:['1.1 Инициатором теракта может быть только банда.','1.2 Теракты разрешено проводить не чаще одного раза в 3 дня.','1.5 Минимальное количество участников — 15.']},{h:'Правила для нападающей стороны',items:['2.2 Разрешено убивать заложника один раз в 7 минут.','2.9 Нападения разрешены с 17:00 до 22:00.']}]},
+  {id:'family',title:'Общие правила семейных организаций',desc:'Семьи, союзы, войны, территории',content:[{h:'Общее положение',items:['1.1 На участников семей распространяются все правила.','1.3 Запрещено сливать склад/баланс/имущество семьи.','1.4 Разрешено иметь 4 союза с другими семьями.']},{h:'Правила войны за семейную территорию',items:['2.1 Обычные квадраты захватываются в "свободном" формате.','2.3 На каптах каждый участник обязан вести видеозапись.']}]},
+  {id:'zones',title:'Правила игровых зон',desc:'Зеленые, красные зоны, ограничения',content:[{h:'Общее положение',items:['1.1 Зеленые зоны — территории, где запрещены криминальные действия.','1.2 В красных зонах разрешены криминальные действия.','1.4 Запрещено провоцировать игроков на нарушение правил в зеленых зонах.']}]},
+  {id:'leaders',title:'Правила для лидеров фракций',desc:'Лидеры, заместители, обязанности',content:[{h:'Общее положение',items:['1.1 Лидер несет полную ответственность за действия сотрудников.','1.2 Лидер обязан вести видеозапись всех мероприятий.','1.3 Запрещено бездействие лидера при нарушениях.']}]},
+  {id:'cayo',title:'Правила нападения / обороны острова Кайо-Перико',desc:'Кайо-Перико, нападение, оборона',content:[{h:'Общее положение',items:['1.1 Нападение на остров является IC мероприятием.','1.3 Запрещено использование heavy sniper, heavy sniper mk2.','1.6 От каждой организации требуется вести минимум 1 видеозапись.']}]},
+  {id:'banks',title:'Правила ограбления банков',desc:'Ограбление банков, Fleeca, Pacific',content:[{h:'Общее положение',items:['1.2 Минимальное количество участников — 4.','1.3 Запрещено использовать heavy sniper.','1.6 Весь процесс ограбления должен быть записан на видео.']}]},
+  {id:'martial',title:'Правила военного положения',desc:'Военное положение, ограничения',content:[{h:'Общее положение',items:['1.1 Военное положение вводится главным администратором.','1.3 Запрещено игнорировать требования военного положения.']}]},
+  {id:'forum',title:'Правила форума',desc:'Форум, общение, модерация',content:[{h:'Общее положение',items:['1.1 Форум является официальной площадкой проекта.','1.2 Запрещено оскорбление участников форума.','1.3 Запрещен спам, флуд, реклама сторонних ресурсов.']}]},
+  {id:'anticheat',title:'Правила проверки на стороннее ПО',desc:'Проверка ПК, читы, запрещенное ПО',content:[{h:'Общее положение',items:['1.1 Администрация имеет право проверить ПК подозрительного игрока.','1.2 Отказ от проверки воспринимается как наличие стороннего ПО.','1.3 Запрещено использование файлов/утилит для получения преимущества.']}]}
+];
+
+function renderRules(){
+  const el = document.getElementById('rulesList');
+  el.innerHTML = RULES.map(r => `
+    <div class="rule-item" data-id="${r.id}">
+      <div class="rule-icon">💬</div>
+      <div>
+        <div class="rule-title">${r.title}</div>
+        <div class="rule-desc">${r.desc}</div>
+      </div>
+      <div class="rule-stats">
+        <div><span class="stat-num">0</span><span class="stat-label">Темы</span></div>
+        <div><span class="stat-num">0</span><span class="stat-label">Сообщения</span></div>
+      </div>
+      <div class="rule-last">
+        <div class="avatar">A</div>
+        <div>
+          <div class="last-title">—</div>
+          <div class="last-meta">—</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  el.querySelectorAll('.rule-item').forEach(item => {
+    item.onclick = () => openRule(item.dataset.id);
+  });
+}
+
+function openRule(id){
+  const rule = RULES.find(r => r.id === id);
+  if(!rule) return;
+  document.getElementById('rulesListView').style.display = 'none';
+  document.getElementById('ruleDetailView').classList.add('open');
+
+  let html = `<h2>${rule.title}</h2>`;
+  rule.content.forEach(sec => {
+    html += `<h3>${sec.h}</h3>`;
+    sec.items.forEach(it => {
+      html += `<div class="clause">${it}</div>`;
+    });
+  });
+  document.getElementById('ruleContent').innerHTML = html;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('ruleBack').onclick = () => {
+  document.getElementById('ruleDetailView').classList.remove('open');
+  document.getElementById('rulesListView').style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+
+function renderStats(){
+  const users = DB.getUsers();
+  const posts = DB.getPosts();
+  const stats = document.getElementById('forumStats');
+  const lastUser = users.length ? users[users.length-1].login : '—';
+  stats.innerHTML = `
+    <div><span>Темы:</span><b>${posts.length}</b></div>
+    <div><span>Сообщения:</span><b>${posts.length}</b></div>
+    <div><span>Пользователи:</span><b>${users.length}</b></div>
+    <div><span>Новый пользователь:</span><b>${lastUser}</b></div>
+  `;
+}
+
+function renderRecent(){
+  const posts = DB.getPosts().slice(-3).reverse();
+  const el = document.getElementById('recentContent');
+  if(!posts.length){
+    el.innerHTML = '<div class="empty">Пока нет записей</div>';
+    return;
+  }
+  el.innerHTML = posts.map(p => `
+    <div class="side-item">
+      <div class="avatar small">${p.author[0].toUpperCase()}</div>
+      <div>
+        <div class="side-title">${p.title}</div>
+        <div class="side-meta">${p.author} · ${p.date}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderForum(){
+  const posts = DB.getPosts().slice().reverse();
+  const el = document.getElementById('forumPosts');
+  if(!posts.length){
+    el.innerHTML = '<div class="empty">Тем пока нет. Создайте первую!</div>';
+  } else {
+    el.innerHTML = posts.map(p => `
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar small">${p.author[0].toUpperCase()}</div>
+          <span class="post-author">${p.author}</span>
+          <span class="post-date">${p.date}</span>
+        </div>
+        <div class="post-title">${p.title}</div>
+        <div class="post-body">${p.body}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('postForm').style.display = DB.getSession() ? 'block' : 'none';
+}
+
+function renderAuth(){
+  const area = document.getElementById('authArea');
+  const session = DB.getSession();
+  if(session){
+    area.innerHTML = `
+      <div class="user-badge">
+        <div class="avatar small">${session.login[0].toUpperCase()}</div>
+        <span>${session.login}</span>
+      </div>
+      <button class="btn btn-danger" id="logoutBtn">Выйти</button>
+    `;
+    document.getElementById('logoutBtn').onclick = () => {
+      DB.clearSession();
+      renderAuth();
+      renderForum();
+    };
+  } else {
+    area.innerHTML = `
+      <button class="btn" id="loginBtn">Вход</button>
+      <button class="btn btn-primary" id="regBtn">Регистрация</button>
+    `;
+    document.getElementById('loginBtn').onclick = () => openModal('login');
+    document.getElementById('regBtn').onclick = () => openModal('register');
+  }
+}
+
+function openModal(type){
+  const backdrop = document.getElementById('modalBackdrop');
+  const box = document.getElementById('modalBox');
+  if(type === 'login'){
+    box.innerHTML = `
+      <h2>Вход</h2>
+      <label>Логин</label>
+      <input type="text" id="loginInput" placeholder="Ваш логин">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="Пароль">
+      <div class="modal-error" id="modalError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalSubmit">Войти</button>
+      </div>
+    `;
+    document.getElementById('modalSubmit').onclick = () => {
+      const login = document.getElementById('loginInput').value.trim();
+      const pass = document.getElementById('passInput').value;
+      const users = DB.getUsers();
+      const user = users.find(u => u.login === login && u.pass === pass);
+      if(!user){
+        document.getElementById('modalError').textContent = 'Неверный логин или пароль';
+        return;
+      }
+      DB.saveSession({login: user.login});
+      backdrop.classList.remove('open');
+      renderAuth();
+      renderForum();
+    };
+  } else {
+    box.innerHTML = `
+      <h2>Регистрация</h2>
+      <label>Логин</label>
+      <input type="text" id="loginInput" placeholder="Придумайте логин">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="Пароль">
+      <label>Повторите пароль</label>
+      <input type="password" id="passInput2" placeholder="Ещё раз">
+      <div class="modal-error" id="modalError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalSubmit">Создать</button>
+      </div>
+    `;
+    document.getElementById('modalSubmit').onclick = () => {
+      const login = document.getElementById('loginInput').value.trim();
+      const pass = document.getElementById('passInput').value;
+      const pass2 = document.getElementById('passInput2').value;
+      const err = document.getElementById('modalError');
+      if(login.length < 3){ err.textContent = 'Логин минимум 3 символа'; return; }
+      if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
+      if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
+      const users = DB.getUsers();
+      if(users.find(u => u.login === login)){ err.textContent = 'Логин занят'; return; }
+      users.push({login, pass});
+      DB.saveUsers(users);
+      DB.saveSession({login});
+      backdrop.classList.remove('open');
+      renderAuth();
+      renderStats();
+      renderForum();
+    };
+  }
+  document.getElementById('modalCancel').onclick = () => backdrop.classList.remove('open');
+  backdrop.classList.add('open');
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.onclick = () => {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    const page = link.dataset.page;
+    document.getElementById('page-home').style.display = page === 'home' ? 'block' : 'none';
+    document.getElementById('page-forum').style.display = page === 'forum' ? 'block' : 'none';
+    document.getElementById('page-forum').classList.toggle('active', page === 'forum');
+    if(page === 'forum') renderForum();
+  };
+});
+
+document.getElementById('postSubmit').onclick = () => {
+  const session = DB.getSession();
+  if(!session) return;
+  const title = document.getElementById('postTitle').value.trim();
+  const body = document.getElementById('postBody').value.trim();
+  if(!title || !body) return;
+  const posts = DB.getPosts();
+  posts.push({
+    title, body, author: session.login,
+    date: new Date().toLocaleString('ru-RU')
+  });
+  DB.savePosts(posts);
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postBody').value = '';
+  renderForum();
+  renderStats();
+  renderRecent();
+};
+
+document.getElementById('modalBackdrop').onclick = (e) => {
+  if(e.target.id === 'modalBackdrop') e.target.classList.remove('open');
+};
+
+renderRules();
+renderAuth();
+renderStats();
+renderRecent();
+renderForum();
+</script>
 
 </body>
 </html>
