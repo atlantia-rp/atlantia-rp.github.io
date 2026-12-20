@@ -43,62 +43,25 @@ button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
 
 /* HEADER */
-.header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(5,9,18,.85);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(88,101,242,.2);
-}
-.header-inner{
-  max-width:1200px;margin:0 auto;padding:0 22px;
-  height:72px;display:flex;align-items:center;gap:14px;
-}
+.header{position:sticky;top:0;z-index:50;background:rgba(5,9,18,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(88,101,242,.2)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 22px;height:72px;display:flex;align-items:center;gap:14px}
 .logo{height:44px;display:flex;align-items:center;flex-shrink:0}
 .logo img{height:44px;width:auto;max-width:220px;object-fit:contain;display:block}
 .header-spacer{flex:1}
-.h-btn{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:9px 15px;border-radius:11px;
-  border:1px solid var(--border2);
-  background:rgba(16,32,56,.75);
-  color:var(--text);font-weight:600;font-size:13px;
-  transition:.2s;white-space:nowrap;
-}
+.h-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:11px;border:1px solid var(--border2);background:rgba(16,32,56,.75);color:var(--text);font-weight:600;font-size:13px;transition:.2s;white-space:nowrap}
 .h-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(30,167,255,.25)}
-.h-btn.primary{
-  background:linear-gradient(135deg,var(--discord),var(--discord2));
-  border-color:transparent;color:#fff;
-}
+.h-btn.primary{background:linear-gradient(135deg,var(--discord),var(--discord2));border-color:transparent;color:#fff}
 .h-btn.primary:hover{filter:brightness(1.1);color:#fff;box-shadow:0 0 20px rgba(88,101,242,.4)}
-.h-btn.gold{
-  background:linear-gradient(135deg,#f59e0b,#d97706);
-  border-color:transparent;color:#fff;
-}
+.h-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:transparent;color:#fff}
 .h-btn.gold:hover{filter:brightness(1.1);color:#fff}
 
 /* USER CHIP */
-.user-chip{
-  display:flex;align-items:center;gap:10px;
-  padding:6px 12px 6px 6px;border-radius:12px;
-  background:rgba(16,32,56,.85);
-  border:1px solid var(--border2);
-}
-.user-chip .ava{
-  width:32px;height:32px;border-radius:9px;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:14px;color:#fff;
-  background:linear-gradient(135deg,var(--cyan),var(--cyan2));
-}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(16,32,56,.85);border:1px solid var(--border2)}
+.user-chip .ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
 .user-chip .uname{font-weight:700;font-size:13px;color:#fff}
 
 /* ROLE BADGES */
-.role-badge{
-  display:inline-flex;align-items:center;
-  padding:2px 8px;border-radius:999px;
-  font-size:10px;font-weight:800;letter-spacing:.3px;
-  text-transform:uppercase;line-height:1.5;
-  border:1px solid transparent;
-}
+.role-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;line-height:1.5;border:1px solid transparent}
 .role-leader{background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(245,158,11,.25));color:#fca5a5;border-color:rgba(245,158,11,.5)}
 .role-tech{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
 .role-chief{background:rgba(249,115,22,.2);color:#fdba74;border-color:rgba(249,115,22,.45)}
@@ -111,39 +74,14 @@ input,textarea,select{font-family:inherit}
 /* MAIN */
 .main{max-width:1200px;margin:0 auto;padding:36px 22px 70px}
 .hero{margin-bottom:28px}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:5px 13px;border-radius:999px;
-  background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);
-  color:#aab4ff;font-size:11.5px;font-weight:700;
-  letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px;
-}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);color:#aab4ff;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
 .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--discord);box-shadow:0 0 10px var(--discord)}
-.hero h1{
-  font-size:clamp(24px,3.6vw,36px);font-weight:900;
-  letter-spacing:-.7px;line-height:1.15;margin-bottom:10px;
-  background:linear-gradient(90deg,#fff 0%,#a9c6ff 55%,#67e8f9 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.7px;line-height:1.15;margin-bottom:10px;background:linear-gradient(90deg,#fff 0%,#a9c6ff 55%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--dim);font-size:14.5px;max-width:720px}
 
-.rule-box{
-  position:relative;display:flex;gap:14px;
-  padding:18px 22px;border-radius:var(--r);
-  background:linear-gradient(120deg,rgba(88,101,242,.18),rgba(30,167,255,.06));
-  border:1px solid rgba(88,101,242,.4);
-  box-shadow:0 14px 40px rgba(0,0,0,.35);
-  margin-bottom:26px;overflow:hidden;
-}
-.rule-box::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
-  background:linear-gradient(180deg,var(--discord),var(--cyan));
-}
-.rule-icon{
-  width:42px;height:42px;border-radius:12px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:19px;
-  background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.35);
-}
+.rule-box{position:relative;display:flex;gap:14px;padding:18px 22px;border-radius:var(--r);background:linear-gradient(120deg,rgba(88,101,242,.18),rgba(30,167,255,.06));border:1px solid rgba(88,101,242,.4);box-shadow:0 14px 40px rgba(0,0,0,.35);margin-bottom:26px;overflow:hidden}
+.rule-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--discord),var(--cyan))}
+.rule-icon{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.35)}
 .rule-label{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
 .rule-text{font-size:14px;font-weight:600;color:#fff}
 .rule-text b{color:#b7c3ff}
@@ -151,40 +89,19 @@ input,textarea,select{font-family:inherit}
 .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
 @media(max-width:980px){.grid{grid-template-columns:1fr}}
 
-.panel{
-  background:var(--card);border:1px solid var(--border2);
-  border-radius:var(--r);padding:22px;
-  backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);
-  margin-bottom:22px;
-}
-.panel-title{
-  display:flex;align-items:center;gap:10px;
-  font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;
-}
-.panel-title::before{
-  content:"";width:5px;height:18px;border-radius:3px;
-  background:linear-gradient(180deg,var(--discord),var(--cyan));
-  box-shadow:0 0 10px rgba(88,101,242,.5);
-}
+.panel{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:22px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);margin-bottom:22px}
+.panel-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:#fff;margin-bottom:6px}
+.panel-title::before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--discord),var(--cyan));box-shadow:0 0 10px rgba(88,101,242,.5)}
 .panel-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
 
 .f-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .f-row label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.2px}
-.f-row input,.f-row textarea,.f-row select{
-  width:100%;padding:11px 13px;border-radius:11px;
-  border:1px solid var(--border);background:rgba(8,16,30,.85);
-  color:var(--text);font-size:14px;transition:.2s;
-}
-.f-row input:focus,.f-row textarea:focus,.f-row select:focus{
-  outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(30,167,255,.15);
-}
+.f-row input,.f-row textarea,.f-row select{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(8,16,30,.85);color:var(--text);font-size:14px;transition:.2s}
+.f-row input:focus,.f-row textarea:focus,.f-row select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(30,167,255,.15)}
 .f-row textarea{min-height:96px;resize:vertical}
 .f-row select option{background:#0e1a2e;color:var(--text)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;
-  border:1px solid transparent;transition:.2s;
-}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;border:1px solid transparent;transition:.2s}
 .btn-primary{background:linear-gradient(135deg,var(--discord),var(--discord2));color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35)}
 .btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
 .btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff;box-shadow:0 8px 22px rgba(30,167,255,.32)}
@@ -249,6 +166,39 @@ input,textarea,select{font-family:inherit}
 .filter-btn:hover{color:var(--text);border-color:var(--cyan)}
 .filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
 
+/* CHAT */
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.15)}
+.chat-msg{display:flex;gap:10px;align-items:flex-start}
+.chat-ava{width:32px;height:32px;border-radius:9px;overflow:hidden;flex-shrink:0;background:rgba(30,167,255,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.chat-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-body{flex:1;min-width:0}
+.chat-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.chat-name{font-weight:800;font-size:12.5px;color:#fff}
+.chat-name.bot{color:#67e8f9}
+.chat-time{font-size:10.5px;color:var(--muted);margin-left:auto}
+.chat-text{font-size:13px;color:var(--dim);line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.chat-text b{color:#fff}
+.chat-msg.from-admin .chat-text{color:#cbd5e1}
+.chat-msg.from-bot .chat-text{color:#a5f3fc}
+.chat-input-row{display:flex;gap:8px;margin-top:10px}
+.chat-input-row input{flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:13px}
+.chat-input-row input:focus{outline:none;border-color:var(--cyan)}
+.chat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* QUICK REPLIES */
+.quick-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(88,101,242,.08);border:1px solid rgba(88,101,242,.25)}
+.quick-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#aab4ff;margin-bottom:8px}
+.quick-list{display:flex;flex-wrap:wrap;gap:6px}
+.quick-btn{padding:6px 11px;border-radius:9px;border:1px solid rgba(88,101,242,.4);background:rgba(16,32,56,.8);color:#dbe4ff;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.quick-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.quick-btn.add{border-style:dashed;color:#a5b4fc}
+.quick-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick-custom-item{display:inline-flex;align-items:center;gap:5px}
+.quick-custom-item .del{background:transparent;border:none;color:#f87171;font-weight:800;cursor:pointer;font-size:14px;padding:0 2px}
+.quick-input-row{display:flex;gap:6px;margin-top:8px}
+.quick-input-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:12.5px}
+.quick-input-row button{padding:7px 12px;border-radius:9px;border:1px solid var(--cyan);background:rgba(30,167,255,.15);color:var(--cyan);font-weight:700;font-size:12px;cursor:pointer}
+
 .footer{border-top:1px solid rgba(88,101,242,.18);background:rgba(5,9,18,.7);margin-top:20px}
 .footer-inner{max-width:1200px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 .footer a{color:var(--dim);font-weight:600}
@@ -269,6 +219,7 @@ input,textarea,select{font-family:inherit}
   .panel{padding:16px}
   .admin-user-row .actions{margin-left:0;width:100%}
   .modal{padding:20px}
+  .chat-input-row{flex-direction:column}
 }
 </style>
 </head>
@@ -305,7 +256,7 @@ input,textarea,select{font-family:inherit}
     <div>
       <b style="color:#fff">Кто рассматривает заявки:</b>
       представители <b style="color:#fca5a5">Руководства</b> и <b style="color:#d8b4fe">Технические Админы</b> проекта.
-      Решение фиксируется в заявке с указанием ника администратора и его роли.
+      После взятия заявки с вами свяжется администратор в чате.
     </div>
   </div>
 
@@ -348,7 +299,7 @@ input,textarea,select{font-family:inherit}
 
       <div class="panel">
         <div class="panel-title">Мои заявки</div>
-        <div class="panel-sub">Здесь отображаются все ваши обращения и их статус.</div>
+        <div class="panel-sub">Здесь отображаются все ваши обращения, чат с администратором и статус.</div>
         <div id="myRequests"><div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div></div>
       </div>
     </div>
@@ -416,6 +367,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   const LS_USERS = 'atlantia_razban_users_v3';
   const LS_REQS = 'atlantia_razban_requests_v3';
   const LS_SESSION = 'atlantia_razban_session_v3';
+  const LS_QUICK = 'atlantia_razban_quick_v1';
 
   const DB = {
     getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); }catch(e){ return []; } },
@@ -424,8 +376,18 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     saveReqs(r){ localStorage.setItem(LS_REQS, JSON.stringify(r)); },
     getSession(){ try{ return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); }catch(e){ return null; } },
     saveSession(s){ localStorage.setItem(LS_SESSION, JSON.stringify(s)); },
-    clearSession(){ localStorage.removeItem(LS_SESSION); }
+    clearSession(){ localStorage.removeItem(LS_SESSION); },
+    getQuickAll(){ try{ return JSON.parse(localStorage.getItem(LS_QUICK) || '{}'); }catch(e){ return {}; } },
+    saveQuickAll(o){ localStorage.setItem(LS_QUICK, JSON.stringify(o)); }
   };
+
+  const DEFAULT_QUICK = [
+    'Могу закрывать заявку?',
+    'Чем еще помочь?',
+    'Не заметил нарушения!',
+    'Игрок будет наказан!',
+    'Предоставьте доказательства!'
+  ];
 
   function ensureSuperAdmin(){
     const users = DB.getUsers();
@@ -470,6 +432,11 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
 
   function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+  function timeStr(iso){
+    try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; }
+  }
+
+  // ---------- HEADER ----------
   function renderHeader(){
     const area = document.getElementById('authArea');
     const user = currentUser();
@@ -512,55 +479,267 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
 
   document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
 
+  // ---------- MY REQUESTS ----------
   function renderMyRequests(){
     const el = document.getElementById('myRequests');
     const user = currentUser();
     if(!user){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div>'; return; }
     const reqs = DB.getReqs().filter(r => r.author === user.login).sort((a,b)=>b.id-a.id);
     if(!reqs.length){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>'; return; }
-    el.innerHTML = reqs.map(r => renderReqCard(r, false)).join('');
+    el.innerHTML = reqs.map(r => renderReqCard(r, 'player')).join('');
+    bindReqActions(el);
   }
 
-  function renderReqCard(r, adminMode){
+  // ---------- REQUEST CARD ----------
+  function botAvatar(){
+    return `<div class="chat-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
+  }
+  function userAvatar(name){
+    return `<div class="chat-ava">${esc((name||'?')[0].toUpperCase())}</div>`;
+  }
+
+  function renderChat(r, mode){
+    const msgs = r.chat || [];
+    if(!msgs.length) return '';
+    return `<div class="chat">${msgs.map(m => {
+      if(m.type === 'bot'){
+        return `<div class="chat-msg from-bot">
+          ${botAvatar()}
+          <div class="chat-body">
+            <div class="chat-meta">
+              <span class="chat-name bot">Atlantia Bot</span>
+              <span class="role-badge role-media" style="font-size:9px">Бот</span>
+              <span class="chat-time">${timeStr(m.date)}</span>
+            </div>
+            <div class="chat-text">${m.text}</div>
+          </div>
+        </div>`;
+      }
+      const isAdminMsg = m.author !== r.author;
+      const roleId = m.role || 'player';
+      const roleHtml = ROLE_BY_ID[roleId] ? roleBadge(roleId) : '';
+      return `<div class="chat-msg ${isAdminMsg ? 'from-admin' : ''}">
+        ${userAvatar(m.author)}
+        <div class="chat-body">
+          <div class="chat-meta">
+            <span class="chat-name">${esc(m.author)}</span>
+            ${roleHtml}
+            <span class="chat-time">${timeStr(m.date)}</span>
+          </div>
+          <div class="chat-text">${esc(m.text)}</div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  function renderReqCard(r, mode){
+    // mode: 'player' | 'admin'
     const verdict = r.status === 'approved' ? `
       <div class="req-verdict approved">✅ Разбан одобрен${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
     ` : r.status === 'rejected' ? `
       <div class="req-verdict rejected">❌ Заявка отклонена${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
     ` : '';
+
     const resolved = r.resolvedBy ? `
-      <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole)}</div>
+      <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole||'player')}</div>
     ` : '';
-    const adminForm = adminMode && r.status === 'pending' ? `
-      <div style="margin-top:10px">
-        <div class="f-row">
-          <label>Комментарий администратора (причина/вердикт)</label>
-          <textarea id="cmt_${r.id}" placeholder="Например: нарушение не подтверждено..." style="min-height:60px"></textarea>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
+
+    const assigned = r.assignedTo ? `
+      <div class="req-row" style="margin-top:4px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>
+    ` : '';
+
+    let actionBlock = '';
+    const user = currentUser();
+
+    if(mode === 'admin'){
+      if(r.status === 'pending' && !r.assignedTo){
+        actionBlock += `<div class="chat-actions"><button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button></div>`;
+      }
+      const isMine = r.assignedTo === (user ? user.login : '');
+      if(r.status === 'pending' && isMine){
+        actionBlock += renderAdminChatTools(r);
+      }
+      if(r.status === 'pending' && isMine){
+        actionBlock += `<div class="chat-actions">
           <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
           <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
-        </div>
-      </div>
-    ` : '';
+          <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
+        </div>`;
+      }
+    } else if(mode === 'player'){
+      const hasAdminReply = (r.chat||[]).some(m => m.author !== r.author && m.type !== 'bot');
+      if(r.status === 'pending' && hasAdminReply){
+        actionBlock += `<div class="chat-actions">
+          <button class="btn btn-green btn-sm" data-player-help="${r.id}">Мне помогли</button>
+          <button class="btn btn-red btn-sm" data-player-nohelp="${r.id}">Мне не помогли</button>
+        </div>`;
+      }
+    }
+
     return `
-      <div class="req-card">
+      <div class="req-card" data-req="${r.id}">
         <div class="req-head">
           <span class="req-author">${esc(r.author)}</span>
           ${statusBadge(r.status)}
-          <span class="req-date">${new Date(r.date).toLocaleString('ru-RU')}</span>
+          <span class="req-date">${timeStr(r.date)}</span>
         </div>
         <div class="req-row">Discord: <b>${esc(r.discord)}</b></div>
         <div class="req-row">Площадка: <b>${esc(r.platform)}</b></div>
         ${r.adminNick ? `<div class="req-row">Администратор: <b>${esc(r.adminNick)}</b></div>` : ''}
         ${r.screenshot ? `<div class="req-row">Скриншот: <a href="${esc(r.screenshot)}" target="_blank" rel="noopener" style="color:var(--cyan)">открыть</a></div>` : ''}
         <div class="req-text">${esc(r.description)}</div>
+        ${assigned}
         ${verdict}
         ${resolved}
-        ${adminForm}
+        ${renderChat(r, mode)}
+        ${actionBlock}
       </div>
     `;
   }
 
+  function renderAdminChatTools(r){
+    const user = currentUser();
+    if(!user) return '';
+    const all = DB.getQuickAll();
+    const custom = all[user.login] || [];
+    return `
+      <div class="quick-box">
+        <div class="quick-title">Заготовки</div>
+        <div class="quick-list">
+          ${DEFAULT_QUICK.map(q => `<button class="quick-btn" data-quick="${esc(q)}" data-reqid="${r.id}">${esc(q)}</button>`).join('')}
+        </div>
+        <div class="quick-title" style="margin-top:10px">Мои заготовки</div>
+        <div class="quick-custom-list">
+          ${custom.length ? custom.map((q, i) => `
+            <span class="quick-custom-item">
+              <button class="quick-btn" data-quick="${esc(q)}" data-reqid="${r.id}">${esc(q)}</button>
+              <button class="del" data-delquick="${i}" title="Удалить">×</button>
+            </span>
+          `).join('') : `<span style="font-size:11.5px;color:var(--muted)">Пока нет своих заготовок</span>`}
+        </div>
+        <div class="quick-input-row">
+          <input type="text" id="newQuick_${r.id}" placeholder="Добавить свою заготовку...">
+          <button data-addquick="${r.id}">Добавить</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ---------- BIND ACTIONS ----------
+  function bindReqActions(container){
+    container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
+    container.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(+b.dataset.approve, 'approved', 'admin'));
+    container.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(+b.dataset.reject, 'rejected', 'admin'));
+    container.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(+b.dataset.close, 'approved', 'admin'));
+    container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
+    container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
+    container.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendAdminMessage(+b.dataset.reqid, b.dataset.quick));
+    container.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(+b.dataset.addquick));
+    container.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
+  }
+
+  // ---------- ACTIONS ----------
+  function takeReq(id){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(r.assignedTo){ toast('Заявка уже взята', 'error'); return; }
+    r.assignedTo = user.login;
+    r.assignedRole = user.role;
+    r.chat = r.chat || [];
+    r.chat.push({
+      type:'bot',
+      text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} взял вашу заявку на <b>рассмотрение.</b>`,
+      date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    renderMyRequests();
+    toast('Заявка взята в работу', 'success');
+  }
+
+  function sendAdminMessage(id, text){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(r.assignedTo !== user.login){ toast('Сначала возьмите заявку', 'error'); return; }
+    r.chat = r.chat || [];
+    r.chat.push({
+      type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    renderMyRequests();
+    toast('Сообщение отправлено', 'success');
+  }
+
+  function addQuick(id){
+    const user = currentUser();
+    if(!user) return;
+    const input = document.getElementById('newQuick_' + id);
+    const val = input.value.trim();
+    if(!val) return;
+    const all = DB.getQuickAll();
+    all[user.login] = all[user.login] || [];
+    all[user.login].push(val);
+    DB.saveQuickAll(all);
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+  }
+
+  function delQuick(idx){
+    const user = currentUser();
+    if(!user) return;
+    const all = DB.getQuickAll();
+    if(all[user.login]){
+      all[user.login].splice(idx, 1);
+      DB.saveQuickAll(all);
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    }
+  }
+
+  function resolveReq(id, status, by){
+    const user = currentUser();
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(by === 'admin'){
+      if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+      if(r.assignedTo !== user.login){ toast('Сначала возьмите заявку', 'error'); return; }
+      r.resolvedBy = user.login;
+      r.resolvedRole = user.role;
+      r.status = status;
+      r.chat = r.chat || [];
+      r.chat.push({
+        type:'bot',
+        text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} ${status==='approved'?'<b>одобрил</b>':'<b>отклонил</b>'} вашу заявку.`,
+        date: new Date().toISOString()
+      });
+    } else {
+      if(!user || user.login !== r.author){ toast('Нет прав', 'error'); return; }
+      r.resolvedBy = user.login;
+      r.resolvedRole = 'player';
+      r.status = status;
+      r.chat = r.chat || [];
+      r.chat.push({
+        type:'msg', author: user.login, role: 'player',
+        text: status === 'approved' ? 'Мне помогли' : 'Мне не помогли',
+        date: new Date().toISOString()
+      });
+    }
+    DB.saveReqs(reqs);
+    if(document.getElementById('tabContent')){
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.f || 'all';
+      renderAdminRequests(activeFilter);
+    }
+    renderMyRequests();
+    toast(status === 'approved' ? 'Заявка закрыта: одобрено' : 'Заявка закрыта: отклонено', status === 'approved' ? 'success' : 'error');
+  }
+
+  // ---------- SUBMIT FORM ----------
   document.getElementById('appealForm').addEventListener('submit', e => {
     e.preventDefault();
     const user = currentUser();
@@ -576,6 +755,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     reqs.push({
       id, author:user.login, discord, platform, adminNick, screenshot,
       description, status:'pending', adminComment:'', resolvedBy:'', resolvedRole:'',
+      assignedTo:'', assignedRole:'', chat:[],
       date: new Date().toISOString()
     });
     DB.saveReqs(reqs);
@@ -584,9 +764,11 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     toast('Заявка отправлена на рассмотрение', 'success');
   });
 
+  // ---------- AUTH MODAL ----------
   function openAuthModal(mode){
     const backdrop = document.getElementById('modalBackdrop');
     const box = document.getElementById('modalBox');
+    box.classList.remove('wide');
     if(mode === 'login'){
       box.innerHTML = `
         <button class="close" id="mClose">✕</button>
@@ -657,6 +839,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     backdrop.classList.add('open');
   }
 
+  // ---------- ADMIN PANEL ----------
   function openAdminPanel(){
     const user = currentUser();
     if(!user || !['leader','tech'].includes(user.role)) return;
@@ -773,30 +956,12 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     if(!filtered.length){
       listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
     } else {
-      listEl.innerHTML = filtered.map(r => renderReqCard(r, true)).join('');
+      listEl.innerHTML = filtered.map(r => renderReqCard(r, 'admin')).join('');
+      bindReqActions(listEl);
     }
-    listEl.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(+b.dataset.approve, 'approved'));
-    listEl.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(+b.dataset.reject, 'rejected'));
   }
 
-  function resolveReq(id, status){
-    const user = currentUser();
-    if(!user || !['leader','tech'].includes(user.role)) return;
-    const cmtEl = document.getElementById('cmt_' + id);
-    const comment = cmtEl ? cmtEl.value.trim() : '';
-    const reqs = DB.getReqs();
-    const r = reqs.find(x => x.id === id);
-    if(!r) return;
-    r.status = status;
-    r.adminComment = comment;
-    r.resolvedBy = user.login;
-    r.resolvedRole = user.role;
-    DB.saveReqs(reqs);
-    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    renderMyRequests();
-    toast(status === 'approved' ? 'Разбан одобрен' : 'Заявка отклонена', status === 'approved' ? 'success' : 'error');
-  }
-
+  // ---------- INIT ----------
   ensureSuperAdmin();
   renderHeader();
   renderFormState();
