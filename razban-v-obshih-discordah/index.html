@@ -547,7 +547,9 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     }
 
     if(mode === 'admin'){
+      const canTake = r.status === 'pending' && !r.assignedTo;
       actionBlock += `<div class="chat-actions">
+        ${canTake ? `<button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button>` : ''}
         <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>`;
     }
@@ -577,6 +579,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
     container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
     container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+    container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
   }
 
   function deleteReq(id){
@@ -590,13 +593,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     if(!canDelete){ toast('Нет прав', 'error'); return; }
     reqs.splice(idx, 1);
     DB.saveReqs(reqs);
-    // обновляем всё
-    const chatOpen = document.querySelector('.chat-window.open');
-    if(chatOpen){
-      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    } else {
-      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    }
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
     renderMyRequests();
     toast('Заявка удалена', 'error');
   }
@@ -1012,7 +1009,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     } else {
       listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join('');
       bindReqActions(listEl);
-      listEl.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
     }
   }
 
