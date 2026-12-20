@@ -40,8 +40,10 @@ input,textarea,select{font-family:inherit}
 .h-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:transparent;color:#fff}
 .h-btn.gold:hover{filter:brightness(1.1);color:#fff}
 
-.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(16,32,56,.85);border:1px solid var(--border2)}
-.user-chip .ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(16,32,56,.85);border:1px solid var(--border2);cursor:pointer;transition:.2s}
+.user-chip:hover{border-color:var(--cyan)}
+.user-chip .ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2));overflow:hidden;flex-shrink:0}
+.user-chip .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .user-chip .uname{font-weight:700;font-size:13px;color:#fff}
 
 .role-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;line-height:1.5;border:1px solid transparent}
@@ -133,30 +135,19 @@ input,textarea,select{font-family:inherit}
 .modal .close:hover{border-color:var(--red);color:var(--red)}
 .modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
-/* CHAT WINDOW (отдельное окно) */
 .chat-window{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.8);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:20px}
 .chat-window.open{display:flex}
-.chat-box{
-  width:100%;max-width:760px;max-height:92vh;overflow:auto;
-  background:#0d182b;border:1px solid rgba(88,101,242,.4);
-  border-radius:18px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.8);
-  display:flex;flex-direction:column;
-}
+.chat-box{width:100%;max-width:760px;max-height:92vh;overflow:auto;background:#0d182b;border:1px solid rgba(88,101,242,.4);border-radius:18px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.8);display:flex;flex-direction:column}
 .chat-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .chat-top h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
-.chat-people{
-  padding:10px 12px;border-radius:12px;background:rgba(8,16,30,.7);
-  border:1px solid var(--border);margin-bottom:12px;font-size:12px;color:var(--dim);
-}
+.chat-people{padding:10px 12px;border-radius:12px;background:rgba(8,16,30,.7);border:1px solid var(--border);margin-bottom:12px;font-size:12px;color:var(--dim)}
 .chat-people b{color:#fff}
 .people-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .people-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.35);font-size:12px;color:#dbe4ff}
 .people-item .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-.chat-msg-list{
-  flex:1;max-height:360px;overflow:auto;padding:12px;border-radius:12px;
-  background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);
-  display:flex;flex-direction:column;gap:10px;margin-bottom:10px;
-}
+.people-item .pava{width:20px;height:20px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,167,255,.2);font-size:10px;font-weight:800}
+.people-item .pava img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-msg-list{flex:1;max-height:360px;overflow:auto;padding:12px;border-radius:12px;background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .chat-msg-list::-webkit-scrollbar{width:6px}
 .chat-msg-list::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
 .cm{display:flex;gap:10px;align-items:flex-start}
@@ -188,7 +179,6 @@ input,textarea,select{font-family:inherit}
 .quick-input-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:12.5px}
 .quick-input-row button{padding:7px 12px;border-radius:9px;border:1px solid var(--cyan);background:rgba(30,167,255,.15);color:var(--cyan);font-weight:700;font-size:12px;cursor:pointer}
 
-/* ADMIN PANEL TABS */
 .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap;align-items:center}
 .tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
 .tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
@@ -305,7 +295,7 @@ input,textarea,select{font-family:inherit}
 
       <div class="panel">
         <div class="panel-title">Мои заявки</div>
-        <div class="panel-sub">Здесь отображаются все ваши обращения. Нажмите на заявку, чтобы открыть чат с администратором.</div>
+        <div class="panel-sub">Здесь отображаются все ваши обращения. Нажмите «Открыть чат», чтобы связаться с администратором.</div>
         <div id="myRequests"><div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div></div>
       </div>
     </div>
@@ -343,12 +333,10 @@ input,textarea,select{font-family:inherit}
   </div>
 </footer>
 
-<!-- ADMIN MODAL -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal" id="modalBox"></div>
 </div>
 
-<!-- CHAT WINDOW -->
 <div class="chat-window" id="chatWindow">
   <div class="chat-box" id="chatBox"></div>
 </div>
@@ -358,10 +346,9 @@ input,textarea,select{font-family:inherit}
 <script>
 /* ============================================================
    СУПЕР-АДМИН: логин и пароль
-   Поменяй SUPER_ADMIN_PASS на свой пароль здесь:
    ============================================================ */
 const SUPER_ADMIN_LOGIN = 'smokeswag';
-const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛЬ
+const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
 
 (function(){
   const ROLES = [
@@ -380,6 +367,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   const LS_REQS = 'atlantia_razban_requests_v3';
   const LS_SESSION = 'atlantia_razban_session_v3';
   const LS_QUICK = 'atlantia_razban_quick_v1';
+  const LS_AVATARS = 'atlantia_razban_avatars_v1';
 
   const DB = {
     getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); }catch(e){ return []; } },
@@ -390,7 +378,9 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     saveSession(s){ localStorage.setItem(LS_SESSION, JSON.stringify(s)); },
     clearSession(){ localStorage.removeItem(LS_SESSION); },
     getQuickAll(){ try{ return JSON.parse(localStorage.getItem(LS_QUICK) || '{}'); }catch(e){ return {}; } },
-    saveQuickAll(o){ localStorage.setItem(LS_QUICK, JSON.stringify(o)); }
+    saveQuickAll(o){ localStorage.setItem(LS_QUICK, JSON.stringify(o)); },
+    getAvatars(){ try{ return JSON.parse(localStorage.getItem(LS_AVATARS) || '{}'); }catch(e){ return {}; } },
+    saveAvatars(a){ localStorage.setItem(LS_AVATARS, JSON.stringify(a)); }
   };
 
   const DEFAULT_QUICK = [
@@ -445,6 +435,28 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function timeStr(iso){ try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; } }
 
+  function getAvatar(login){
+    const av = DB.getAvatars();
+    return av[login] || '';
+  }
+  function setAvatar(login, dataUrl){
+    const av = DB.getAvatars();
+    if(dataUrl) av[login] = dataUrl; else delete av[login];
+    DB.saveAvatars(av);
+  }
+
+  function avatarHtml(login, cls){
+    const url = getAvatar(login);
+    if(url){
+      return `<div class="${cls}"><img src="${url}" alt=""></div>`;
+    }
+    return `<div class="${cls}">${esc((login||'?')[0].toUpperCase())}</div>`;
+  }
+
+  function botAvatarHtml(){
+    return `<div class="cm-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
+  }
+
   function renderHeader(){
     const area = document.getElementById('authArea');
     const user = currentUser();
@@ -453,8 +465,8 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       area.innerHTML = `
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           ${canAdmin ? `<button class="h-btn gold" id="adminBtn">⚙️ Админ-панель</button>` : ''}
-          <div class="user-chip">
-            <div class="ava">${user.login[0].toUpperCase()}</div>
+          <div class="user-chip" id="userChip" title="Профиль / аватар">
+            ${avatarHtml(user.login, 'ava')}
             <div>
               <div class="uname">${esc(user.login)}</div>
               <div class="role-badge ${ROLE_BY_ID[user.role].cls}">${ROLE_BY_ID[user.role].name}</div>
@@ -468,11 +480,65 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         renderHeader(); renderFormState(); renderMyRequests();
         toast('Вы вышли из аккаунта');
       };
+      document.getElementById('userChip').onclick = openProfileModal;
       if(canAdmin) document.getElementById('adminBtn').onclick = openAdminPanel;
     } else {
       area.innerHTML = `<button class="h-btn primary" id="openAuthBtn">Войти / Профиль</button>`;
       document.getElementById('openAuthBtn').onclick = () => openAuthModal('login');
     }
+  }
+
+  function openProfileModal(){
+    const user = currentUser();
+    if(!user) return;
+    const backdrop = document.getElementById('modalBackdrop');
+    const box = document.getElementById('modalBox');
+    box.classList.remove('wide');
+    const hasAva = !!getAvatar(user.login);
+    box.innerHTML = `
+      <button class="close" id="mClose">✕</button>
+      <h2>Профиль — ${esc(user.login)}</h2>
+      <p class="sub">${ROLE_BY_ID[user.role].name}</p>
+      <div style="display:flex;align-items:center;gap:16px;margin:14px 0">
+        <div style="width:72px;height:72px;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2));border:2px solid rgba(88,101,242,.5)">
+          ${hasAva ? `<img src="${getAvatar(user.login)}" style="width:100%;height:100%;object-fit:cover;display:block">` : esc(user.login[0].toUpperCase())}
+        </div>
+        <div style="flex:1">
+          <div class="f-row" style="margin-bottom:6px">
+            <label>Загрузить аватарку</label>
+            <input type="file" id="avaFile" accept="image/*">
+          </div>
+          ${hasAva ? `<button class="btn btn-ghost btn-sm" id="avaRemove">Удалить аватарку</button>` : ''}
+        </div>
+      </div>
+      <div class="modal-actions" style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="btn btn-primary" id="avaSave">Сохранить</button>
+      </div>
+    `;
+    document.getElementById('mClose').onclick = () => backdrop.classList.remove('open');
+    let pending = getAvatar(user.login);
+    document.getElementById('avaFile').onchange = e => {
+      const file = e.target.files[0];
+      if(!file) return;
+      if(file.size > 1024*1024){ toast('Файл больше 1 МБ', 'error'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pending = ev.target.result;
+        const preview = box.querySelector('div[style*="width:72px"]');
+        if(preview) preview.innerHTML = `<img src="${pending}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+      };
+      reader.readAsDataURL(file);
+    };
+    const rm = document.getElementById('avaRemove');
+    if(rm) rm.onclick = () => { pending = ''; box.querySelector('div[style*="width:72px"]').textContent = user.login[0].toUpperCase(); toast('Аватарка удалена'); };
+    document.getElementById('avaSave').onclick = () => {
+      setAvatar(user.login, pending);
+      backdrop.classList.remove('open');
+      renderHeader();
+      renderMyRequests();
+      toast('Аватарка сохранена', 'success');
+    };
+    backdrop.classList.add('open');
   }
 
   function renderFormState(){
@@ -495,20 +561,13 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     bindPlayerActions(el);
   }
 
-  function botAvatar(){
-    return `<div class="cm-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
-  }
-  function userAvatar(name){
-    return `<div class="cm-ava">${esc((name||'?')[0].toUpperCase())}</div>`;
-  }
-
   function renderChatMsgs(r){
     const msgs = r.chat || [];
     if(!msgs.length) return '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:20px">Сообщений пока нет</div>';
     return msgs.map(m => {
       if(m.type === 'bot'){
         return `<div class="cm from-bot">
-          ${botAvatar()}
+          ${botAvatarHtml()}
           <div class="cm-body">
             <div class="cm-meta">
               <span class="cm-name bot">Atlantia Bot</span>
@@ -523,7 +582,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       const roleId = m.role || 'player';
       const roleHtml = ROLE_BY_ID[roleId] ? roleBadge(roleId) : '';
       return `<div class="cm ${isAdminMsg ? 'from-admin' : ''}">
-        ${userAvatar(m.author)}
+        ${avatarHtml(m.author, 'cm-ava')}
         <div class="cm-body">
           <div class="cm-meta">
             <span class="cm-name">${esc(m.author)}</span>
@@ -553,15 +612,14 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
 
     let actions = '';
     if(mode === 'player'){
-      actions += `<div class="chat-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      actions += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат${msgCount ? ' (' + msgCount + ')' : ''}</button>
         <button class="btn btn-ghost btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>`;
     }
-
     if(mode === 'admin'){
       const canTake = r.status === 'pending' && !r.assignedTo;
-      actions += `<div class="chat-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      actions += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         ${canTake ? `<button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button>` : ''}
         ${r.assignedTo ? `<button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат (${msgCount})</button>` : ''}
         <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
@@ -571,6 +629,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     return `
       <div class="req-card" data-req="${r.id}">
         <div class="req-head">
+          ${avatarHtml(r.author, 'cm-ava')}
           <span class="req-author">${esc(r.author)}</span>
           ${statusBadge(r.status)}
           <span class="req-date">${timeStr(r.date)}</span>
@@ -635,10 +694,8 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     openChatWindow(id);
   }
 
-  // ---------- CHAT WINDOW ----------
   function openChatWindow(id){
     const win = document.getElementById('chatWindow');
-    const box = document.getElementById('chatBox');
     win.classList.add('open');
     renderChatWindow(id);
   }
@@ -656,10 +713,11 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     const isOwner = user && user.login === r.author;
 
     const people = [];
-    people.push(`<span class="people-item"><span class="dot"></span>${esc(r.author)} <span style="opacity:.7">(игрок)</span></span>`);
-    people.push(`<span class="people-item"><span class="dot"></span>Atlantia Bot <span style="opacity:.7">(бот)</span></span>`);
+    people.push(`<span class="people-item"><span class="dot"></span><span class="pava">${getAvatar(r.author) ? `<img src="${getAvatar(r.author)}">` : esc(r.author[0].toUpperCase())}</span>${esc(r.author)} <span style="opacity:.7">(игрок)</span></span>`);
+    people.push(`<span class="people-item"><span class="dot"></span><span class="pava"><img src="/logoweb.png" onerror="this.style.display='none';this.parentNode.textContent='AB';"></span>Atlantia Bot <span style="opacity:.7">(бот)</span></span>`);
     if(r.assignedTo){
-      people.push(`<span class="people-item"><span class="dot"></span>${esc(r.assignedTo)} ${roleBadge(r.assignedRole||'tech')}</span>`);
+      const ada = getAvatar(r.assignedTo);
+      people.push(`<span class="people-item"><span class="dot"></span><span class="pava">${ada ? `<img src="${ada}">` : esc(r.assignedTo[0].toUpperCase())}</span>${esc(r.assignedTo)} ${roleBadge(r.assignedRole||'tech')}</span>`);
     }
 
     let bottomActions = '';
@@ -695,7 +753,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         ${statusBadge(r.status)}
         <button class="btn btn-ghost btn-sm" id="chatClose">✕ Закрыть</button>
       </div>
-
       <div class="chat-people">
         <b>People:</b>
         <div class="people-list">${people.join('')}</div>
@@ -704,21 +761,17 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
           ${r.adminNick ? ` · Админ: <b style="color:#dbe4ff">${esc(r.adminNick)}</b>` : ''}
         </div>
       </div>
-
       <div class="chat-msg-list" id="chatMsgList">${renderChatMsgs(r)}</div>
-
       ${canSend ? `
         <div class="chat-send-row">
           <input type="text" id="chatInput" placeholder="Написать сообщение...">
           <button class="btn btn-cyan btn-sm" id="chatSend">Отправить</button>
         </div>
       ` : (r.status !== 'pending' ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Заявка закрыта. Отправка сообщений недоступна.</div>` : '')}
-
       ${(isAdmin && r.status === 'pending' && r.assignedTo === user.login) ? renderQuickTools(r) : ''}
       ${bottomActions}
     `;
 
-    // scroll to bottom
     const list = document.getElementById('chatMsgList');
     if(list) list.scrollTop = list.scrollHeight;
 
@@ -732,14 +785,11 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         sendMessage(id, val);
       };
       const inp = document.getElementById('chatInput');
-      inp.addEventListener('keydown', e => {
-        if(e.key === 'Enter') sendBtn.click();
-      });
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') sendBtn.click(); });
       inp.focus();
     }
-
     box.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendMessage(id, b.dataset.quick));
-    box.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(id));
+    box.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick());
     box.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
     box.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
     box.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
@@ -1036,7 +1086,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     const listEl = document.getElementById('userList');
     listEl.innerHTML = users.map(u => `
       <div class="admin-user-row">
-        <div class="ava" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff">${esc(u.login[0].toUpperCase())}</div>
+        ${avatarHtml(u.login, 'cm-ava')}
         <span class="name">${esc(u.login)}</span>
         ${roleBadge(u.role)}
         <div class="actions">
