@@ -403,16 +403,62 @@ input,textarea{font-family:inherit}
   <div class="modal" id="modalBox"></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
+  const SUPABASE_URL = 'https://rtwhwqpmkejnmepqmnlm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_d912uczV6dq-LBvTmHIfMQ_senUh-8d';
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
   const DB = {
-    getUsers(){ return JSON.parse(localStorage.getItem('atlantia_users') || '[]'); },
-    saveUsers(u){ localStorage.setItem('atlantia_users', JSON.stringify(u)); },
     getSession(){ return JSON.parse(localStorage.getItem('atlantia_session') || 'null'); },
     saveSession(s){ localStorage.setItem('atlantia_session', JSON.stringify(s)); },
     clearSession(){ localStorage.removeItem('atlantia_session'); },
-    getPosts(){ return JSON.parse(localStorage.getItem('atlantia_posts') || '[]'); },
-    savePosts(p){ localStorage.setItem('atlantia_posts', JSON.stringify(p)); }
+
+    async getUsers(){
+      const { data, error } = await supabase.from('users').select('*').order('id', { ascending: true });
+      if(error){ console.error('getUsers:', error); return []; }
+      return data || [];
+    },
+
+    async getPosts(){
+      const { data, error } = await supabase.from('posts').select('*').order('id', { ascending: false });
+      if(error){ console.error('getPosts:', error); return []; }
+      return data || [];
+    },
+
+    async registerUser(login, pass, email){
+      const { data: existing, error: e1 } = await supabase
+        .from('users').select('id').eq('login', login).limit(1);
+      if(e1){ console.error(e1); return { error: 'Ошибка базы данных' }; }
+      if(existing && existing.length) return { error: 'Логин занят' };
+
+      const { data, error } = await supabase
+        .from('users')
+        .insert([{ login, password: pass, email: email || '' }])
+        .select()
+        .single();
+      if(error){ console.error(error); return { error: 'Не удалось создать аккаунт' }; }
+      return { user: data };
+    },
+
+    async loginUser(login, pass){
+      const { data, error } = await supabase
+        .from('users').select('*').eq('login', login).eq('password', pass).limit(1);
+      if(error){ console.error(error); return { error: 'Ошибка базы данных' }; }
+      if(!data || !data.length) return { error: 'Неверный логин или пароль' };
+      return { user: data[0] };
+    },
+
+    async createPost(title, body, author){
+      const { data, error } = await supabase
+        .from('posts')
+        .insert([{ title, body, author }])
+        .select()
+        .single();
+      if(error){ console.error(error); return { error: 'Не удалось создать тему' }; }
+      return { post: data };
+    }
   };
 
   const RULES = [
@@ -870,9 +916,9 @@ input,textarea{font-family:inherit}
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
-  function renderStats(){
-    const users = DB.getUsers();
-    const posts = DB.getPosts();
+  async function renderStats(){
+    const users = await DB.getUsers();
+    const posts = await DB.getPosts();
     const stats = document.getElementById('forumStats');
     const lastUser = users.length ? users[users.length-1].login : '—';
     stats.innerHTML = `
@@ -883,26 +929,27 @@ input,textarea{font-family:inherit}
     `;
   }
 
-  function renderRecent(){
-    const posts = DB.getPosts().slice(-3).reverse();
+  async function renderRecent(){
+    const posts = await DB.getPosts();
+    const latest = posts.slice(0, 3);
     const el = document.getElementById('recentContent');
-    if(!posts.length){
+    if(!latest.length){
       el.innerHTML = '<div class="empty">Пока нет записей</div>';
       return;
     }
-    el.innerHTML = posts.map(p => `
+    el.innerHTML = latest.map(p => `
       <div class="side-item">
-        <div class="avatar small">${p.author[0].toUpperCase()}</div>
+        <div class="avatar small">${(p.author||'?')[0].toUpperCase()}</div>
         <div>
           <div class="side-title">${p.title}</div>
-          <div class="side-meta">${p.author} · ${p.date}</div>
+          <div class="side-meta">${p.author} · ${new Date(p.created_at).toLocaleString('ru-RU')}</div>
         </div>
       </div>
     `).join('');
   }
 
-  function renderForum(){
-    const posts = DB.getPosts().slice().reverse();
+  async function renderForum(){
+    const posts = await DB.getPosts();
     const el = document.getElementById('forumPosts');
     if(!posts.length){
       el.innerHTML = '<div class="empty">Тем пока нет. Создайте первую!</div>';
@@ -910,9 +957,9 @@ input,textarea{font-family:inherit}
       el.innerHTML = posts.map(p => `
         <div class="post">
           <div class="post-header">
-            <div class="avatar small">${p.author[0].toUpperCase()}</div>
+            <div class="avatar small">${(p.author||'?')[0].toUpperCase()}</div>
             <span class="post-author">${p.author}</span>
-            <span class="post-date">${p.date}</span>
+            <span class="post-date">${new Date(p.created_at).toLocaleString('ru-RU')}</span>
           </div>
           <div class="post-title">${p.title}</div>
           <div class="post-body">${p.body}</div>
@@ -964,25 +1011,27 @@ input,textarea{font-family:inherit}
           <button class="btn btn-primary" id="modalSubmit">Войти</button>
         </div>
       `;
-      document.getElementById('modalSubmit').addEventListener('click', () => {
+      document.getElementById('modalSubmit').addEventListener('click', async () => {
         const login = document.getElementById('loginInput').value.trim();
         const pass = document.getElementById('passInput').value;
-        const users = DB.getUsers();
-        const user = users.find(u => u.login === login && u.pass === pass);
-        if(!user){
-          document.getElementById('modalError').textContent = 'Неверный логин или пароль';
-          return;
-        }
-        DB.saveSession({login: user.login});
+        const err = document.getElementById('modalError');
+        err.textContent = '';
+        if(!login || !pass){ err.textContent = 'Заполните все поля'; return; }
+        const res = await DB.loginUser(login, pass);
+        if(res.error){ err.textContent = res.error; return; }
+        DB.saveSession({ login: res.user.login });
         backdrop.classList.remove('open');
         renderAuth();
         renderForum();
+        renderStats();
       });
     } else {
       box.innerHTML = `
         <h2>Регистрация</h2>
         <label>Логин</label>
         <input type="text" id="loginInput" placeholder="Придумайте логин">
+        <label>Email</label>
+        <input type="email" id="emailInput" placeholder="Ваш email (необязательно)">
         <label>Пароль</label>
         <input type="password" id="passInput" placeholder="Пароль">
         <label>Повторите пароль</label>
@@ -993,23 +1042,24 @@ input,textarea{font-family:inherit}
           <button class="btn btn-primary" id="modalSubmit">Создать</button>
         </div>
       `;
-      document.getElementById('modalSubmit').addEventListener('click', () => {
+      document.getElementById('modalSubmit').addEventListener('click', async () => {
         const login = document.getElementById('loginInput').value.trim();
+        const email = document.getElementById('emailInput').value.trim();
         const pass = document.getElementById('passInput').value;
         const pass2 = document.getElementById('passInput2').value;
         const err = document.getElementById('modalError');
+        err.textContent = '';
         if(login.length < 3){ err.textContent = 'Логин минимум 3 символа'; return; }
         if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
         if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
-        const users = DB.getUsers();
-        if(users.find(u => u.login === login)){ err.textContent = 'Логин занят'; return; }
-        users.push({login, pass});
-        DB.saveUsers(users);
-        DB.saveSession({login});
+        const res = await DB.registerUser(login, pass, email);
+        if(res.error){ err.textContent = res.error; return; }
+        DB.saveSession({ login: res.user.login });
         backdrop.classList.remove('open');
         renderAuth();
         renderStats();
         renderForum();
+        renderRecent();
       });
     }
     document.getElementById('modalCancel').addEventListener('click', () => backdrop.classList.remove('open'));
@@ -1028,23 +1078,19 @@ input,textarea{font-family:inherit}
     });
   });
 
-  document.getElementById('postSubmit').addEventListener('click', () => {
+  document.getElementById('postSubmit').addEventListener('click', async () => {
     const session = DB.getSession();
     if(!session) return;
     const title = document.getElementById('postTitle').value.trim();
     const body = document.getElementById('postBody').value.trim();
     if(!title || !body) return;
-    const posts = DB.getPosts();
-    posts.push({
-      title, body, author: session.login,
-      date: new Date().toLocaleString('ru-RU')
-    });
-    DB.savePosts(posts);
+    const res = await DB.createPost(title, body, session.login);
+    if(res.error){ alert(res.error); return; }
     document.getElementById('postTitle').value = '';
     document.getElementById('postBody').value = '';
-    renderForum();
-    renderStats();
-    renderRecent();
+    await renderForum();
+    await renderStats();
+    await renderRecent();
   });
 
   document.getElementById('modalBackdrop').addEventListener('click', (e) => {
