@@ -133,18 +133,62 @@ input,textarea,select{font-family:inherit}
 .modal .close:hover{border-color:var(--red);color:var(--red)}
 .modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
-.chat-window{display:none}
-.chat-window.open{display:block}
-.chat-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.chat-header h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
-.chat-back{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;border:1px solid var(--border2);background:rgba(16,32,56,.75);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;transition:.2s}
-.chat-back:hover{border-color:var(--cyan);color:var(--cyan)}
-.chat-info{padding:12px 14px;border-radius:12px;background:rgba(8,16,30,.7);border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;color:var(--dim)}
-.chat-info b{color:var(--text)}
-.chat-scroll{max-height:420px;overflow:auto;padding:14px;border-radius:12px;background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);display:flex;flex-direction:column;gap:10px}
-.chat-scroll::-webkit-scrollbar{width:6px}
-.chat-scroll::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
+/* CHAT WINDOW (отдельное окно) */
+.chat-window{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.8);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:20px}
+.chat-window.open{display:flex}
+.chat-box{
+  width:100%;max-width:760px;max-height:92vh;overflow:auto;
+  background:#0d182b;border:1px solid rgba(88,101,242,.4);
+  border-radius:18px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.8);
+  display:flex;flex-direction:column;
+}
+.chat-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chat-top h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
+.chat-people{
+  padding:10px 12px;border-radius:12px;background:rgba(8,16,30,.7);
+  border:1px solid var(--border);margin-bottom:12px;font-size:12px;color:var(--dim);
+}
+.chat-people b{color:#fff}
+.people-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.people-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.35);font-size:12px;color:#dbe4ff}
+.people-item .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat-msg-list{
+  flex:1;max-height:360px;overflow:auto;padding:12px;border-radius:12px;
+  background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);
+  display:flex;flex-direction:column;gap:10px;margin-bottom:10px;
+}
+.chat-msg-list::-webkit-scrollbar{width:6px}
+.chat-msg-list::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm-ava{width:34px;height:34px;border-radius:10px;overflow:hidden;flex-shrink:0;background:rgba(30,167,255,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.cm-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-body{flex:1;min-width:0}
+.cm-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.cm-name{font-weight:800;font-size:12.5px;color:#fff}
+.cm-name.bot{color:#67e8f9}
+.cm-time{font-size:10.5px;color:var(--muted);margin-left:auto}
+.cm-text{font-size:13px;color:var(--dim);line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.cm-text b{color:#fff}
+.cm.from-admin .cm-text{color:#cbd5e1}
+.cm.from-bot .cm-text{color:#a5f3fc}
+.chat-send-row{display:flex;gap:8px;margin-bottom:8px}
+.chat-send-row input{flex:1;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:13.5px}
+.chat-send-row input:focus{outline:none;border-color:var(--cyan)}
+.chat-bottom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
+.quick-box{margin-top:8px;padding:12px;border-radius:12px;background:rgba(88,101,242,.08);border:1px solid rgba(88,101,242,.25)}
+.quick-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#aab4ff;margin-bottom:8px}
+.quick-list{display:flex;flex-wrap:wrap;gap:6px}
+.quick-btn{padding:6px 11px;border-radius:9px;border:1px solid rgba(88,101,242,.4);background:rgba(16,32,56,.8);color:#dbe4ff;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.quick-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.quick-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick-custom-item{display:inline-flex;align-items:center;gap:5px}
+.quick-custom-item .del{background:transparent;border:none;color:#f87171;font-weight:800;cursor:pointer;font-size:14px;padding:0 2px}
+.quick-input-row{display:flex;gap:6px;margin-top:8px}
+.quick-input-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:12.5px}
+.quick-input-row button{padding:7px 12px;border-radius:9px;border:1px solid var(--cyan);background:rgba(30,167,255,.15);color:var(--cyan);font-weight:700;font-size:12px;cursor:pointer}
+
+/* ADMIN PANEL TABS */
 .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap;align-items:center}
 .tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
 .tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
@@ -160,42 +204,12 @@ input,textarea,select{font-family:inherit}
 .filter-btn:hover{color:var(--text);border-color:var(--cyan)}
 .filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
 
-.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.15)}
-.chat-msg{display:flex;gap:10px;align-items:flex-start}
-.chat-ava{width:32px;height:32px;border-radius:9px;overflow:hidden;flex-shrink:0;background:rgba(30,167,255,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
-.chat-ava img{width:100%;height:100%;object-fit:cover;display:block}
-.chat-body{flex:1;min-width:0}
-.chat-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
-.chat-name{font-weight:800;font-size:12.5px;color:#fff}
-.chat-name.bot{color:#67e8f9}
-.chat-time{font-size:10.5px;color:var(--muted);margin-left:auto}
-.chat-text{font-size:13px;color:var(--dim);line-height:1.45;white-space:pre-wrap;word-break:break-word}
-.chat-text b{color:#fff}
-.chat-msg.from-admin .chat-text{color:#cbd5e1}
-.chat-msg.from-bot .chat-text{color:#a5f3fc}
-.chat-input-row{display:flex;gap:8px;margin-top:10px}
-.chat-input-row input{flex:1;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:13px}
-.chat-input-row input:focus{outline:none;border-color:var(--cyan)}
-.chat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-
-.quick-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(88,101,242,.08);border:1px solid rgba(88,101,242,.25)}
-.quick-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#aab4ff;margin-bottom:8px}
-.quick-list{display:flex;flex-wrap:wrap;gap:6px}
-.quick-btn{padding:6px 11px;border-radius:9px;border:1px solid rgba(88,101,242,.4);background:rgba(16,32,56,.8);color:#dbe4ff;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
-.quick-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.quick-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.quick-custom-item{display:inline-flex;align-items:center;gap:5px}
-.quick-custom-item .del{background:transparent;border:none;color:#f87171;font-weight:800;cursor:pointer;font-size:14px;padding:0 2px}
-.quick-input-row{display:flex;gap:6px;margin-top:8px}
-.quick-input-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:12.5px}
-.quick-input-row button{padding:7px 12px;border-radius:9px;border:1px solid var(--cyan);background:rgba(30,167,255,.15);color:var(--cyan);font-weight:700;font-size:12px;cursor:pointer}
-
 .footer{border-top:1px solid rgba(88,101,242,.18);background:rgba(5,9,18,.7);margin-top:20px}
 .footer-inner{max-width:1200px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 .footer a{color:var(--dim);font-weight:600}
 .footer a:hover{color:var(--cyan)}
 
-.toast{position:fixed;bottom:24px;right:24px;z-index:200;padding:12px 18px;border-radius:12px;background:#0d182b;border:1px solid var(--cyan);color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast{position:fixed;bottom:24px;right:24px;z-index:300;padding:12px 18px;border-radius:12px;background:#0d182b;border:1px solid var(--cyan);color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{border-color:var(--red)}
 .toast.success{border-color:var(--green)}
@@ -210,7 +224,8 @@ input,textarea,select{font-family:inherit}
   .panel{padding:16px}
   .admin-user-row .actions{margin-left:0;width:100%}
   .modal{padding:20px}
-  .chat-input-row{flex-direction:column}
+  .chat-box{padding:14px}
+  .chat-send-row{flex-direction:column}
 }
 </style>
 </head>
@@ -290,7 +305,7 @@ input,textarea,select{font-family:inherit}
 
       <div class="panel">
         <div class="panel-title">Мои заявки</div>
-        <div class="panel-sub">Здесь отображаются все ваши обращения, чат с администратором и статус.</div>
+        <div class="panel-sub">Здесь отображаются все ваши обращения. Нажмите на заявку, чтобы открыть чат с администратором.</div>
         <div id="myRequests"><div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div></div>
       </div>
     </div>
@@ -328,8 +343,14 @@ input,textarea,select{font-family:inherit}
   </div>
 </footer>
 
+<!-- ADMIN MODAL -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal" id="modalBox"></div>
+</div>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-box" id="chatBox"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -471,48 +492,48 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     const reqs = DB.getReqs().filter(r => r.author === user.login).sort((a,b)=>b.id-a.id);
     if(!reqs.length){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>'; return; }
     el.innerHTML = reqs.map(r => renderReqCard(r, 'player')).join('');
-    bindReqActions(el);
+    bindPlayerActions(el);
   }
 
   function botAvatar(){
-    return `<div class="chat-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
+    return `<div class="cm-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
   }
   function userAvatar(name){
-    return `<div class="chat-ava">${esc((name||'?')[0].toUpperCase())}</div>`;
+    return `<div class="cm-ava">${esc((name||'?')[0].toUpperCase())}</div>`;
   }
 
-  function renderChat(r, mode){
+  function renderChatMsgs(r){
     const msgs = r.chat || [];
-    if(!msgs.length) return '';
-    return `<div class="chat">${msgs.map(m => {
+    if(!msgs.length) return '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:20px">Сообщений пока нет</div>';
+    return msgs.map(m => {
       if(m.type === 'bot'){
-        return `<div class="chat-msg from-bot">
+        return `<div class="cm from-bot">
           ${botAvatar()}
-          <div class="chat-body">
-            <div class="chat-meta">
-              <span class="chat-name bot">Atlantia Bot</span>
+          <div class="cm-body">
+            <div class="cm-meta">
+              <span class="cm-name bot">Atlantia Bot</span>
               <span class="role-badge role-media" style="font-size:9px">Бот</span>
-              <span class="chat-time">${timeStr(m.date)}</span>
+              <span class="cm-time">${timeStr(m.date)}</span>
             </div>
-            <div class="chat-text">${m.text}</div>
+            <div class="cm-text">${m.text}</div>
           </div>
         </div>`;
       }
       const isAdminMsg = m.author !== r.author;
       const roleId = m.role || 'player';
       const roleHtml = ROLE_BY_ID[roleId] ? roleBadge(roleId) : '';
-      return `<div class="chat-msg ${isAdminMsg ? 'from-admin' : ''}">
+      return `<div class="cm ${isAdminMsg ? 'from-admin' : ''}">
         ${userAvatar(m.author)}
-        <div class="chat-body">
-          <div class="chat-meta">
-            <span class="chat-name">${esc(m.author)}</span>
+        <div class="cm-body">
+          <div class="cm-meta">
+            <span class="cm-name">${esc(m.author)}</span>
             ${roleHtml}
-            <span class="chat-time">${timeStr(m.date)}</span>
+            <span class="cm-time">${timeStr(m.date)}</span>
           </div>
-          <div class="chat-text">${esc(m.text)}</div>
+          <div class="cm-text">${esc(m.text)}</div>
         </div>
       </div>`;
-    }).join('')}</div>`;
+    }).join('');
   }
 
   function renderReqCard(r, mode){
@@ -521,35 +542,28 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     ` : r.status === 'rejected' ? `
       <div class="req-verdict rejected">❌ Заявка отклонена${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
     ` : '';
-
     const resolved = r.resolvedBy ? `
       <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole||'player')}</div>
     ` : '';
-
     const assigned = r.assignedTo ? `
       <div class="req-row" style="margin-top:4px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>
     ` : '';
 
-    let actionBlock = '';
-    const user = currentUser();
+    const msgCount = (r.chat || []).length;
 
+    let actions = '';
     if(mode === 'player'){
-      const hasAdminReply = (r.chat||[]).some(m => m.author !== r.author && m.type !== 'bot');
-      if(r.status === 'pending' && hasAdminReply){
-        actionBlock += `<div class="chat-actions">
-          <button class="btn btn-green btn-sm" data-player-help="${r.id}">Мне помогли</button>
-          <button class="btn btn-red btn-sm" data-player-nohelp="${r.id}">Мне не помогли</button>
-        </div>`;
-      }
-      actionBlock += `<div class="chat-actions">
-        <button class="btn btn-ghost btn-sm" data-delreq="${r.id}">Удалить заявку</button>
+      actions += `<div class="chat-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат${msgCount ? ' (' + msgCount + ')' : ''}</button>
+        <button class="btn btn-ghost btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>`;
     }
 
     if(mode === 'admin'){
       const canTake = r.status === 'pending' && !r.assignedTo;
-      actionBlock += `<div class="chat-actions">
+      actions += `<div class="chat-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         ${canTake ? `<button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button>` : ''}
+        ${r.assignedTo ? `<button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат (${msgCount})</button>` : ''}
         <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>`;
     }
@@ -569,17 +583,20 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         ${assigned}
         ${verdict}
         ${resolved}
-        ${renderChat(r, mode)}
-        ${actionBlock}
+        ${actions}
       </div>
     `;
   }
 
-  function bindReqActions(container){
-    container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
-    container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
+  function bindPlayerActions(container){
     container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+    container.querySelectorAll('[data-openchat]').forEach(b => b.onclick = () => openChatWindow(+b.dataset.openchat));
+  }
+
+  function bindAdminActions(container){
     container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
+    container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+    container.querySelectorAll('[data-openchat]').forEach(b => b.onclick = () => openChatWindow(+b.dataset.openchat));
   }
 
   function deleteReq(id){
@@ -593,6 +610,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     if(!canDelete){ toast('Нет прав', 'error'); return; }
     reqs.splice(idx, 1);
     DB.saveReqs(reqs);
+    closeChatWindow();
     renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
     renderMyRequests();
     toast('Заявка удалена', 'error');
@@ -617,10 +635,15 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     openChatWindow(id);
   }
 
+  // ---------- CHAT WINDOW ----------
   function openChatWindow(id){
-    const cont = document.getElementById('tabContent');
-    cont.innerHTML = '';
+    const win = document.getElementById('chatWindow');
+    const box = document.getElementById('chatBox');
+    win.classList.add('open');
     renderChatWindow(id);
+  }
+  function closeChatWindow(){
+    document.getElementById('chatWindow').classList.remove('open');
   }
 
   function renderChatWindow(id){
@@ -628,113 +651,167 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     const reqs = DB.getReqs();
     const r = reqs.find(x => x.id === id);
     if(!r) return;
-    const cont = document.getElementById('tabContent');
-    let html = `
-      <div class="chat-header">
-        <button class="chat-back" id="chatBack">← Назад к списку</button>
+    const box = document.getElementById('chatBox');
+    const isAdmin = user && ['leader','tech'].includes(user.role);
+    const isOwner = user && user.login === r.author;
+
+    const people = [];
+    people.push(`<span class="people-item"><span class="dot"></span>${esc(r.author)} <span style="opacity:.7">(игрок)</span></span>`);
+    people.push(`<span class="people-item"><span class="dot"></span>Atlantia Bot <span style="opacity:.7">(бот)</span></span>`);
+    if(r.assignedTo){
+      people.push(`<span class="people-item"><span class="dot"></span>${esc(r.assignedTo)} ${roleBadge(r.assignedRole||'tech')}</span>`);
+    }
+
+    let bottomActions = '';
+    if(r.status === 'pending' && isAdmin && r.assignedTo === user.login){
+      bottomActions += `
+        <div class="chat-bottom-actions">
+          <button class="btn btn-green btn-sm" data-approve="${r.id}">✅ Одобрить разбан</button>
+          <button class="btn btn-red btn-sm" data-reject="${r.id}">❌ Отклонить</button>
+          <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
+          <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
+        </div>
+      `;
+    }
+    if(r.status === 'pending' && isOwner){
+      const hasAdminReply = (r.chat||[]).some(m => m.author !== r.author && m.type !== 'bot');
+      if(hasAdminReply){
+        bottomActions += `
+          <div class="chat-bottom-actions">
+            <button class="btn btn-green btn-sm" data-player-help="${r.id}">👍 Мне помогли</button>
+            <button class="btn btn-red btn-sm" data-player-nohelp="${r.id}">👎 Мне не помогли</button>
+          </div>
+        `;
+      }
+    }
+
+    const canSend = r.status === 'pending' && (
+      (isAdmin && r.assignedTo === user.login) || isOwner
+    );
+
+    box.innerHTML = `
+      <div class="chat-top">
         <h3>Заявка #${r.id} — ${esc(r.author)}</h3>
         ${statusBadge(r.status)}
+        <button class="btn btn-ghost btn-sm" id="chatClose">✕ Закрыть</button>
       </div>
-      <div class="chat-info">
-        <div>Discord: <b>${esc(r.discord)}</b></div>
-        <div>Площадка: <b>${esc(r.platform)}</b></div>
-        ${r.adminNick ? `<div>Администратор: <b>${esc(r.adminNick)}</b></div>` : ''}
-        ${r.screenshot ? `<div>Скриншот: <a href="${esc(r.screenshot)}" target="_blank" rel="noopener" style="color:var(--cyan)">открыть</a></div>` : ''}
-        <div style="margin-top:6px">Описание: ${esc(r.description)}</div>
-        ${r.assignedTo ? `<div style="margin-top:6px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>` : ''}
-      </div>
-      <div class="chat-scroll">${renderChat(r, 'admin') || '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:20px">Сообщений пока нет</div>'}</div>
-      <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Написать сообщение...">
-        <button class="btn btn-cyan btn-sm" id="chatSend">Отправить</button>
-      </div>
-      ${renderAdminChatTools(r)}
-      <div class="chat-actions">
-        <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
-        <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
-        <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
-        <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
-      </div>
-    `;
-    cont.innerHTML = html;
 
-    document.getElementById('chatBack').onclick = () => {
-      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    };
-    document.getElementById('chatSend').onclick = () => {
+      <div class="chat-people">
+        <b>People:</b>
+        <div class="people-list">${people.join('')}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">
+          Discord: <b style="color:#dbe4ff">${esc(r.discord)}</b> · Площадка: <b style="color:#dbe4ff">${esc(r.platform)}</b>
+          ${r.adminNick ? ` · Админ: <b style="color:#dbe4ff">${esc(r.adminNick)}</b>` : ''}
+        </div>
+      </div>
+
+      <div class="chat-msg-list" id="chatMsgList">${renderChatMsgs(r)}</div>
+
+      ${canSend ? `
+        <div class="chat-send-row">
+          <input type="text" id="chatInput" placeholder="Написать сообщение...">
+          <button class="btn btn-cyan btn-sm" id="chatSend">Отправить</button>
+        </div>
+      ` : (r.status !== 'pending' ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Заявка закрыта. Отправка сообщений недоступна.</div>` : '')}
+
+      ${(isAdmin && r.status === 'pending' && r.assignedTo === user.login) ? renderQuickTools(r) : ''}
+      ${bottomActions}
+    `;
+
+    // scroll to bottom
+    const list = document.getElementById('chatMsgList');
+    if(list) list.scrollTop = list.scrollHeight;
+
+    document.getElementById('chatClose').onclick = closeChatWindow;
+    const sendBtn = document.getElementById('chatSend');
+    if(sendBtn){
+      sendBtn.onclick = () => {
+        const inp = document.getElementById('chatInput');
+        const val = inp.value.trim();
+        if(!val) return;
+        sendMessage(id, val);
+      };
       const inp = document.getElementById('chatInput');
-      const val = inp.value.trim();
-      if(!val) return;
-      sendAdminMessage(id, val);
-      inp.value = '';
-    };
-    document.getElementById('chatInput').addEventListener('keydown', e => {
-      if(e.key === 'Enter') document.getElementById('chatSend').click();
-    });
-    cont.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendAdminMessage(id, b.dataset.quick));
-    cont.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(id));
-    cont.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
-    cont.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
-    cont.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
-    cont.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
-    cont.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(id));
+      inp.addEventListener('keydown', e => {
+        if(e.key === 'Enter') sendBtn.click();
+      });
+      inp.focus();
+    }
+
+    box.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendMessage(id, b.dataset.quick));
+    box.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(id));
+    box.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
+    box.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    box.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
+    box.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    box.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(id));
+    box.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'player'));
+    box.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'player'));
   }
 
-  function renderAdminChatTools(r){
+  function renderQuickTools(r){
     const user = currentUser();
     if(!user) return '';
     const all = DB.getQuickAll();
     const custom = all[user.login] || [];
     return `
       <div class="quick-box">
-        <div class="quick-title">Заготовки</div>
+        <div class="quick-title">Быстрые ответы (заготовки)</div>
         <div class="quick-list">
-          ${DEFAULT_QUICK.map(q => `<button class="quick-btn" data-quick="${esc(q)}" data-reqid="${r.id}">${esc(q)}</button>`).join('')}
+          ${DEFAULT_QUICK.map(q => `<button class="quick-btn" data-quick="${esc(q)}">${esc(q)}</button>`).join('')}
         </div>
         <div class="quick-title" style="margin-top:10px">Мои заготовки</div>
         <div class="quick-custom-list">
           ${custom.length ? custom.map((q, i) => `
             <span class="quick-custom-item">
-              <button class="quick-btn" data-quick="${esc(q)}" data-reqid="${r.id}">${esc(q)}</button>
+              <button class="quick-btn" data-quick="${esc(q)}">${esc(q)}</button>
               <button class="del" data-delquick="${i}" title="Удалить">×</button>
             </span>
           `).join('') : `<span style="font-size:11.5px;color:var(--muted)">Пока нет своих заготовок</span>`}
         </div>
         <div class="quick-input-row">
-          <input type="text" id="newQuick_${r.id}" placeholder="Добавить свою заготовку...">
-          <button data-addquick="${r.id}">Добавить</button>
+          <input type="text" id="newQuick" placeholder="Добавить свою заготовку...">
+          <button data-addquick="1">Добавить</button>
         </div>
       </div>
     `;
   }
 
-  function sendAdminMessage(id, text){
+  function sendMessage(id, text){
     const user = currentUser();
-    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+    if(!user){ toast('Сначала войдите', 'error'); return; }
     const reqs = DB.getReqs();
     const r = reqs.find(x => x.id === id);
     if(!r || r.status !== 'pending') return;
-    if(r.assignedTo !== user.login){ toast('Сначала возьмите заявку', 'error'); return; }
+    const isAdmin = ['leader','tech'].includes(user.role) && r.assignedTo === user.login;
+    const isOwner = r.author === user.login;
+    if(!isAdmin && !isOwner){ toast('Нет прав', 'error'); return; }
     r.chat = r.chat || [];
     r.chat.push({
       type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()
     });
     DB.saveReqs(reqs);
     renderChatWindow(id);
-    toast('Сообщение отправлено', 'success');
+    renderMyRequests();
+    if(document.getElementById('tabContent')) {
+      if(!document.getElementById('chatWindow').classList.contains('open')){
+        renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+      }
+    }
   }
 
-  function addQuick(id){
+  function addQuick(){
     const user = currentUser();
     if(!user) return;
-    const input = document.getElementById('newQuick_' + id);
+    const input = document.getElementById('newQuick');
     const val = input.value.trim();
     if(!val) return;
     const all = DB.getQuickAll();
     all[user.login] = all[user.login] || [];
     all[user.login].push(val);
     DB.saveQuickAll(all);
-    renderChatWindow(id);
+    const activeReq = document.querySelector('.chat-top h3')?.textContent.match(/#(\d+)/);
+    if(activeReq) renderChatWindow(+activeReq[1]);
   }
 
   function delQuick(idx){
@@ -744,7 +821,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     if(all[user.login]){
       all[user.login].splice(idx, 1);
       DB.saveQuickAll(all);
-      const activeReq = document.querySelector('.chat-header h3')?.textContent.match(/#(\d+)/);
+      const activeReq = document.querySelector('.chat-top h3')?.textContent.match(/#(\d+)/);
       if(activeReq) renderChatWindow(+activeReq[1]);
     }
   }
@@ -779,12 +856,11 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       });
     }
     DB.saveReqs(reqs);
-    if(document.getElementById('tabContent')){
-      const isChatOpen = document.querySelector('.chat-window.open') || document.getElementById('chatBack');
-      if(isChatOpen){ renderChatWindow(id); }
-      else { renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all'); }
-    }
+    renderChatWindow(id);
     renderMyRequests();
+    if(document.getElementById('tabContent')){
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    }
     toast(status === 'approved' ? 'Заявка закрыта: одобрено' : 'Заявка закрыта: отклонено', status === 'approved' ? 'success' : 'error');
   }
 
@@ -987,6 +1063,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   function renderAdminRequests(filter){
     filter = filter || 'all';
     const cont = document.getElementById('tabContent');
+    if(!cont) return;
     const all = DB.getReqs().sort((a,b)=>b.id-a.id);
     const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
     cont.innerHTML = `
@@ -1008,7 +1085,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
     } else {
       listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join('');
-      bindReqActions(listEl);
+      bindAdminActions(listEl);
     }
   }
 
@@ -1022,6 +1099,9 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       e.target.classList.remove('open');
       document.getElementById('modalBox').classList.remove('wide');
     }
+  });
+  document.getElementById('chatWindow').addEventListener('click', e => {
+    if(e.target.id === 'chatWindow') closeChatWindow();
   });
 })();
 </script>
