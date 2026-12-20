@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обжалование наказаний — Atlantia RP</title>
+<meta name="description" content="Обжалование наказаний и заявки на разбан на проекте Atlantia RP.">
+<link rel="icon" href="/logo.png" type="image/png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#050912;
+  --card:rgba(14,24,42,.82);
+  --border:rgba(88,101,242,.22);
+  --border2:rgba(30,167,255,.22);
+  --discord:#5865F2;
+  --discord2:#4752c4;
+  --cyan:#1ea7ff;
+  --cyan2:#0b6fff;
+  --text:#e8f1ff;
+  --dim:#8fa6c7;
+  --muted:#5d7699;
+  --green:#22c55e;
+  --red:#ef4444;
+  --gold:#f59e0b;
+  --purple:#a855f7;
+  --orange:#f97316;
+  --blue:#3b82f6;
+  --teal:#14b8a6;
+  --pink:#ec4899;
+  --sky:#38bdf8;
+  --gray:#64748b;
+  --r:16px;
+  --r-sm:12px;
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1000px 600px at 10% -10%, rgba(88,101,242,.22), transparent 60%),
+    radial-gradient(900px 600px at 95% 0%, rgba(30,167,255,.16), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(11,111,255,.12), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-size:14.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+
+/* HEADER */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,9,18,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(88,101,242,.2);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:0 22px;
+  height:72px;display:flex;align-items:center;gap:14px;
+}
+.logo{height:44px;display:flex;align-items:center;flex-shrink:0}
+.logo img{height:44px;width:auto;max-width:200px;object-fit:contain;display:block}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-weight:800;font-size:15px;color:#fff}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan)}
+.header-spacer{flex:1}
+.h-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 15px;border-radius:11px;
+  border:1px solid var(--border2);
+  background:rgba(16,32,56,.75);
+  color:var(--text);font-weight:600;font-size:13px;
+  transition:.2s;white-space:nowrap;
+}
+.h-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(30,167,255,.25)}
+.h-btn.primary{
+  background:linear-gradient(135deg,var(--discord),var(--discord2));
+  border-color:transparent;color:#fff;
+}
+.h-btn.primary:hover{filter:brightness(1.1);color:#fff;box-shadow:0 0 20px rgba(88,101,242,.4)}
+.h-btn.gold{
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  border-color:transparent;color:#fff;
+}
+.h-btn.gold:hover{filter:brightness(1.1);color:#fff}
+
+/* USER CHIP */
+.user-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 12px 6px 6px;border-radius:12px;
+  background:rgba(16,32,56,.85);
+  border:1px solid var(--border2);
+}
+.user-chip .ava{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;
+  background:linear-gradient(135deg,var(--cyan),var(--cyan2));
+}
+.user-chip .uname{font-weight:700;font-size:13px;color:#fff}
+.user-chip .role-badge{margin-top:2px}
+
+/* ROLE BADGES */
+.role-badge{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;border-radius:999px;
+  font-size:10px;font-weight:800;letter-spacing:.3px;
+  text-transform:uppercase;line-height:1.5;
+  border:1px solid transparent;
+}
+.role-leader{background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(245,158,11,.25));color:#fca5a5;border-color:rgba(245,158,11,.5)}
+.role-tech{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
+.role-chief{background:rgba(249,115,22,.2);color:#fdba74;border-color:rgba(249,115,22,.45)}
+.role-admin{background:rgba(59,130,246,.2);color:#93c5fd;border-color:rgba(59,130,246,.45)}
+.role-pr{background:rgba(20,184,166,.2);color:#5eead4;border-color:rgba(20,184,166,.45)}
+.role-media-giant{background:rgba(236,72,153,.2);color:#f9a8d4;border-color:rgba(236,72,153,.45)}
+.role-media{background:rgba(56,189,248,.2);color:#7dd3fc;border-color:rgba(56,189,248,.45)}
+.role-player{background:rgba(100,116,139,.2);color:#cbd5e1;border-color:rgba(100,116,139,.45)}
+
+/* MAIN */
+.main{max-width:1200px;margin:0 auto;padding:36px 22px 70px}
+
+/* HERO */
+.hero{margin-bottom:28px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:5px 13px;border-radius:999px;
+  background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);
+  color:#aab4ff;font-size:11.5px;font-weight:700;
+  letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px;
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--discord);box-shadow:0 0 10px var(--discord)}
+.hero h1{
+  font-size:clamp(24px,3.6vw,36px);font-weight:900;
+  letter-spacing:-.7px;line-height:1.15;margin-bottom:10px;
+  background:linear-gradient(90deg,#fff 0%,#a9c6ff 55%,#67e8f9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--dim);font-size:14.5px;max-width:720px}
+
+/* RULE */
+.rule-box{
+  position:relative;display:flex;gap:14px;
+  padding:18px 22px;border-radius:var(--r);
+  background:linear-gradient(120deg,rgba(88,101,242,.18),rgba(30,167,255,.06));
+  border:1px solid rgba(88,101,242,.4);
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+  margin-bottom:26px;overflow:hidden;
+}
+.rule-box::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--discord),var(--cyan));
+}
+.rule-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.35);
+}
+.rule-label{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.rule-text{font-size:14px;font-weight:600;color:#fff}
+.rule-text b{color:#b7c3ff}
+
+/* GRID LAYOUT */
+.grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  gap:24px;align-items:start;
+}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+/* PANEL */
+.panel{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--r);
+  padding:22px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 50px rgba(0,0,0,.4);
+  margin-bottom:22px;
+}
+.panel-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:16px;font-weight:800;color:#fff;margin-bottom:6px;
+}
+.panel-title::before{
+  content:"";width:5px;height:18px;border-radius:3px;
+  background:linear-gradient(180deg,var(--discord),var(--cyan));
+  box-shadow:0 0 10px rgba(88,101,242,.5);
+}
+.panel-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+
+/* FORM */
+.f-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.f-row label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.2px}
+.f-row input,.f-row textarea,.f-row select{
+  width:100%;padding:11px 13px;border-radius:11px;
+  border:1px solid var(--border);
+  background:rgba(8,16,30,.85);
+  color:var(--text);font-size:14px;
+  transition:.2s;
+}
+.f-row input:focus,.f-row textarea:focus,.f-row select:focus{
+  outline:none;border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(30,167,255,.15);
+}
+.f-row textarea{min-height:96px;resize:vertical}
+.f-row select option{background:#0e1a2e;color:var(--text)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;
+  border:1px solid transparent;transition:.2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--discord),var(--discord2));
+  color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35);
+}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-cyan{
+  background:linear-gradient(135deg,var(--cyan),var(--cyan2));
+  color:#fff;box-shadow:0 8px 22px rgba(30,167,255,.32);
+}
+.btn-cyan:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn-green:hover{filter:brightness(1.1)}
+.btn-red{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff}
+.btn-red:hover{filter:brightness(1.1)}
+.btn-ghost{
+  background:rgba(16,32,56,.75);border-color:var(--border2);color:var(--text);
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn-full{width:100%}
+
+/* REQUESTS LIST */
+.req-card{
+  background:rgba(8,16,30,.6);
+  border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;margin-bottom:12px;
+}
+.req-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.req-author{font-weight:800;font-size:13px;color:#fff}
+.req-date{font-size:11px;color:var(--muted);margin-left:auto}
+.req-row{font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.req-row b{color:var(--text)}
+.req-text{
+  margin-top:8px;padding:10px 12px;border-radius:10px;
+  background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.12);
+  font-size:12.5px;color:var(--dim);white-space:pre-wrap;
+}
+.req-verdict{
+  margin-top:8px;padding:9px 12px;border-radius:10px;
+  font-size:12.5px;font-weight:600;
+}
+.req-verdict.approved{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#86efac}
+.req-verdict.rejected{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+}
+.status-pending{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.status-approved{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.status-rejected{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+
+/* INFO BLOCK */
+.info-block{
+  display:flex;gap:14px;padding:16px 18px;border-radius:14px;
+  background:rgba(30,167,255,.07);
+  border:1px solid rgba(30,167,255,.25);
+  margin-bottom:18px;font-size:13px;color:var(--dim);
+}
+.info-block .ico{font-size:20px;flex-shrink:0}
+
+/* DISCORD CARDS */
+.dc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.dc-card{
+  display:flex;flex-direction:column;gap:10px;
+  padding:16px 16px 14px;border-radius:14px;
+  background:rgba(8,16,30,.65);
+  border:1px solid var(--border);
+  transition:.22s;
+}
+.dc-card:hover{border-color:rgba(88,101,242,.55);box-shadow:0 0 22px rgba(88,101,242,.18);transform:translateY(-2px)}
+.dc-card h4{font-size:13.5px;font-weight:800;color:#fff}
+.dc-card p{font-size:12px;color:var(--dim);flex:1}
+.dc-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 14px;border-radius:10px;
+  font-weight:700;font-size:12.5px;color:#fff;
+  background:linear-gradient(135deg,var(--discord),var(--discord2));
+  box-shadow:0 6px 18px rgba(88,101,242,.32);
+}
+.dc-link.alt{background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
+
+/* MODAL */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:460px;max-height:90vh;overflow:auto;
+  background:#0d182b;border:1px solid rgba(88,101,242,.35);
+  border-radius:18px;padding:26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.75);
+}
+.modal.wide{max-width:900px}
+.modal h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px}
+.modal p.sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.modal .close{
+  float:right;width:32px;height:32px;border-radius:9px;
+  border:1px solid var(--border);background:rgba(16,32,56,.8);
+  color:var(--dim);font-size:16px;line-height:1;
+}
+.modal .close:hover{border-color:var(--red);color:var(--red)}
+.modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
+
+/* TABS */
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap}
+.tab{
+  padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;
+  color:var(--dim);cursor:pointer;border:1px solid transparent;
+  background:transparent;transition:.2s;
+}
+.tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
+.tab.active{color:#fff;background:rgba(88,101,242,.22);border-color:rgba(88,101,242,.45)}
+
+/* ADMIN USERS */
+.admin-user-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:11px;
+  background:rgba(8,16,30,.6);border:1px solid var(--border);
+  margin-bottom:8px;flex-wrap:wrap;
+}
+.admin-user-row .name{font-weight:700;font-size:13px;color:#fff}
+.admin-user-row select{
+  padding:7px 10px;border-radius:9px;
+  border:1px solid var(--border);background:#0e1a2e;color:var(--text);
+  font-size:12.5px;
+}
+.admin-user-row .actions{margin-left:auto;display:flex;gap:6px}
+
+/* FILTERS */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;
+  border:1px solid var(--border);background:rgba(16,32,56,.7);color:var(--dim);
+  cursor:pointer;transition:.2s;
+}
+.filter-btn:hover{color:var(--text);border-color:var(--cyan)}
+.filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(88,101,242,.18);background:rgba(5,9,18,.7);margin-top:20px}
+.footer-inner{
+  max-width:1200px;margin:0 auto;padding:22px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);
+}
+.footer a{color:var(--dim);font-weight:600}
+.footer a:hover{color:var(--cyan)}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:200;
+  padding:12px 18px;border-radius:12px;
+  background:#0d182b;border:1px solid var(--cyan);
+  color:#fff;font-size:13px;font-weight:600;
+  box-shadow:0 12px 36px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(10px);transition:.25s;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.error{border-color:var(--red)}
+.toast.success{border-color:var(--green)}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  .header-inner{height:64px;padding:0 14px;gap:8px}
+  .logo,.logo img{height:36px}
+  .brand-name{font-size:13px}
+  .brand-sub{font-size:8.5px;letter-spacing:1.6px}
+  .h-btn{padding:8px 11px;font-size:12px}
+  .main{padding:24px 14px 50px}
+  .hero h1{font-size:24px}
+  .rule-box{flex-direction:column;padding:15px;gap:10px}
+  .panel{padding:16px}
+  .admin-user-row .actions{margin-left:0;width:100%}
+  .modal{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo"><img src="/logo.png" alt="Atlantia RP"></a>
+    <div class="brand">
+      <span class="brand-name">Atlantia</span>
+      <span class="brand-sub">RP</span>
+    </div>
+    <div class="header-spacer"></div>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> Поддержка игроков</div>
+    <h1>Обжалование наказаний и заявки на разбан</h1>
+    <p>Если вы получили блокировку или иное наказание и считаете его несправедливым — подайте заявку на рассмотрение. Заявки проверяют представители Руководства и Технические Админы проекта.</p>
+  </section>
+
+  <div class="rule-box">
+    <div class="rule-icon">⚖️</div>
+    <div>
+      <div class="rule-label">Правило проекта</div>
+      <div class="rule-text">
+        <b>Пункт 3.4:</b> Обжаловать любое наказание можно на форуме, а также в разделе заявок на разбан в общих Discord-серверах проекта.
+      </div>
+    </div>
+  </div>
+
+  <div class="info-block">
+    <span class="ico">🛡️</span>
+    <div>
+      <b style="color:#fff">Кто рассматривает заявки:</b>
+      представители <b style="color:#fca5a5">Руководства</b> и <b style="color:#d8b4fe">Технические Админы</b> проекта.
+      Решение фиксируется в заявке с указанием ника администратора и его роли.
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: form + my requests -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">Подать заявку на разбан</div>
+        <div class="panel-sub">Заполните форму. После отправки заявка появится в списке ниже со статусом «На рассмотрении».</div>
+        <div id="formNotice"></div>
+        <form id="appealForm" style="display:none">
+          <div class="f-row">
+            <label>Ваш Discord (никнейм или ID)</label>
+            <input type="text" id="fDiscord" placeholder="например, user#0001 или 123456789012345678" required>
+          </div>
+          <div class="f-row">
+            <label>Площадка, где выдано наказание</label>
+            <select id="fPlatform" required>
+              <option value="Общий Discord">Общий Discord</option>
+              <option value="Торговая площадка">Торговая площадка</option>
+              <option value="Форум">Форум</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label>Никнейм администратора (если известен)</label>
+            <input type="text" id="fAdmin" placeholder="необязательно">
+          </div>
+          <div class="f-row">
+            <label>Ссылка на скриншот наказания</label>
+            <input type="url" id="fShot" placeholder="https://...">
+          </div>
+          <div class="f-row">
+            <label>Подробное описание ситуации</label>
+            <textarea id="fDesc" placeholder="Опишите спокойно, без оскорблений..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Отправить заявку на рассмотрение</button>
+        </form>
+        <div id="formLocked" style="display:none">
+          <button class="btn btn-cyan btn-full" id="openAuthFromForm">Войти / Зарегистрироваться, чтобы подать заявку</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Мои заявки</div>
+        <div class="panel-sub">Здесь отображаются все ваши обращения и их статус.</div>
+        <div id="myRequests"><div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: discord cards -->
+    <div>
+      <div class="panel">
+        <div class="panel-title">Официальные каналы</div>
+        <div class="panel-sub">Дополнительные площадки для обжалования</div>
+        <div class="dc-cards">
+          <div class="dc-card">
+            <h4>💬 Общий Discord проекта</h4>
+            <p>Апелляции на блокировки в основном сервере и общих каналах</p>
+            <a href="#" class="dc-link" target="_blank" rel="noopener">🎧 Перейти в Discord</a>
+          </div>
+          <div class="dc-card">
+            <h4>🛒 Торговая площадка / Фракции</h4>
+            <p>Обжалование наказаний на торговой площадке и в дискордах фракций</p>
+            <a href="#" class="dc-link" target="_blank" rel="noopener">🎧 Перейти в Discord</a>
+          </div>
+          <div class="dc-card">
+            <h4>📋 Официальный форум</h4>
+            <p>Заявки на разбан игрового аккаунта и обжалование действий администрации</p>
+            <a href="#" class="dc-link alt" target="_blank" rel="noopener">🌐 Открыть форум</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Памятка</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--dim)">
+          <li>• Укажите Discord ID / тег или Static ID / никнейм.</li>
+          <li>• Прикрепите скриншот выдачи наказания.</li>
+          <li>• Опишите ситуацию спокойно и без оскорблений.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© 2026 Atlantia RP. Все права защищены.</span>
+    <a href="/">Вернуться на главную</a>
+  </div>
+</footer>
+
+<!-- MODAL BACKDROP -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ВАЖНО: Пароль супер-админа smokeswag по умолчанию: admin123
+   Измените его в SUPER_ADMIN_PASS ниже, если нужно.
+   ============================================================ */
+(function(){
+  const SUPER_ADMIN_LOGIN = 'smokeswag';
+  const SUPER_ADMIN_PASS = 'GgSmokeswagGg170217Code';
+
+  const ROLES = [
+    {id:'leader', name:'Руководство', cls:'role-leader'},
+    {id:'tech', name:'Технический Админ', cls:'role-tech'},
+    {id:'chief', name:'Главный Админ Chicago', cls:'role-chief'},
+    {id:'admin', name:'Администратор Chicago', cls:'role-admin'},
+    {id:'pr', name:'PR Мененджер', cls:'role-pr'},
+    {id:'media-giant', name:'Медиа-Гигант', cls:'role-media-giant'},
+    {id:'media', name:'Медиа', cls:'role-media'},
+    {id:'player', name:'Игрок', cls:'role-player'}
+  ];
+  const ROLE_BY_ID = Object.fromEntries(ROLES.map(r=>[r.id,r]));
+
+  const LS_USERS = 'atlantia_razban_users';
+  const LS_REQS = 'atlantia_razban_requests';
+  const LS_SESSION = 'atlantia_razban_session';
+
+  const DB = {
+    getUsers(){ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); },
+    saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); },
+    getReqs(){ return JSON.parse(localStorage.getItem(LS_REQS) || '[]'); },
+    saveReqs(r){ localStorage.setItem(LS_REQS, JSON.stringify(r)); },
+    getSession(){ return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); },
+    saveSession(s){ localStorage.setItem(LS_SESSION, JSON.stringify(s)); },
+    clearSession(){ localStorage.removeItem(LS_SESSION); }
+  };
+
+  // Инициализация супер-админа
+  function ensureSuperAdmin(){
+    const users = DB.getUsers();
+    const idx = users.findIndex(u => u.login === SUPER_ADMIN_LOGIN);
+    if(idx === -1){
+      users.push({login: SUPER_ADMIN_LOGIN, password: SUPER_ADMIN_PASS, role:'leader'});
+      DB.saveUsers(users);
+    } else {
+      users[idx].role = 'leader';
+      DB.saveUsers(users);
+    }
+  }
+
+  function currentUser(){
+    const s = DB.getSession();
+    if(!s) return null;
+    return DB.getUsers().find(u => u.login === s.login) || null;
+  }
+
+  function toast(msg, type){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(()=>el.className='toast', 2600);
+  }
+
+  function roleBadge(roleId){
+    const r = ROLE_BY_ID[roleId] || ROLE_BY_ID['player'];
+    return `<span class="role-badge ${r.cls}">${r.name}</span>`;
+  }
+
+  function statusBadge(status){
+    const map = {
+      pending:['status-pending','На рассмотрении'],
+      approved:['status-approved','Одобрено'],
+      rejected:['status-rejected','Отклонено']
+    };
+    const [cls, label] = map[status] || map.pending;
+    return `<span class="status-badge ${cls}">${label}</span>`;
+  }
+
+  // ---------- HEADER AUTH ----------
+  function renderHeader(){
+    const area = document.getElementById('authArea');
+    const user = currentUser();
+    if(user){
+      const canAdmin = ['leader','tech'].includes(user.role);
+      area.innerHTML = `
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${canAdmin ? `<button class="h-btn gold" id="adminBtn">⚙️ Админ-панель</button>` : ''}
+          <div class="user-chip">
+            <div class="ava">${user.login[0].toUpperCase()}</div>
+            <div>
+              <div class="uname">${user.login}</div>
+              <div class="role-badge ${ROLE_BY_ID[user.role].cls}">${ROLE_BY_ID[user.role].name}</div>
+            </div>
+          </div>
+          <button class="h-btn" id="logoutBtn">Выйти</button>
+        </div>
+      `;
+      document.getElementById('logoutBtn').onclick = () => {
+        DB.clearSession();
+        renderHeader();
+        renderFormState();
+        renderMyRequests();
+        toast('Вы вышли из аккаунта');
+      };
+      if(canAdmin){
+        document.getElementById('adminBtn').onclick = openAdminPanel;
+      }
+    } else {
+      area.innerHTML = `
+        <button class="h-btn primary" id="openAuthBtn">Войти / Профиль</button>
+      `;
+      document.getElementById('openAuthBtn').onclick = () => openAuthModal('login');
+    }
+  }
+
+  // ---------- FORM STATE ----------
+  function renderFormState(){
+    const user = currentUser();
+    const form = document.getElementById('appealForm');
+    const locked = document.getElementById('formLocked');
+    if(user){
+      form.style.display = 'block';
+      locked.style.display = 'none';
+    } else {
+      form.style.display = 'none';
+      locked.style.display = 'block';
+    }
+  }
+
+  document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
+
+  // ---------- MY REQUESTS ----------
+  function renderMyRequests(){
+    const el = document.getElementById('myRequests');
+    const user = currentUser();
+    if(!user){
+      el.innerHTML = '<div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div>';
+      return;
+    }
+    const reqs = DB.getReqs().filter(r => r.author === user.login).sort((a,b)=>b.id-a.id);
+    if(!reqs.length){
+      el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>';
+      return;
+    }
+    el.innerHTML = reqs.map(r => renderReqCard(r, false)).join('');
+  }
+
+  function renderReqCard(r, adminMode){
+    const verdict = r.status === 'approved' ? `
+      <div class="req-verdict approved">✅ Разбан одобрен${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
+    ` : r.status === 'rejected' ? `
+      <div class="req-verdict rejected">❌ Заявка отклонена${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
+    ` : '';
+
+    const resolved = r.resolvedBy ? `
+      <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole)}</div>
+    ` : '';
+
+    const adminForm = adminMode && r.status === 'pending' ? `
+      <div style="margin-top:10px">
+        <div class="f-row">
+          <label>Комментарий администратора (причина/вердикт)</label>
+          <textarea id="cmt_${r.id}" placeholder="Например: нарушение не подтверждено..." style="min-height:60px"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
+          <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
+        </div>
+      </div>
+    ` : '';
+
+    return `
+      <div class="req-card">
+        <div class="req-head">
+          <span class="req-author">${esc(r.author)}</span>
+          ${statusBadge(r.status)}
+          <span class="req-date">${new Date(r.date).toLocaleString('ru-RU')}</span>
+        </div>
+        <div class="req-row">Discord: <b>${esc(r.discord)}</b></div>
+        <div class="req-row">Площадка: <b>${esc(r.platform)}</b></div>
+        ${r.adminNick ? `<div class="req-row">Администратор: <b>${esc(r.adminNick)}</b></div>` : ''}
+        ${r.screenshot ? `<div class="req-row">Скриншот: <a href="${esc(r.screenshot)}" target="_blank" rel="noopener" style="color:var(--cyan)">открыть</a></div>` : ''}
+        <div class="req-text">${esc(r.description)}</div>
+        ${verdict}
+        ${resolved}
+        ${adminForm}
+      </div>
+    `;
+  }
+
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  // ---------- SUBMIT FORM ----------
+  document.getElementById('appealForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const user = currentUser();
+    if(!user){ toast('Сначала войдите', 'error'); return; }
+    const discord = document.getElementById('fDiscord').value.trim();
+    const platform = document.getElementById('fPlatform').value;
+    const adminNick = document.getElementById('fAdmin').value.trim();
+    const screenshot = document.getElementById('fShot').value.trim();
+    const description = document.getElementById('fDesc').value.trim();
+    if(!discord || !description){ toast('Заполните обязательные поля', 'error'); return; }
+
+    const reqs = DB.getReqs();
+    const id = reqs.length ? Math.max(...reqs.map(r=>r.id)) + 1 : 1;
+    reqs.push({
+      id, author:user.login, discord, platform, adminNick, screenshot,
+      description, status:'pending', adminComment:'', resolvedBy:'', resolvedRole:'',
+      date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    document.getElementById('appealForm').reset();
+    renderMyRequests();
+    toast('Заявка отправлена на рассмотрение', 'success');
+  });
+
+  // ---------- AUTH MODAL ----------
+  function openAuthModal(mode){
+    const backdrop = document.getElementById('modalBackdrop');
+    const box = document.getElementById('modalBox');
+    if(mode === 'login'){
+      box.innerHTML = `
+        <button class="close" id="mClose">✕</button>
+        <h2>Вход</h2>
+        <p class="sub">Войдите по никнейму и паролю или зарегистрируйтесь.</p>
+        <div class="f-row"><label>Никнейм</label><input id="aLogin" type="text" placeholder="Ваш ник"></div>
+        <div class="f-row"><label>Пароль</label><input id="aPass" type="password" placeholder="Пароль"></div>
+        <div class="modal-error" id="aErr"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="aSubmit" style="flex:1">Войти</button>
+          <button class="btn btn-ghost" id="aSwitch">Регистрация</button>
+        </div>
+      `;
+      document.getElementById('aSubmit').onclick = () => {
+        const login = document.getElementById('aLogin').value.trim();
+        const pass = document.getElementById('aPass').value;
+        const err = document.getElementById('aErr');
+        err.textContent = '';
+        if(!login || !pass){ err.textContent = 'Заполните все поля'; return; }
+        const users = DB.getUsers();
+        const u = users.find(x => x.login === login && x.password === pass);
+        if(!u){ err.textContent = 'Неверный ник или пароль'; return; }
+        DB.saveSession({login: u.login});
+        backdrop.classList.remove('open');
+        renderHeader();
+        renderFormState();
+        renderMyRequests();
+        toast('Добро пожаловать, ' + u.login, 'success');
+      };
+      document.getElementById('aSwitch').onclick = () => openAuthModal('register');
+    } else {
+      box.innerHTML = `
+        <button class="close" id="mClose">✕</button>
+        <h2>Регистрация</h2>
+        <p class="sub">Создайте аккаунт, чтобы подавать заявки на разбан.</p>
+        <div class="f-row"><label>Никнейм</label><input id="aLogin" type="text" placeholder="Минимум 3 символа"></div>
+        <div class="f-row"><label>Пароль</label><input id="aPass" type="password" placeholder="Минимум 4 символа"></div>
+        <div class="f-row"><label>Повторите пароль</label><input id="aPass2" type="password" placeholder="Ещё раз"></div>
+        <div class="modal-error" id="aErr"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="aSubmit" style="flex:1">Создать</button>
+          <button class="btn btn-ghost" id="aSwitch">Вход</button>
+        </div>
+      `;
+      document.getElementById('aSubmit').onclick = () => {
+        const login = document.getElementById('aLogin').value.trim();
+        const pass = document.getElementById('aPass').value;
+        const pass2 = document.getElementById('aPass2').value;
+        const err = document.getElementById('aErr');
+        err.textContent = '';
+        if(login.length < 3){ err.textContent = 'Ник минимум 3 символа'; return; }
+        if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
+        if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
+        const users = DB.getUsers();
+        if(users.find(u => u.login === login)){ err.textContent = 'Ник занят'; return; }
+        users.push({login, password:pass, role:'player'});
+        DB.saveUsers(users);
+        DB.saveSession({login});
+        backdrop.classList.remove('open');
+        renderHeader();
+        renderFormState();
+        renderMyRequests();
+        toast('Аккаунт создан', 'success');
+      };
+      document.getElementById('aSwitch').onclick = () => openAuthModal('login');
+    }
+    document.getElementById('mClose').onclick = () => backdrop.classList.remove('open');
+    backdrop.classList.add('open');
+  }
+
+  // ---------- ADMIN PANEL ----------
+  function openAdminPanel(){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)) return;
+    const backdrop = document.getElementById('modalBackdrop');
+    const box = document.getElementById('modalBox');
+    box.classList.add('wide');
+    box.innerHTML = `
+      <button class="close" id="mClose">✕</button>
+      <h2>Админ-панель</h2>
+      <p class="sub">Управление ролями и рассмотрение заявок.</p>
+      <div class="tabs">
+        ${user.role === 'leader' ? `<button class="tab active" data-tab="roles">👥 Управление ролями</button>` : ''}
+        <button class="tab ${user.role !== 'leader' ? 'active' : ''}" data-tab="requests">📋 Рассмотрение заявок</button>
+      </div>
+      <div id="tabContent"></div>
+    `;
+    document.getElementById('mClose').onclick = () => { backdrop.classList.remove('open'); box.classList.remove('wide'); };
+    backdrop.classList.add('open');
+
+    const tabs = box.querySelectorAll('.tab');
+    tabs.forEach(t => t.onclick = () => {
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      if(t.dataset.tab === 'roles') renderAdminRoles();
+      else renderAdminRequests();
+    });
+    if(user.role === 'leader') renderAdminRoles();
+    else renderAdminRequests();
+  }
+
+  function renderAdminRoles(){
+    const cont = document.getElementById('tabContent');
+    const users = DB.getUsers();
+    cont.innerHTML = `
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-title" style="font-size:14px">Выдать роль по нику</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <input id="grantLogin" type="text" placeholder="Никнейм" style="flex:1;min-width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text)">
+          <select id="grantRole" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0e1a2e;color:var(--text)">
+            ${ROLES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}
+          </select>
+          <button class="btn btn-cyan btn-sm" id="grantBtn">Выдать роль</button>
+        </div>
+        <div class="modal-error" id="grantErr"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="font-size:14px">Пользователи (${users.length})</div>
+        <div id="userList" style="margin-top:10px"></div>
+      </div>
+    `;
+    document.getElementById('grantBtn').onclick = () => {
+      const login = document.getElementById('grantLogin').value.trim();
+      const role = document.getElementById('grantRole').value;
+      const err = document.getElementById('grantErr');
+      err.textContent = '';
+      if(login.length < 2){ err.textContent = 'Введите никнейм'; return; }
+      const list = DB.getUsers();
+      let u = list.find(x => x.login === login);
+      if(!u){
+        list.push({login, password:'', role});
+        DB.saveUsers(list);
+        toast('Пользователь создан с ролью ' + ROLE_BY_ID[role].name, 'success');
+      } else {
+        if(u.login === SUPER_ADMIN_LOGIN){ err.textContent = 'Нельзя изменить роль супер-админа'; return; }
+        u.role = role;
+        DB.saveUsers(list);
+        toast('Роль обновлена', 'success');
+      }
+      renderAdminRoles();
+      renderHeader();
+    };
+    const listEl = document.getElementById('userList');
+    listEl.innerHTML = users.map(u => `
+      <div class="admin-user-row">
+        <div class="ava" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff">${u.login[0].toUpperCase()}</div>
+        <span class="name">${esc(u.login)}</span>
+        ${roleBadge(u.role)}
+        <div class="actions">
+          <select data-user="${esc(u.login)}">
+            ${ROLES.map(r=>`<option value="${r.id}" ${r.id===u.role?'selected':''}>${r.name}</option>`).join('')}
+          </select>
+          <button class="btn btn-cyan btn-sm" data-save="${esc(u.login)}">Сохранить</button>
+        </div>
+      </div>
+    `).join('');
+    listEl.querySelectorAll('[data-save]').forEach(btn => {
+      btn.onclick = () => {
+        const login = btn.dataset.save;
+        const sel = listEl.querySelector(`select[data-user="${CSS.escape(login)}"]`);
+        const role = sel.value;
+        if(login === SUPER_ADMIN_LOGIN){ toast('Нельзя изменить супер-админа', 'error'); return; }
+        const list = DB.getUsers();
+        const u = list.find(x => x.login === login);
+        if(u){ u.role = role; DB.saveUsers(list); toast('Роль сохранена', 'success'); renderAdminRoles(); renderHeader(); }
+      };
+    });
+  }
+
+  function renderAdminRequests(filter){
+    filter = filter || 'all';
+    const cont = document.getElementById('tabContent');
+    const all = DB.getReqs().sort((a,b)=>b.id-a.id);
+    const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
+    cont.innerHTML = `
+      <div class="filters">
+        <button class="filter-btn ${filter==='all'?'active':''}" data-f="all">Все (${all.length})</button>
+        <button class="filter-btn ${filter==='pending'?'active':''}" data-f="pending">На рассмотрении (${all.filter(r=>r.status==='pending').length})</button>
+        <button class="filter-btn ${filter==='approved'?'active':''}" data-f="approved">Одобрено (${all.filter(r=>r.status==='approved').length})</button>
+        <button class="filter-btn ${filter==='rejected'?'active':''}" data-f="rejected">Отклонено (${all.filter(r=>r.status==='rejected').length})</button>
+      </div>
+      <div id="adminReqList"></div>
+    `;
+    cont.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => renderAdminRequests(b.dataset.f));
+    const listEl = document.getElementById('adminReqList');
+    if(!filtered.length){
+      listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
+    } else {
+      listEl.innerHTML = filtered.map(r => renderReqCard(r, true)).join('');
+    }
+    listEl.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(+b.dataset.approve, 'approved'));
+    listEl.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(+b.dataset.reject, 'rejected'));
+  }
+
+  function resolveReq(id, status){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)) return;
+    const cmtEl = document.getElementById('cmt_' + id);
+    const comment = cmtEl ? cmtEl.value.trim() : '';
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r) return;
+    r.status = status;
+    r.adminComment = comment;
+    r.resolvedBy = user.login;
+    r.resolvedRole = user.role;
+    DB.saveReqs(reqs);
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    renderMyRequests();
+    toast(status === 'approved' ? 'Разбан одобрен' : 'Заявка отклонена', status === 'approved' ? 'success' : 'error');
+  }
+
+  // ---------- INIT ----------
+  ensureSuperAdmin();
+  renderHeader();
+  renderFormState();
+  renderMyRequests();
+
+  // close modal on backdrop
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if(e.target.id === 'modalBackdrop'){
+      e.target.classList.remove('open');
+      document.getElementById('modalBox').classList.remove('wide');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
