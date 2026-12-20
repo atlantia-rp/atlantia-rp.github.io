@@ -344,9 +344,6 @@ input,textarea,select{font-family:inherit}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============================================================
-   СУПЕР-АДМИН: логин и пароль
-   ============================================================ */
 const SUPER_ADMIN_LOGIN = 'smokeswag';
 const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
 
@@ -435,24 +432,17 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function timeStr(iso){ try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; } }
 
-  function getAvatar(login){
-    const av = DB.getAvatars();
-    return av[login] || '';
-  }
+  function getAvatar(login){ return DB.getAvatars()[login] || ''; }
   function setAvatar(login, dataUrl){
     const av = DB.getAvatars();
     if(dataUrl) av[login] = dataUrl; else delete av[login];
     DB.saveAvatars(av);
   }
-
   function avatarHtml(login, cls){
     const url = getAvatar(login);
-    if(url){
-      return `<div class="${cls}"><img src="${url}" alt=""></div>`;
-    }
+    if(url) return `<div class="${cls}"><img src="${url}" alt=""></div>`;
     return `<div class="${cls}">${esc((login||'?')[0].toUpperCase())}</div>`;
   }
-
   function botAvatarHtml(){
     return `<div class="cm-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
   }
@@ -476,8 +466,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
         </div>
       `;
       document.getElementById('logoutBtn').onclick = () => {
-        DB.clearSession();
-        renderHeader(); renderFormState(); renderMyRequests();
+        DB.clearSession(); renderHeader(); renderFormState(); renderMyRequests();
         toast('Вы вышли из аккаунта');
       };
       document.getElementById('userChip').onclick = openProfileModal;
@@ -489,8 +478,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function openProfileModal(){
-    const user = currentUser();
-    if(!user) return;
+    const user = currentUser(); if(!user) return;
     const backdrop = document.getElementById('modalBackdrop');
     const box = document.getElementById('modalBox');
     box.classList.remove('wide');
@@ -518,8 +506,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     document.getElementById('mClose').onclick = () => backdrop.classList.remove('open');
     let pending = getAvatar(user.login);
     document.getElementById('avaFile').onchange = e => {
-      const file = e.target.files[0];
-      if(!file) return;
+      const file = e.target.files[0]; if(!file) return;
       if(file.size > 1024*1024){ toast('Файл больше 1 МБ', 'error'); return; }
       const reader = new FileReader();
       reader.onload = ev => {
@@ -534,8 +521,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     document.getElementById('avaSave').onclick = () => {
       setAvatar(user.login, pending);
       backdrop.classList.remove('open');
-      renderHeader();
-      renderMyRequests();
+      renderHeader(); renderMyRequests();
       toast('Аватарка сохранена', 'success');
     };
     backdrop.classList.add('open');
@@ -548,7 +534,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     if(user){ form.style.display='block'; locked.style.display='none'; }
     else { form.style.display='none'; locked.style.display='block'; }
   }
-
   document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
 
   function renderMyRequests(){
@@ -607,9 +592,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     const assigned = r.assignedTo ? `
       <div class="req-row" style="margin-top:4px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>
     ` : '';
-
     const msgCount = (r.chat || []).length;
-
     let actions = '';
     if(mode === 'player'){
       actions += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
@@ -625,7 +608,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
         <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>`;
     }
-
     return `
       <div class="req-card" data-req="${r.id}">
         <div class="req-head">
@@ -651,7 +633,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
     container.querySelectorAll('[data-openchat]').forEach(b => b.onclick = () => openChatWindow(+b.dataset.openchat));
   }
-
   function bindAdminActions(container){
     container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
     container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
@@ -659,16 +640,13 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function deleteReq(id){
-    const user = currentUser();
-    if(!user){ toast('Нет прав', 'error'); return; }
+    const user = currentUser(); if(!user){ toast('Нет прав', 'error'); return; }
     const reqs = DB.getReqs();
-    const idx = reqs.findIndex(x => x.id === id);
-    if(idx === -1) return;
+    const idx = reqs.findIndex(x => x.id === id); if(idx === -1) return;
     const r = reqs[idx];
     const canDelete = ['leader','tech'].includes(user.role) || r.author === user.login;
     if(!canDelete){ toast('Нет прав', 'error'); return; }
-    reqs.splice(idx, 1);
-    DB.saveReqs(reqs);
+    reqs.splice(idx, 1); DB.saveReqs(reqs);
     closeChatWindow();
     renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
     renderMyRequests();
@@ -695,8 +673,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function openChatWindow(id){
-    const win = document.getElementById('chatWindow');
-    win.classList.add('open');
+    document.getElementById('chatWindow').classList.add('open');
     renderChatWindow(id);
   }
   function closeChatWindow(){
@@ -706,8 +683,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   function renderChatWindow(id){
     const user = currentUser();
     const reqs = DB.getReqs();
-    const r = reqs.find(x => x.id === id);
-    if(!r) return;
+    const r = reqs.find(x => x.id === id); if(!r) return;
     const box = document.getElementById('chatBox');
     const isAdmin = user && ['leader','tech'].includes(user.role);
     const isOwner = user && user.login === r.author;
@@ -743,9 +719,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
       }
     }
 
-    const canSend = r.status === 'pending' && (
-      (isAdmin && r.assignedTo === user.login) || isOwner
-    );
+    const canSend = r.status === 'pending' && ((isAdmin && r.assignedTo === user.login) || isOwner);
 
     box.innerHTML = `
       <div class="chat-top">
@@ -780,8 +754,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     if(sendBtn){
       sendBtn.onclick = () => {
         const inp = document.getElementById('chatInput');
-        const val = inp.value.trim();
-        if(!val) return;
+        const val = inp.value.trim(); if(!val) return;
         sendMessage(id, val);
       };
       const inp = document.getElementById('chatInput');
@@ -800,8 +773,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function renderQuickTools(r){
-    const user = currentUser();
-    if(!user) return '';
+    const user = currentUser(); if(!user) return '';
     const all = DB.getQuickAll();
     const custom = all[user.login] || [];
     return `
@@ -828,8 +800,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function sendMessage(id, text){
-    const user = currentUser();
-    if(!user){ toast('Сначала войдите', 'error'); return; }
+    const user = currentUser(); if(!user){ toast('Сначала войдите', 'error'); return; }
     const reqs = DB.getReqs();
     const r = reqs.find(x => x.id === id);
     if(!r || r.status !== 'pending') return;
@@ -837,9 +808,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     const isOwner = r.author === user.login;
     if(!isAdmin && !isOwner){ toast('Нет прав', 'error'); return; }
     r.chat = r.chat || [];
-    r.chat.push({
-      type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()
-    });
+    r.chat.push({type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()});
     DB.saveReqs(reqs);
     renderChatWindow(id);
     renderMyRequests();
@@ -851,11 +820,9 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function addQuick(){
-    const user = currentUser();
-    if(!user) return;
+    const user = currentUser(); if(!user) return;
     const input = document.getElementById('newQuick');
-    const val = input.value.trim();
-    if(!val) return;
+    const val = input.value.trim(); if(!val) return;
     const all = DB.getQuickAll();
     all[user.login] = all[user.login] || [];
     all[user.login].push(val);
@@ -865,8 +832,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   }
 
   function delQuick(idx){
-    const user = currentUser();
-    if(!user) return;
+    const user = currentUser(); if(!user) return;
     const all = DB.getQuickAll();
     if(all[user.login]){
       all[user.login].splice(idx, 1);
@@ -884,26 +850,14 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     if(by === 'admin'){
       if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
       if(r.assignedTo !== user.login){ toast('Сначала возьмите заявку', 'error'); return; }
-      r.resolvedBy = user.login;
-      r.resolvedRole = user.role;
-      r.status = status;
+      r.resolvedBy = user.login; r.resolvedRole = user.role; r.status = status;
       r.chat = r.chat || [];
-      r.chat.push({
-        type:'bot',
-        text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} ${status==='approved'?'<b>одобрил</b>':'<b>отклонил</b>'} вашу заявку.`,
-        date: new Date().toISOString()
-      });
+      r.chat.push({type:'bot', text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} ${status==='approved'?'<b>одобрил</b>':'<b>отклонил</b>'} вашу заявку.`, date: new Date().toISOString()});
     } else {
       if(!user || user.login !== r.author){ toast('Нет прав', 'error'); return; }
-      r.resolvedBy = user.login;
-      r.resolvedRole = 'player';
-      r.status = status;
+      r.resolvedBy = user.login; r.resolvedRole = 'player'; r.status = status;
       r.chat = r.chat || [];
-      r.chat.push({
-        type:'msg', author: user.login, role: 'player',
-        text: status === 'approved' ? 'Мне помогли' : 'Мне не помогли',
-        date: new Date().toISOString()
-      });
+      r.chat.push({type:'msg', author: user.login, role: 'player', text: status === 'approved' ? 'Мне помогли' : 'Мне не помогли', date: new Date().toISOString()});
     }
     DB.saveReqs(reqs);
     renderChatWindow(id);
@@ -926,12 +880,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     if(!discord || !description){ toast('Заполните обязательные поля', 'error'); return; }
     const reqs = DB.getReqs();
     const id = reqs.length ? Math.max(...reqs.map(r=>r.id)) + 1 : 1;
-    reqs.push({
-      id, author:user.login, discord, platform, adminNick, screenshot,
-      description, status:'pending', adminComment:'', resolvedBy:'', resolvedRole:'',
-      assignedTo:'', assignedRole:'', chat:[],
-      date: new Date().toISOString()
-    });
+    reqs.push({id, author:user.login, discord, platform, adminNick, screenshot, description, status:'pending', adminComment:'', resolvedBy:'', resolvedRole:'', assignedTo:'', assignedRole:'', chat:[], date: new Date().toISOString()});
     DB.saveReqs(reqs);
     document.getElementById('appealForm').reset();
     renderMyRequests();
@@ -958,8 +907,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
       document.getElementById('aSubmit').onclick = () => {
         const login = document.getElementById('aLogin').value.trim();
         const pass = document.getElementById('aPass').value;
-        const err = document.getElementById('aErr');
-        err.textContent = '';
+        const err = document.getElementById('aErr'); err.textContent = '';
         if(!login || !pass){ err.textContent = 'Заполните все поля'; return; }
         const users = DB.getUsers();
         const u = users.find(x => x.login === login && x.password === pass);
@@ -988,16 +936,14 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
         const login = document.getElementById('aLogin').value.trim();
         const pass = document.getElementById('aPass').value;
         const pass2 = document.getElementById('aPass2').value;
-        const err = document.getElementById('aErr');
-        err.textContent = '';
+        const err = document.getElementById('aErr'); err.textContent = '';
         if(login.length < 3){ err.textContent = 'Ник минимум 3 символа'; return; }
         if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
         if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
         const users = DB.getUsers();
         if(users.find(u => u.login === login)){ err.textContent = 'Ник занят'; return; }
         users.push({login, password:pass, role:'player'});
-        DB.saveUsers(users);
-        DB.saveSession({login});
+        DB.saveUsers(users); DB.saveSession({login});
         backdrop.classList.remove('open');
         renderHeader(); renderFormState(); renderMyRequests();
         toast('Аккаунт создан', 'success');
@@ -1031,16 +977,14 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     tabs.forEach(t => t.onclick = () => {
       tabs.forEach(x=>x.classList.remove('active'));
       t.classList.add('active');
-      if(t.dataset.tab === 'roles') renderAdminRoles();
-      else renderAdminRequests();
+      if(t.dataset.tab === 'roles') renderAdminRoles(); else renderAdminRequests();
     });
     document.getElementById('refreshAdmin').onclick = () => {
       const active = box.querySelector('.tab.active')?.dataset.tab || 'requests';
       if(active === 'roles') renderAdminRoles(); else renderAdminRequests();
       toast('Список обновлён');
     };
-    if(user.role === 'leader') renderAdminRoles();
-    else renderAdminRequests();
+    if(user.role === 'leader') renderAdminRoles(); else renderAdminRequests();
   }
 
   function renderAdminRoles(){
@@ -1066,20 +1010,14 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     document.getElementById('grantBtn').onclick = () => {
       const login = document.getElementById('grantLogin').value.trim();
       const role = document.getElementById('grantRole').value;
-      const err = document.getElementById('grantErr');
-      err.textContent = '';
+      const err = document.getElementById('grantErr'); err.textContent = '';
       if(login.length < 2){ err.textContent = 'Введите логин'; return; }
       const list = DB.getUsers();
       let u = list.find(x => x.login === login);
-      if(!u){
-        list.push({login, password:'', role});
-        DB.saveUsers(list);
-        toast('Логин создан с ролью ' + ROLE_BY_ID[role].name, 'success');
-      } else {
+      if(!u){ list.push({login, password:'', role}); DB.saveUsers(list); toast('Логин создан с ролью ' + ROLE_BY_ID[role].name, 'success'); }
+      else {
         if(u.login === SUPER_ADMIN_LOGIN){ err.textContent = 'Нельзя изменить роль супер-админа'; return; }
-        u.role = role;
-        DB.saveUsers(list);
-        toast('Роль обновлена', 'success');
+        u.role = role; DB.saveUsers(list); toast('Роль обновлена', 'success');
       }
       renderAdminRoles(); renderHeader();
     };
@@ -1112,8 +1050,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
 
   function renderAdminRequests(filter){
     filter = filter || 'all';
-    const cont = document.getElementById('tabContent');
-    if(!cont) return;
+    const cont = document.getElementById('tabContent'); if(!cont) return;
     const all = DB.getReqs().sort((a,b)=>b.id-a.id);
     const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
     cont.innerHTML = `
@@ -1128,21 +1065,13 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
     cont.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => renderAdminRequests(b.dataset.f));
     const listEl = document.getElementById('adminReqList');
     let toShow = filtered;
-    if(filter === 'pending'){
-      toShow = filtered.filter(r => !r.assignedTo);
-    }
-    if(!toShow.length){
-      listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
-    } else {
-      listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join('');
-      bindAdminActions(listEl);
-    }
+    if(filter === 'pending'){ toShow = filtered.filter(r => !r.assignedTo); }
+    if(!toShow.length){ listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>'; }
+    else { listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join(''); bindAdminActions(listEl); }
   }
 
   ensureSuperAdmin();
-  renderHeader();
-  renderFormState();
-  renderMyRequests();
+  renderHeader(); renderFormState(); renderMyRequests();
 
   document.getElementById('modalBackdrop').addEventListener('click', e => {
     if(e.target.id === 'modalBackdrop'){
@@ -1155,6 +1084,5 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code';
   });
 })();
 </script>
-
 </body>
 </html>
