@@ -9,21 +9,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#050912;
-  --card:rgba(14,24,42,.82);
-  --border:rgba(88,101,242,.22);
-  --border2:rgba(30,167,255,.22);
-  --discord:#5865F2;
-  --discord2:#4752c4;
-  --cyan:#1ea7ff;
-  --cyan2:#0b6fff;
-  --text:#e8f1ff;
-  --dim:#8fa6c7;
-  --muted:#5d7699;
-  --green:#22c55e;
-  --red:#ef4444;
-  --gold:#f59e0b;
-  --r:16px;
+  --bg:#050912;--card:rgba(14,24,42,.82);--border:rgba(88,101,242,.22);--border2:rgba(30,167,255,.22);
+  --discord:#5865F2;--discord2:#4752c4;--cyan:#1ea7ff;--cyan2:#0b6fff;--text:#e8f1ff;--dim:#8fa6c7;--muted:#5d7699;
+  --green:#22c55e;--red:#ef4444;--gold:#f59e0b;--r:16px;
 }
 html{scroll-behavior:smooth}
 body{
@@ -33,10 +21,8 @@ body{
     radial-gradient(900px 600px at 95% 0%, rgba(30,167,255,.16), transparent 60%),
     radial-gradient(800px 500px at 50% 110%, rgba(11,111,255,.12), transparent 60%),
     var(--bg);
-  color:var(--text);
-  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
-  font-size:14.5px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;
+  color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
 }
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -151,6 +137,35 @@ input,textarea,select{font-family:inherit}
 .modal .close:hover{border-color:var(--red);color:var(--red)}
 .modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
+/* ADMIN CHAT WINDOW (отдельная панель) */
+.chat-window{
+  display:none;
+}
+.chat-window.open{display:block;}
+.chat-header{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;
+}
+.chat-header h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
+.chat-back{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:10px;
+  border:1px solid var(--border2);background:rgba(16,32,56,.75);
+  color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;transition:.2s;
+}
+.chat-back:hover{border-color:var(--cyan);color:var(--cyan)}
+.chat-info{
+  padding:12px 14px;border-radius:12px;background:rgba(8,16,30,.7);
+  border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;color:var(--dim);
+}
+.chat-info b{color:var(--text)}
+.chat-scroll{
+  max-height:420px;overflow:auto;padding:14px;border-radius:12px;
+  background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);
+  display:flex;flex-direction:column;gap:10px;
+}
+.chat-scroll::-webkit-scrollbar{width:6px}
+.chat-scroll::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
+
 .tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap}
 .tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
 .tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
@@ -191,7 +206,6 @@ input,textarea,select{font-family:inherit}
 .quick-list{display:flex;flex-wrap:wrap;gap:6px}
 .quick-btn{padding:6px 11px;border-radius:9px;border:1px solid rgba(88,101,242,.4);background:rgba(16,32,56,.8);color:#dbe4ff;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
 .quick-btn:hover{border-color:var(--cyan);color:var(--cyan)}
-.quick-btn.add{border-style:dashed;color:#a5b4fc}
 .quick-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .quick-custom-item{display:inline-flex;align-items:center;gap:5px}
 .quick-custom-item .del{background:transparent;border:none;color:#f87171;font-weight:800;cursor:pointer;font-size:14px;padding:0 2px}
@@ -349,7 +363,7 @@ input,textarea,select{font-family:inherit}
    Поменяй SUPER_ADMIN_PASS на свой пароль здесь:
    ============================================================ */
 const SUPER_ADMIN_LOGIN = 'smokeswag';
-const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛЬ
+const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
 
 (function(){
   const ROLES = [
@@ -431,10 +445,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   }
 
   function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-  function timeStr(iso){
-    try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; }
-  }
+  function timeStr(iso){ try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; } }
 
   // ---------- HEADER ----------
   function renderHeader(){
@@ -457,9 +468,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       `;
       document.getElementById('logoutBtn').onclick = () => {
         DB.clearSession();
-        renderHeader();
-        renderFormState();
-        renderMyRequests();
+        renderHeader(); renderFormState(); renderMyRequests();
         toast('Вы вышли из аккаунта');
       };
       if(canAdmin) document.getElementById('adminBtn').onclick = openAdminPanel;
@@ -490,7 +499,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     bindReqActions(el);
   }
 
-  // ---------- REQUEST CARD ----------
+  // ---------- CHAT ----------
   function botAvatar(){
     return `<div class="chat-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
   }
@@ -533,7 +542,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
   }
 
   function renderReqCard(r, mode){
-    // mode: 'player' | 'admin'
     const verdict = r.status === 'approved' ? `
       <div class="req-verdict approved">✅ Разбан одобрен${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
     ` : r.status === 'rejected' ? `
@@ -551,22 +559,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     let actionBlock = '';
     const user = currentUser();
 
-    if(mode === 'admin'){
-      if(r.status === 'pending' && !r.assignedTo){
-        actionBlock += `<div class="chat-actions"><button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button></div>`;
-      }
-      const isMine = r.assignedTo === (user ? user.login : '');
-      if(r.status === 'pending' && isMine){
-        actionBlock += renderAdminChatTools(r);
-      }
-      if(r.status === 'pending' && isMine){
-        actionBlock += `<div class="chat-actions">
-          <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
-          <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
-          <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
-        </div>`;
-      }
-    } else if(mode === 'player'){
+    if(mode === 'player'){
       const hasAdminReply = (r.chat||[]).some(m => m.author !== r.author && m.type !== 'bot');
       if(r.status === 'pending' && hasAdminReply){
         actionBlock += `<div class="chat-actions">
@@ -597,6 +590,95 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     `;
   }
 
+  // ---------- ACTIONS ----------
+  function bindReqActions(container){
+    container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
+    container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
+  }
+
+  function takeReq(id){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(r.assignedTo){ toast('Заявка уже взята', 'error'); return; }
+    r.assignedTo = user.login;
+    r.assignedRole = user.role;
+    r.chat = r.chat || [];
+    r.chat.push({
+      type:'bot',
+      text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} взял вашу заявку на <b>рассмотрение.</b>`,
+      date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    openChatWindow(id);
+  }
+
+  function openChatWindow(id){
+    const cont = document.getElementById('tabContent');
+    cont.innerHTML = '';
+    const chatWin = document.createElement('div');
+    chatWin.className = 'chat-window open';
+    cont.appendChild(chatWin);
+    renderChatWindow(id);
+  }
+
+  function renderChatWindow(id){
+    const user = currentUser();
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r) return;
+    const cont = document.getElementById('tabContent');
+    let html = `
+      <div class="chat-header">
+        <button class="chat-back" id="chatBack">← Назад к списку</button>
+        <h3>Заявка #${r.id} — ${esc(r.author)}</h3>
+        ${statusBadge(r.status)}
+      </div>
+      <div class="chat-info">
+        <div>Discord: <b>${esc(r.discord)}</b></div>
+        <div>Площадка: <b>${esc(r.platform)}</b></div>
+        ${r.adminNick ? `<div>Администратор: <b>${esc(r.adminNick)}</b></div>` : ''}
+        ${r.screenshot ? `<div>Скриншот: <a href="${esc(r.screenshot)}" target="_blank" rel="noopener" style="color:var(--cyan)">открыть</a></div>` : ''}
+        <div style="margin-top:6px">Описание: ${esc(r.description)}</div>
+        ${r.assignedTo ? `<div style="margin-top:6px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>` : ''}
+      </div>
+      <div class="chat-scroll">${renderChat(r, 'admin') || '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:20px">Сообщений пока нет</div>'}</div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Написать сообщение...">
+        <button class="btn btn-cyan btn-sm" id="chatSend">Отправить</button>
+      </div>
+      ${renderAdminChatTools(r)}
+      <div class="chat-actions">
+        <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
+        <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
+        <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
+      </div>
+    `;
+    cont.innerHTML = html;
+
+    document.getElementById('chatBack').onclick = () => {
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    };
+    document.getElementById('chatSend').onclick = () => {
+      const inp = document.getElementById('chatInput');
+      const val = inp.value.trim();
+      if(!val) return;
+      sendAdminMessage(id, val);
+      inp.value = '';
+    };
+    document.getElementById('chatInput').addEventListener('keydown', e => {
+      if(e.key === 'Enter') document.getElementById('chatSend').click();
+    });
+    cont.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendAdminMessage(id, b.dataset.quick));
+    cont.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(id));
+    cont.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
+    cont.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    cont.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
+    cont.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+  }
+
   function renderAdminChatTools(r){
     const user = currentUser();
     if(!user) return '';
@@ -625,41 +707,6 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     `;
   }
 
-  // ---------- BIND ACTIONS ----------
-  function bindReqActions(container){
-    container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
-    container.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(+b.dataset.approve, 'approved', 'admin'));
-    container.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(+b.dataset.reject, 'rejected', 'admin'));
-    container.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(+b.dataset.close, 'approved', 'admin'));
-    container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
-    container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
-    container.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendAdminMessage(+b.dataset.reqid, b.dataset.quick));
-    container.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick(+b.dataset.addquick));
-    container.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
-  }
-
-  // ---------- ACTIONS ----------
-  function takeReq(id){
-    const user = currentUser();
-    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
-    const reqs = DB.getReqs();
-    const r = reqs.find(x => x.id === id);
-    if(!r || r.status !== 'pending') return;
-    if(r.assignedTo){ toast('Заявка уже взята', 'error'); return; }
-    r.assignedTo = user.login;
-    r.assignedRole = user.role;
-    r.chat = r.chat || [];
-    r.chat.push({
-      type:'bot',
-      text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} взял вашу заявку на <b>рассмотрение.</b>`,
-      date: new Date().toISOString()
-    });
-    DB.saveReqs(reqs);
-    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    renderMyRequests();
-    toast('Заявка взята в работу', 'success');
-  }
-
   function sendAdminMessage(id, text){
     const user = currentUser();
     if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
@@ -672,8 +719,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
       type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()
     });
     DB.saveReqs(reqs);
-    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
-    renderMyRequests();
+    renderChatWindow(id);
     toast('Сообщение отправлено', 'success');
   }
 
@@ -687,7 +733,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     all[user.login] = all[user.login] || [];
     all[user.login].push(val);
     DB.saveQuickAll(all);
-    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    renderChatWindow(id);
   }
 
   function delQuick(idx){
@@ -697,7 +743,8 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     if(all[user.login]){
       all[user.login].splice(idx, 1);
       DB.saveQuickAll(all);
-      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+      const activeReq = document.querySelector('.chat-header h3')?.textContent.match(/#(\d+)/);
+      if(activeReq) renderChatWindow(+activeReq[1]);
     }
   }
 
@@ -732,8 +779,9 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     }
     DB.saveReqs(reqs);
     if(document.getElementById('tabContent')){
-      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.f || 'all';
-      renderAdminRequests(activeFilter);
+      const isChatOpen = document.querySelector('.chat-window.open');
+      if(isChatOpen){ renderChatWindow(id); }
+      else { renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all'); }
     }
     renderMyRequests();
     toast(status === 'approved' ? 'Заявка закрыта: одобрено' : 'Заявка закрыта: отклонено', status === 'approved' ? 'success' : 'error');
@@ -793,9 +841,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         if(!u){ err.textContent = 'Неверный ник или пароль'; return; }
         DB.saveSession({login: u.login});
         backdrop.classList.remove('open');
-        renderHeader();
-        renderFormState();
-        renderMyRequests();
+        renderHeader(); renderFormState(); renderMyRequests();
         toast('Добро пожаловать, ' + u.login, 'success');
       };
       document.getElementById('aSwitch').onclick = () => openAuthModal('register');
@@ -828,9 +874,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         DB.saveUsers(users);
         DB.saveSession({login});
         backdrop.classList.remove('open');
-        renderHeader();
-        renderFormState();
-        renderMyRequests();
+        renderHeader(); renderFormState(); renderMyRequests();
         toast('Аккаунт создан', 'success');
       };
       document.getElementById('aSwitch').onclick = () => openAuthModal('login');
@@ -907,8 +951,7 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
         DB.saveUsers(list);
         toast('Роль обновлена', 'success');
       }
-      renderAdminRoles();
-      renderHeader();
+      renderAdminRoles(); renderHeader();
     };
     const listEl = document.getElementById('userList');
     listEl.innerHTML = users.map(u => `
@@ -941,11 +984,12 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     filter = filter || 'all';
     const cont = document.getElementById('tabContent');
     const all = DB.getReqs().sort((a,b)=>b.id-a.id);
+    // Показываем все, кроме уже взятых (assignedTo) со статусом pending, если фильтр "pending"
     const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
     cont.innerHTML = `
       <div class="filters">
         <button class="filter-btn ${filter==='all'?'active':''}" data-f="all">Все (${all.length})</button>
-        <button class="filter-btn ${filter==='pending'?'active':''}" data-f="pending">На рассмотрении (${all.filter(r=>r.status==='pending').length})</button>
+        <button class="filter-btn ${filter==='pending'?'active':''}" data-f="pending">На рассмотрении (${all.filter(r=>r.status==='pending' && !r.assignedTo).length})</button>
         <button class="filter-btn ${filter==='approved'?'active':''}" data-f="approved">Одобрено (${all.filter(r=>r.status==='approved').length})</button>
         <button class="filter-btn ${filter==='rejected'?'active':''}" data-f="rejected">Отклонено (${all.filter(r=>r.status==='rejected').length})</button>
       </div>
@@ -953,11 +997,16 @@ const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛ�
     `;
     cont.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => renderAdminRequests(b.dataset.f));
     const listEl = document.getElementById('adminReqList');
-    if(!filtered.length){
+    let toShow = filtered;
+    if(filter === 'pending'){
+      toShow = filtered.filter(r => !r.assignedTo);
+    }
+    if(!toShow.length){
       listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
     } else {
-      listEl.innerHTML = filtered.map(r => renderReqCard(r, 'admin')).join('');
+      listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join('');
       bindReqActions(listEl);
+      listEl.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
     }
   }
 
