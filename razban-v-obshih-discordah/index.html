@@ -28,7 +28,6 @@ a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
 
-/* HEADER */
 .header{position:sticky;top:0;z-index:50;background:rgba(5,9,18,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(88,101,242,.2)}
 .header-inner{max-width:1200px;margin:0 auto;padding:0 22px;height:72px;display:flex;align-items:center;gap:14px}
 .logo{height:44px;display:flex;align-items:center;flex-shrink:0}
@@ -41,12 +40,10 @@ input,textarea,select{font-family:inherit}
 .h-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:transparent;color:#fff}
 .h-btn.gold:hover{filter:brightness(1.1);color:#fff}
 
-/* USER CHIP */
 .user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(16,32,56,.85);border:1px solid var(--border2)}
 .user-chip .ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
 .user-chip .uname{font-weight:700;font-size:13px;color:#fff}
 
-/* ROLE BADGES */
 .role-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;line-height:1.5;border:1px solid transparent}
 .role-leader{background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(245,158,11,.25));color:#fca5a5;border-color:rgba(245,158,11,.5)}
 .role-tech{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
@@ -57,7 +54,6 @@ input,textarea,select{font-family:inherit}
 .role-media{background:rgba(56,189,248,.2);color:#7dd3fc;border-color:rgba(56,189,248,.45)}
 .role-player{background:rgba(100,116,139,.2);color:#cbd5e1;border-color:rgba(100,116,139,.45)}
 
-/* MAIN */
 .main{max-width:1200px;margin:0 auto;padding:36px 22px 70px}
 .hero{margin-bottom:28px}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);color:#aab4ff;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
@@ -137,36 +133,19 @@ input,textarea,select{font-family:inherit}
 .modal .close:hover{border-color:var(--red);color:var(--red)}
 .modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
-/* ADMIN CHAT WINDOW (отдельная панель) */
-.chat-window{
-  display:none;
-}
-.chat-window.open{display:block;}
-.chat-header{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;
-}
+.chat-window{display:none}
+.chat-window.open{display:block}
+.chat-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .chat-header h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
-.chat-back{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:8px 13px;border-radius:10px;
-  border:1px solid var(--border2);background:rgba(16,32,56,.75);
-  color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;transition:.2s;
-}
+.chat-back{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;border:1px solid var(--border2);background:rgba(16,32,56,.75);color:var(--text);font-weight:700;font-size:12.5px;cursor:pointer;transition:.2s}
 .chat-back:hover{border-color:var(--cyan);color:var(--cyan)}
-.chat-info{
-  padding:12px 14px;border-radius:12px;background:rgba(8,16,30,.7);
-  border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;color:var(--dim);
-}
+.chat-info{padding:12px 14px;border-radius:12px;background:rgba(8,16,30,.7);border:1px solid var(--border);margin-bottom:12px;font-size:12.5px;color:var(--dim)}
 .chat-info b{color:var(--text)}
-.chat-scroll{
-  max-height:420px;overflow:auto;padding:14px;border-radius:12px;
-  background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);
-  display:flex;flex-direction:column;gap:10px;
-}
+.chat-scroll{max-height:420px;overflow:auto;padding:14px;border-radius:12px;background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);display:flex;flex-direction:column;gap:10px}
 .chat-scroll::-webkit-scrollbar{width:6px}
 .chat-scroll::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
 
-.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap;align-items:center}
 .tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
 .tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
 .tab.active{color:#fff;background:rgba(88,101,242,.22);border-color:rgba(88,101,242,.45)}
@@ -181,7 +160,6 @@ input,textarea,select{font-family:inherit}
 .filter-btn:hover{color:var(--text);border-color:var(--cyan)}
 .filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
 
-/* CHAT */
 .chat{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.15)}
 .chat-msg{display:flex;gap:10px;align-items:flex-start}
 .chat-ava{width:32px;height:32px;border-radius:9px;overflow:hidden;flex-shrink:0;background:rgba(30,167,255,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
@@ -200,7 +178,6 @@ input,textarea,select{font-family:inherit}
 .chat-input-row input:focus{outline:none;border-color:var(--cyan)}
 .chat-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
-/* QUICK REPLIES */
 .quick-box{margin-top:12px;padding:12px;border-radius:12px;background:rgba(88,101,242,.08);border:1px solid rgba(88,101,242,.25)}
 .quick-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#aab4ff;margin-bottom:8px}
 .quick-list{display:flex;flex-wrap:wrap;gap:6px}
@@ -363,7 +340,7 @@ input,textarea,select{font-family:inherit}
    Поменяй SUPER_ADMIN_PASS на свой пароль здесь:
    ============================================================ */
 const SUPER_ADMIN_LOGIN = 'smokeswag';
-const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
+const SUPER_ADMIN_PASS  = 'GgSmokeswagGg170217Code'; // ← ТВОЙ ПАРОЛЬ
 
 (function(){
   const ROLES = [
@@ -447,7 +424,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
   function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function timeStr(iso){ try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; } }
 
-  // ---------- HEADER ----------
   function renderHeader(){
     const area = document.getElementById('authArea');
     const user = currentUser();
@@ -488,7 +464,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
 
   document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
 
-  // ---------- MY REQUESTS ----------
   function renderMyRequests(){
     const el = document.getElementById('myRequests');
     const user = currentUser();
@@ -499,7 +474,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     bindReqActions(el);
   }
 
-  // ---------- CHAT ----------
   function botAvatar(){
     return `<div class="chat-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
   }
@@ -567,6 +541,15 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
           <button class="btn btn-red btn-sm" data-player-nohelp="${r.id}">Мне не помогли</button>
         </div>`;
       }
+      actionBlock += `<div class="chat-actions">
+        <button class="btn btn-ghost btn-sm" data-delreq="${r.id}">Удалить заявку</button>
+      </div>`;
+    }
+
+    if(mode === 'admin'){
+      actionBlock += `<div class="chat-actions">
+        <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
+      </div>`;
     }
 
     return `
@@ -590,10 +573,32 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     `;
   }
 
-  // ---------- ACTIONS ----------
   function bindReqActions(container){
     container.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerHelp, 'approved', 'player'));
     container.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(+b.dataset.playerNohelp, 'rejected', 'player'));
+    container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+  }
+
+  function deleteReq(id){
+    const user = currentUser();
+    if(!user){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const idx = reqs.findIndex(x => x.id === id);
+    if(idx === -1) return;
+    const r = reqs[idx];
+    const canDelete = ['leader','tech'].includes(user.role) || r.author === user.login;
+    if(!canDelete){ toast('Нет прав', 'error'); return; }
+    reqs.splice(idx, 1);
+    DB.saveReqs(reqs);
+    // обновляем всё
+    const chatOpen = document.querySelector('.chat-window.open');
+    if(chatOpen){
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    } else {
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    }
+    renderMyRequests();
+    toast('Заявка удалена', 'error');
   }
 
   function takeReq(id){
@@ -618,9 +623,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
   function openChatWindow(id){
     const cont = document.getElementById('tabContent');
     cont.innerHTML = '';
-    const chatWin = document.createElement('div');
-    chatWin.className = 'chat-window open';
-    cont.appendChild(chatWin);
     renderChatWindow(id);
   }
 
@@ -654,6 +656,7 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
         <button class="btn btn-green btn-sm" data-approve="${r.id}">Одобрить разбан</button>
         <button class="btn btn-red btn-sm" data-reject="${r.id}">Отклонить</button>
         <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
+        <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
       </div>
     `;
     cont.innerHTML = html;
@@ -677,6 +680,7 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     cont.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
     cont.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
     cont.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    cont.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(id));
   }
 
   function renderAdminChatTools(r){
@@ -779,7 +783,7 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     }
     DB.saveReqs(reqs);
     if(document.getElementById('tabContent')){
-      const isChatOpen = document.querySelector('.chat-window.open');
+      const isChatOpen = document.querySelector('.chat-window.open') || document.getElementById('chatBack');
       if(isChatOpen){ renderChatWindow(id); }
       else { renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all'); }
     }
@@ -787,7 +791,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     toast(status === 'approved' ? 'Заявка закрыта: одобрено' : 'Заявка закрыта: отклонено', status === 'approved' ? 'success' : 'error');
   }
 
-  // ---------- SUBMIT FORM ----------
   document.getElementById('appealForm').addEventListener('submit', e => {
     e.preventDefault();
     const user = currentUser();
@@ -812,7 +815,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     toast('Заявка отправлена на рассмотрение', 'success');
   });
 
-  // ---------- AUTH MODAL ----------
   function openAuthModal(mode){
     const backdrop = document.getElementById('modalBackdrop');
     const box = document.getElementById('modalBox');
@@ -883,7 +885,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     backdrop.classList.add('open');
   }
 
-  // ---------- ADMIN PANEL ----------
   function openAdminPanel(){
     const user = currentUser();
     if(!user || !['leader','tech'].includes(user.role)) return;
@@ -897,6 +898,7 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
       <div class="tabs">
         ${user.role === 'leader' ? `<button class="tab active" data-tab="roles">👥 Управление ролями</button>` : ''}
         <button class="tab ${user.role !== 'leader' ? 'active' : ''}" data-tab="requests">📋 Рассмотрение заявок</button>
+        <button class="btn btn-ghost btn-sm" id="refreshAdmin" style="margin-left:auto">🔄 Обновить</button>
       </div>
       <div id="tabContent"></div>
     `;
@@ -909,6 +911,11 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
       if(t.dataset.tab === 'roles') renderAdminRoles();
       else renderAdminRequests();
     });
+    document.getElementById('refreshAdmin').onclick = () => {
+      const active = box.querySelector('.tab.active')?.dataset.tab || 'requests';
+      if(active === 'roles') renderAdminRoles(); else renderAdminRequests();
+      toast('Список обновлён');
+    };
     if(user.role === 'leader') renderAdminRoles();
     else renderAdminRequests();
   }
@@ -984,7 +991,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     filter = filter || 'all';
     const cont = document.getElementById('tabContent');
     const all = DB.getReqs().sort((a,b)=>b.id-a.id);
-    // Показываем все, кроме уже взятых (assignedTo) со статусом pending, если фильтр "pending"
     const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
     cont.innerHTML = `
       <div class="filters">
@@ -1010,7 +1016,6 @@ const SUPER_ADMIN_PASS  = 'admin123'; // ← ТВОЙ ПАРОЛЬ
     }
   }
 
-  // ---------- INIT ----------
   ensureSuperAdmin();
   renderHeader();
   renderFormState();
