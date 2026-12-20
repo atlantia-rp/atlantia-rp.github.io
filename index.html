@@ -3,399 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Atlantia RP — Официальный сайт GTA 5 RolePlay проекта</title>
-<meta name="description" content="Atlantia RP (Атлантиа РП) — уникальный сервер GTA 5 RP. Скачать лаунчер, начать игру и присоединиться к сообществу Atlantia RP.">
-<meta name="keywords" content="Atlantia RP, Атлантиа РП, Atlantia RolePlay, GTA 5 RP, ГТА 5 РП">
-<meta name="google-site-verification" content="NxMbcbVAKyYeB5WWk7Y9pVIWOhU5hpEBc03lIHLzU4c" />
-<link rel="icon" href="logoweb.ico" type="image/x-icon">
+<title>Обжалование наказаний — Atlantia RP</title>
+<meta name="description" content="Обжалование наказаний и заявки на разбан на проекте Atlantia RP.">
+<link rel="icon" href="/logoweb.ico" type="image/x-icon">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#040912;
-  --card:rgba(14,26,46,.72);
-  --border:rgba(30,167,255,.18);
-  --accent:#1ea7ff;
-  --accent2:#0b6fff;
-  --glow:rgba(30,167,255,.35);
-  --text:#e8f2ff;
-  --dim:#8aa6c8;
-  --muted:#5a7599;
-  --badge:#ff2e7e;
-  --r:16px;
+  --bg:#050912;--card:rgba(14,24,42,.82);--border:rgba(88,101,242,.22);--border2:rgba(30,167,255,.22);
+  --discord:#5865F2;--discord2:#4752c4;--cyan:#1ea7ff;--cyan2:#0b6fff;--text:#e8f1ff;--dim:#8fa6c7;--muted:#5d7699;
+  --green:#22c55e;--red:#ef4444;--gold:#f59e0b;--r:16px;
 }
 html{scroll-behavior:smooth}
 body{
+  min-height:100vh;
   background:
-    radial-gradient(900px 500px at 15% -5%,rgba(30,167,255,.18),transparent 60%),
-    radial-gradient(700px 500px at 90% 10%,rgba(11,111,255,.14),transparent 60%),
+    radial-gradient(1000px 600px at 10% -10%, rgba(88,101,242,.22), transparent 60%),
+    radial-gradient(900px 600px at 95% 0%, rgba(30,167,255,.16), transparent 60%),
+    radial-gradient(800px 500px at 50% 110%, rgba(11,111,255,.12), transparent 60%),
     var(--bg);
-  color:var(--text);
-  font-family:'Inter',Arial,Helvetica,sans-serif;
-  font-size:14px;line-height:1.55;min-height:100vh;
+  color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;
 }
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
+input,textarea,select{font-family:inherit}
 
-/* TOPBAR */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  background:rgba(4,9,18,.82);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-.topbar-inner{
-  max-width:1320px;margin:0 auto;padding:0 24px;
-  height:68px;display:flex;align-items:center;gap:28px;
-}
-.brand-logo{height:44px;display:flex;align-items:center}
-.brand-logo img{height:44px;width:auto;max-width:220px;object-fit:contain;display:block}
-.nav{display:flex;gap:6px;flex:1}
-.nav-link{
-  color:var(--dim);font-weight:600;font-size:13px;
-  text-transform:uppercase;letter-spacing:.8px;
-  padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;
-}
-.nav-link:hover{color:var(--text);background:rgba(30,167,255,.1)}
-.nav-link.active{color:var(--accent);background:rgba(30,167,255,.14);box-shadow:inset 0 0 0 1px rgba(30,167,255,.25)}
-.auth-area{display:flex;gap:8px;align-items:center}
-.btn{
-  padding:9px 16px;border-radius:10px;border:1px solid var(--border);
-  background:rgba(16,35,61,.7);color:var(--text);font-weight:600;font-size:13px;transition:.2s;
-}
-.btn:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
-.btn-primary:hover{filter:brightness(1.12);color:#fff}
-.btn-danger{background:rgba(58,16,32,.7);border-color:rgba(122,30,58,.7);color:#ff9ec0}
-.btn-danger:hover{border-color:var(--badge);color:var(--badge);box-shadow:0 0 14px rgba(255,46,126,.3)}
+.header{position:sticky;top:0;z-index:50;background:rgba(5,9,18,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(88,101,242,.2)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 22px;height:72px;display:flex;align-items:center;gap:14px}
+.logo{height:44px;display:flex;align-items:center;flex-shrink:0}
+.logo img{height:44px;width:auto;max-width:220px;object-fit:contain;display:block}
+.header-spacer{flex:1}
+.h-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:11px;border:1px solid var(--border2);background:rgba(16,32,56,.75);color:var(--text);font-weight:600;font-size:13px;transition:.2s;white-space:nowrap}
+.h-btn:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(30,167,255,.25)}
+.h-btn.primary{background:linear-gradient(135deg,var(--discord),var(--discord2));border-color:transparent;color:#fff}
+.h-btn.primary:hover{filter:brightness(1.1);color:#fff;box-shadow:0 0 20px rgba(88,101,242,.4)}
+.h-btn.gold{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:transparent;color:#fff}
+.h-btn.gold:hover{filter:brightness(1.1);color:#fff}
 
-/* CONTAINER */
-.container{max-width:1320px;margin:0 auto;padding:30px 24px 70px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;border-radius:12px;background:rgba(16,32,56,.85);border:1px solid var(--border2);cursor:pointer;transition:.2s}
+.user-chip:hover{border-color:var(--cyan)}
+.user-chip .ava{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2));overflow:hidden;flex-shrink:0}
+.user-chip .ava img{width:100%;height:100%;object-fit:cover;display:block}
+.user-chip .uname{font-weight:700;font-size:13px;color:#fff}
 
-/* ALERT */
-.alert{
-  display:flex;gap:14px;padding:16px 20px;
-  background:linear-gradient(90deg,rgba(30,167,255,.14),rgba(11,111,255,.04));
-  border:1px solid rgba(30,167,255,.3);
-  border-left:4px solid var(--accent);
-  border-radius:12px;margin-bottom:24px;font-size:13px;backdrop-filter:blur(10px);
-}
-.alert-icon{font-size:18px;color:var(--accent)}
-.alert-text{color:var(--dim)}
-.alert-text strong{color:var(--text)}
+.role-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;line-height:1.5;border:1px solid transparent}
+.role-leader{background:linear-gradient(135deg,rgba(239,68,68,.25),rgba(245,158,11,.25));color:#fca5a5;border-color:rgba(245,158,11,.5)}
+.role-tech{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
+.role-chief{background:rgba(249,115,22,.2);color:#fdba74;border-color:rgba(249,115,22,.45)}
+.role-admin{background:rgba(59,130,246,.2);color:#93c5fd;border-color:rgba(59,130,246,.45)}
+.role-pr{background:rgba(20,184,166,.2);color:#5eead4;border-color:rgba(20,184,166,.45)}
+.role-media-giant{background:rgba(236,72,153,.2);color:#f9a8d4;border-color:rgba(236,72,153,.45)}
+.role-media{background:rgba(56,189,248,.2);color:#7dd3fc;border-color:rgba(56,189,248,.45)}
+.role-player{background:rgba(100,116,139,.2);color:#cbd5e1;border-color:rgba(100,116,139,.45)}
 
-/* PAGE HEAD */
-.page-head{margin-bottom:26px}
-.page-head h1{
-  font-size:30px;font-weight:800;letter-spacing:-.6px;margin-bottom:8px;
-  background:linear-gradient(90deg,#fff,#8fd4ff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.breadcrumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
-.breadcrumbs .active{color:var(--accent)}
+.main{max-width:1200px;margin:0 auto;padding:36px 22px 70px}
+.hero{margin-bottom:28px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);color:#aab4ff;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:14px}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--discord);box-shadow:0 0 10px var(--discord)}
+.hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.7px;line-height:1.15;margin-bottom:10px;background:linear-gradient(90deg,#fff 0%,#a9c6ff 55%,#67e8f9 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--dim);font-size:14.5px;max-width:720px}
 
-/* LAYOUT */
-.layout{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
-@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.rule-box{position:relative;display:flex;gap:14px;padding:18px 22px;border-radius:var(--r);background:linear-gradient(120deg,rgba(88,101,242,.18),rgba(30,167,255,.06));border:1px solid rgba(88,101,242,.4);box-shadow:0 14px 40px rgba(0,0,0,.35);margin-bottom:26px;overflow:hidden}
+.rule-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--discord),var(--cyan))}
+.rule-icon{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.35)}
+.rule-label{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.rule-text{font-size:14px;font-weight:600;color:#fff}
+.rule-text b{color:#b7c3ff}
 
-/* RULES BLOCK */
-.rules-block{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r);overflow:hidden;backdrop-filter:blur(14px);
-  box-shadow:0 20px 60px rgba(0,0,0,.45);
-}
-.rules-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:17px 22px;
-  background:linear-gradient(90deg,rgba(30,167,255,.2),rgba(11,111,255,.05));
-  border-bottom:1px solid var(--border);
-  font-weight:700;font-size:15px;color:#fff;
-}
-.rules-header-title{display:flex;align-items:center;gap:10px}
-.rules-icon{font-size:17px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
 
-.rules-list{display:flex;flex-direction:column}
-.rule-item{
-  display:grid;grid-template-columns:44px 1fr auto auto;
-  align-items:center;gap:16px;padding:16px 22px;
-  border-bottom:1px solid rgba(28,51,88,.5);
-  cursor:pointer;transition:.18s;
-}
-.rule-item:last-child{border-bottom:none}
-.rule-item:hover{background:linear-gradient(90deg,rgba(30,167,255,.1),transparent)}
-.rule-item:hover .rule-title{color:var(--accent)}
-.rule-icon{
-  width:42px;height:42px;border-radius:12px;
-  background:rgba(30,167,255,.12);border:1px solid rgba(30,167,255,.25);
-  display:flex;align-items:center;justify-content:center;font-size:18px;
-}
-.rule-title{
-  font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:3px;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;transition:.2s;
-}
-.badge{
-  background:var(--badge);color:#fff;font-size:9px;font-weight:800;
-  text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;
-  border-radius:5px;box-shadow:0 0 10px rgba(255,46,126,.45);
-}
-.rule-desc{font-size:12px;color:var(--muted)}
-.rule-stats{display:flex;gap:22px;text-align:center}
-.rule-stats>div{display:flex;flex-direction:column}
-.stat-num{font-weight:700;font-size:13.5px;color:var(--text)}
-.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.rule-last{display:flex;align-items:center;gap:10px;min-width:170px}
-.avatar{
-  width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:13px;color:#fff;flex-shrink:0;
-  box-shadow:0 0 12px var(--glow);
-}
-.avatar.small{width:30px;height:30px;font-size:12px}
-.last-title{
-  font-size:12.5px;font-weight:600;color:var(--text);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;
-}
-.last-meta{font-size:11px;color:var(--muted)}
-@media(max-width:900px){
-  .rule-item{grid-template-columns:44px 1fr}
-  .rule-stats,.rule-last{display:none}
-}
+.panel{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:22px;backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.4);margin-bottom:22px}
+.panel-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:#fff;margin-bottom:6px}
+.panel-title::before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--discord),var(--cyan));box-shadow:0 0 10px rgba(88,101,242,.5)}
+.panel-sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
 
-/* WIKI */
-.wiki-block{
-  display:flex;align-items:center;gap:16px;margin-top:22px;
-  padding:18px 22px;background:var(--card);
-  border:1px solid var(--border);border-radius:var(--r);
-  backdrop-filter:blur(14px);transition:.2s;
-}
-.wiki-block:hover{border-color:var(--accent);box-shadow:0 0 26px rgba(30,167,255,.15)}
-.wiki-icon{
-  width:44px;height:44px;border-radius:12px;
-  background:rgba(30,167,255,.12);border:1px solid rgba(30,167,255,.25);
-  display:flex;align-items:center;justify-content:center;font-size:19px;
-}
-.wiki-title{font-weight:700;font-size:14px;margin-bottom:2px}
-.wiki-desc{font-size:12px;color:var(--muted)}
+.f-row{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.f-row label{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.2px}
+.f-row input,.f-row textarea,.f-row select{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(8,16,30,.85);color:var(--text);font-size:14px;transition:.2s}
+.f-row input:focus,.f-row textarea:focus,.f-row select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(30,167,255,.15)}
+.f-row textarea{min-height:96px;resize:vertical}
+.f-row select option{background:#0e1a2e;color:var(--text)}
 
-/* SIDEBAR */
-.sidebar{display:flex;flex-direction:column;gap:20px}
-.side-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(14px)}
-.side-header{
-  display:flex;align-items:center;gap:8px;padding:14px 18px;
-  background:rgba(30,167,255,.08);border-bottom:1px solid var(--border);
-  font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px;
-}
-.side-list{display:flex;flex-direction:column}
-.side-item{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(28,51,88,.4);cursor:pointer;transition:.18s}
-.side-item:last-child{border-bottom:none}
-.side-item:hover{background:rgba(30,167,255,.08)}
-.side-title{font-size:12.5px;font-weight:600;color:var(--text);margin-bottom:3px;line-height:1.3}
-.side-meta{font-size:11px;color:var(--muted)}
-.stats-list{padding:14px 18px;display:flex;flex-direction:column;gap:10px;font-size:12.5px}
-.stats-list>div{display:flex;justify-content:space-between;color:var(--dim)}
-.stats-list b{color:var(--accent);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:13.5px;border:1px solid transparent;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--discord),var(--discord2));color:#fff;box-shadow:0 8px 22px rgba(88,101,242,.35)}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan2));color:#fff;box-shadow:0 8px 22px rgba(30,167,255,.32)}
+.btn-cyan:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn-green:hover{filter:brightness(1.1)}
+.btn-red{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff}
+.btn-red:hover{filter:brightness(1.1)}
+.btn-ghost{background:rgba(16,32,56,.75);border-color:var(--border2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}
+.btn-full{width:100%}
 
-/* FOOTER */
-.footer{border-top:1px solid var(--border);background:rgba(4,9,18,.7)}
-.footer-inner{
-  max-width:1320px;margin:0 auto;padding:22px 24px;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  font-size:12px;color:var(--muted);
-}
+.req-card{background:rgba(8,16,30,.6);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.req-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.req-author{font-weight:800;font-size:13px;color:#fff}
+.req-date{font-size:11px;color:var(--muted);margin-left:auto}
+.req-row{font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.req-row b{color:var(--text)}
+.req-text{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(5,9,18,.7);border:1px solid rgba(30,167,255,.12);font-size:12.5px;color:var(--dim);white-space:pre-wrap}
+.req-verdict{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600}
+.req-verdict.approved{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#86efac}
+.req-verdict.rejected{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase}
+.status-pending{background:rgba(245,158,11,.18);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.status-approved{background:rgba(34,197,94,.18);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.status-rejected{background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
 
-/* MODAL */
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;z-index:100;
-}
+.info-block{display:flex;gap:14px;padding:16px 18px;border-radius:14px;background:rgba(30,167,255,.07);border:1px solid rgba(30,167,255,.25);margin-bottom:18px;font-size:13px;color:var(--dim)}
+.info-block .ico{font-size:20px;flex-shrink:0}
+
+.dc-cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:10px}
+.dc-card{display:flex;flex-direction:column;gap:10px;padding:16px 16px 14px;border-radius:14px;background:rgba(8,16,30,.65);border:1px solid var(--border);transition:.22s}
+.dc-card:hover{border-color:rgba(88,101,242,.55);box-shadow:0 0 22px rgba(88,101,242,.18);transform:translateY(-2px)}
+.dc-card h4{font-size:13.5px;font-weight:800;color:#fff}
+.dc-card p{font-size:12px;color:var(--dim);flex:1}
+.dc-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:#fff;background:linear-gradient(135deg,var(--discord),var(--discord2));box-shadow:0 6px 18px rgba(88,101,242,.32)}
+.dc-link.alt{background:linear-gradient(135deg,var(--cyan),var(--cyan2))}
+
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px}
 .modal-backdrop.open{display:flex}
-.modal{
-  width:100%;max-width:420px;background:#0e1a2e;
-  border:1px solid var(--border);border-radius:var(--r);
-  padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.7);
-}
-.modal h2{font-size:21px;margin-bottom:16px;color:#fff}
-.modal label{display:block;font-size:12px;color:var(--dim);margin-bottom:5px;margin-top:13px;font-weight:600}
-.modal input{
-  width:100%;padding:11px 13px;border-radius:10px;
-  border:1px solid var(--border);background:#08111f;color:var(--text);
-  font-size:14px;transition:.2s;
-}
-.modal input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,167,255,.15)}
-.modal-actions{display:flex;gap:8px;margin-top:22px;justify-content:flex-end}
-.modal-error{color:#ff6b6b;font-size:12px;margin-top:8px;min-height:16px}
+.modal{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:#0d182b;border:1px solid rgba(88,101,242,.35);border-radius:18px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.75)}
+.modal.wide{max-width:900px}
+.modal h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px}
+.modal p.sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.modal .close{float:right;width:32px;height:32px;border-radius:9px;border:1px solid var(--border);background:rgba(16,32,56,.8);color:var(--dim);font-size:16px;line-height:1}
+.modal .close:hover{border-color:var(--red);color:var(--red)}
+.modal-error{color:#f87171;font-size:12px;min-height:16px;margin-top:6px}
 
-/* FORUM */
-.forum-section{display:none}
-.forum-section.active{display:block}
-.post-form{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
-  padding:22px;margin-bottom:22px;backdrop-filter:blur(14px);
-}
-.post-form h3{font-size:15px;margin-bottom:14px;color:#fff}
-.post-form input,.post-form textarea{
-  width:100%;padding:11px 13px;border-radius:10px;
-  border:1px solid var(--border);background:#08111f;color:var(--text);
-  font-size:14px;margin-bottom:10px;transition:.2s;
-}
-.post-form input:focus,.post-form textarea:focus{
-  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,167,255,.15);
-}
-.post-form textarea{min-height:90px;resize:vertical}
-.post{
-  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
-  padding:18px 22px;margin-bottom:14px;backdrop-filter:blur(14px);
-}
-.post-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.post-author{font-weight:700;font-size:13px}
-.post-date{font-size:11px;color:var(--muted);margin-left:auto}
-.post-title{font-weight:700;font-size:15px;margin-bottom:5px;color:var(--accent)}
-.post-body{font-size:13px;color:var(--dim);white-space:pre-wrap}
-.empty{color:var(--muted);font-size:13px;padding:24px;text-align:center}
+.chat-window{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.8);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:20px}
+.chat-window.open{display:flex}
+.chat-box{width:100%;max-width:760px;max-height:92vh;overflow:auto;background:#0d182b;border:1px solid rgba(88,101,242,.4);border-radius:18px;padding:20px;box-shadow:0 30px 90px rgba(0,0,0,.8);display:flex;flex-direction:column}
+.chat-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chat-top h3{font-size:17px;font-weight:800;color:#fff;margin-right:auto}
+.chat-people{padding:10px 12px;border-radius:12px;background:rgba(8,16,30,.7);border:1px solid var(--border);margin-bottom:12px;font-size:12px;color:var(--dim)}
+.chat-people b{color:#fff}
+.people-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.people-item{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(88,101,242,.15);border:1px solid rgba(88,101,242,.35);font-size:12px;color:#dbe4ff}
+.people-item .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.people-item .pava{width:20px;height:20px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,167,255,.2);font-size:10px;font-weight:800}
+.people-item .pava img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-msg-list{flex:1;max-height:360px;overflow:auto;padding:12px;border-radius:12px;background:rgba(5,9,18,.75);border:1px solid rgba(30,167,255,.15);display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.chat-msg-list::-webkit-scrollbar{width:6px}
+.chat-msg-list::-webkit-scrollbar-thumb{background:rgba(88,101,242,.4);border-radius:4px}
+.cm{display:flex;gap:10px;align-items:flex-start}
+.cm-ava{width:34px;height:34px;border-radius:10px;overflow:hidden;flex-shrink:0;background:rgba(30,167,255,.15);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff}
+.cm-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.cm-body{flex:1;min-width:0}
+.cm-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.cm-name{font-weight:800;font-size:12.5px;color:#fff}
+.cm-name.bot{color:#67e8f9}
+.cm-time{font-size:10.5px;color:var(--muted);margin-left:auto}
+.cm-text{font-size:13px;color:var(--dim);line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.cm-text b{color:#fff}
+.cm.from-admin .cm-text{color:#cbd5e1}
+.cm.from-bot .cm-text{color:#a5f3fc}
+.chat-send-row{display:flex;gap:8px;margin-bottom:8px}
+.chat-send-row input{flex:1;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:13.5px}
+.chat-send-row input:focus{outline:none;border-color:var(--cyan)}
+.chat-bottom-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
-/* USER BADGE */
-.user-badge{
-  display:flex;align-items:center;gap:8px;padding:6px 12px;
-  border-radius:10px;background:rgba(16,35,61,.7);border:1px solid var(--border);
-  font-size:13px;font-weight:600;
-}
+.quick-box{margin-top:8px;padding:12px;border-radius:12px;background:rgba(88,101,242,.08);border:1px solid rgba(88,101,242,.25)}
+.quick-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#aab4ff;margin-bottom:8px}
+.quick-list{display:flex;flex-wrap:wrap;gap:6px}
+.quick-btn{padding:6px 11px;border-radius:9px;border:1px solid rgba(88,101,242,.4);background:rgba(16,32,56,.8);color:#dbe4ff;font-size:12px;font-weight:600;cursor:pointer;transition:.2s}
+.quick-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.quick-custom-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick-custom-item{display:inline-flex;align-items:center;gap:5px}
+.quick-custom-item .del{background:transparent;border:none;color:#f87171;font-weight:800;cursor:pointer;font-size:14px;padding:0 2px}
+.quick-input-row{display:flex;gap:6px;margin-top:8px}
+.quick-input-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#08111f;color:var(--text);font-size:12.5px}
+.quick-input-row button{padding:7px 12px;border-radius:9px;border:1px solid var(--cyan);background:rgba(30,167,255,.15);color:var(--cyan);font-weight:700;font-size:12px;cursor:pointer}
 
-/* RULE DETAIL VIEW */
-.rule-detail{display:none}
-.rule-detail.open{display:block}
-.rule-back{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 16px;border-radius:10px;
-  border:1px solid var(--border);background:rgba(16,35,61,.7);
-  color:var(--text);font-weight:600;font-size:13px;margin-bottom:20px;
-  cursor:pointer;transition:.2s;
-}
-.rule-back:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 14px var(--glow)}
-.rule-content{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r);padding:28px;backdrop-filter:blur(14px);
-}
-.rule-content h2{
-  font-size:22px;margin-bottom:18px;color:#fff;
-  padding-bottom:14px;border-bottom:1px solid var(--border);
-}
-.rule-content h3{font-size:16px;margin:22px 0 10px;color:var(--accent)}
-.rule-content p{font-size:13.5px;color:var(--dim);margin-bottom:10px;line-height:1.65}
-.rule-content .clause{
-  padding:12px 16px;border-left:3px solid var(--accent);
-  background:rgba(30,167,255,.06);border-radius:0 10px 10px 0;
-  margin-bottom:10px;font-size:13.5px;color:var(--text);
+.tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px;flex-wrap:wrap;align-items:center}
+.tab{padding:8px 14px;border-radius:10px;font-weight:700;font-size:12.5px;color:var(--dim);cursor:pointer;border:1px solid transparent;background:transparent;transition:.2s}
+.tab:hover{color:var(--text);background:rgba(88,101,242,.1)}
+.tab.active{color:#fff;background:rgba(88,101,242,.22);border-color:rgba(88,101,242,.45)}
+
+.admin-user-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(8,16,30,.6);border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
+.admin-user-row .name{font-weight:700;font-size:13px;color:#fff}
+.admin-user-row select{padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:#0e1a2e;color:var(--text);font-size:12.5px}
+.admin-user-row .actions{margin-left:auto;display:flex;gap:6px}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--border);background:rgba(16,32,56,.7);color:var(--dim);cursor:pointer;transition:.2s}
+.filter-btn:hover{color:var(--text);border-color:var(--cyan)}
+.filter-btn.active{color:#fff;background:rgba(88,101,242,.3);border-color:rgba(88,101,242,.55)}
+
+.footer{border-top:1px solid rgba(88,101,242,.18);background:rgba(5,9,18,.7);margin-top:20px}
+.footer-inner{max-width:1200px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.footer a{color:var(--dim);font-weight:600}
+.footer a:hover{color:var(--cyan)}
+
+.toast{position:fixed;bottom:24px;right:24px;z-index:300;padding:12px 18px;border-radius:12px;background:#0d182b;border:1px solid var(--cyan);color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 36px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.error{border-color:var(--red)}
+.toast.success{border-color:var(--green)}
+
+@media(max-width:720px){
+  .header-inner{height:64px;padding:0 14px;gap:8px}
+  .logo,.logo img{height:36px}
+  .h-btn{padding:8px 11px;font-size:12px}
+  .main{padding:24px 14px 50px}
+  .hero h1{font-size:24px}
+  .rule-box{flex-direction:column;padding:15px;gap:10px}
+  .panel{padding:16px}
+  .admin-user-row .actions{margin-left:0;width:100%}
+  .modal{padding:20px}
+  .chat-box{padding:14px}
+  .chat-send-row{flex-direction:column}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand-logo">
-      <img src="logo.png" alt="Atlantia RP">
-    </div>
-    <nav class="nav">
-      <span class="nav-link active" data-page="home">Главная</span>
-      <span class="nav-link" data-page="forum">Форум</span>
-    </nav>
-    <div class="auth-area" id="authArea"></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo"><img src="/logo.png" alt="Atlantia RP"></a>
+    <div class="header-spacer"></div>
+    <div id="authArea"></div>
   </div>
 </header>
 
-<main class="container">
+<main class="main">
 
-  <div id="page-home">
-    <div class="alert">
-      <span class="alert-icon">ℹ️</span>
-      <div class="alert-text">
-        <strong>Добро пожаловать на форум Atlantia RP.</strong>
-        Здесь вы найдёте правила проекта, обсуждения и новости.
+  <section class="hero">
+    <div class="hero-badge"><span class="dot"></span> Поддержка игроков</div>
+    <h1>Обжалование наказаний и заявки на разбан</h1>
+    <p>Если вы получили блокировку или иное наказание и считаете его несправедливым — подайте заявку на рассмотрение. Заявки проверяют представители Руководства и Технические Админы проекта.</p>
+  </section>
+
+  <div class="rule-box">
+    <div class="rule-icon">⚖️</div>
+    <div>
+      <div class="rule-label">Правило проекта</div>
+      <div class="rule-text">
+        <b>Пункт 3.4:</b> Обжаловать любое наказание можно на форуме, а также в разделе заявок на разбан в общих Discord-серверах проекта.
       </div>
-    </div>
-
-    <div id="rulesListView">
-      <div class="page-head">
-        <h1>Общие правила проекта</h1>
-        <div class="breadcrumbs">
-          <span>🏠</span><span>›</span><span>Форум</span><span>›</span>
-          <span class="active">Правила проекта Atlantia RP</span>
-        </div>
-      </div>
-
-      <div class="layout">
-        <div>
-          <div class="rules-block">
-            <div class="rules-header">
-              <div class="rules-header-title">
-                <span class="rules-icon">📜</span>
-                <span>Правила проекта Atlantia RP</span>
-              </div>
-            </div>
-            <div class="rules-list" id="rulesList"></div>
-          </div>
-
-          <div class="wiki-block">
-            <div class="wiki-icon">🔗</div>
-            <div>
-              <div class="wiki-title">Atlantia Вики</div>
-              <div class="wiki-desc">Здесь Вы можете найти любую информацию о проекте и его системах</div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="sidebar">
-          <div class="side-card">
-            <div class="side-header"><span>📄</span><span>Недавний контент</span></div>
-            <div class="side-list" id="recentContent">
-              <div class="empty">Пока нет записей</div>
-            </div>
-          </div>
-
-          <div class="side-card">
-            <div class="side-header"><span>📊</span><span>Статистика форума</span></div>
-            <div class="stats-list" id="forumStats">
-              <div><span>Темы:</span><b>0</b></div>
-              <div><span>Сообщения:</span><b>0</b></div>
-              <div><span>Пользователи:</span><b>0</b></div>
-              <div><span>Новый пользователь:</span><b>—</b></div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <div class="rule-detail" id="ruleDetailView">
-      <button class="rule-back" id="ruleBack">← Назад к списку</button>
-      <div class="rule-content" id="ruleContent"></div>
     </div>
   </div>
 
-  <div id="page-forum" class="forum-section">
-    <div class="page-head">
-      <h1>Форум</h1>
-      <div class="breadcrumbs">
-        <span>🏠</span><span>›</span><span class="active">Форум</span>
+  <div class="info-block">
+    <span class="ico">🛡️</span>
+    <div>
+      <b style="color:#fff">Кто рассматривает заявки:</b>
+      представители <b style="color:#fca5a5">Руководства</b> и <b style="color:#d8b4fe">Технические Админы</b> проекта.
+      После взятия заявки с вами свяжется администратор в чате.
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="panel">
+        <div class="panel-title">Подать заявку на разбан</div>
+        <div class="panel-sub">Заполните форму. После отправки заявка появится в списке ниже со статусом «На рассмотрении».</div>
+        <form id="appealForm" style="display:none">
+          <div class="f-row">
+            <label>Ваш Discord (никнейм или ID)</label>
+            <input type="text" id="fDiscord" placeholder="например, user#0001 или 123456789012345678" required>
+          </div>
+          <div class="f-row">
+            <label>Площадка, где выдано наказание</label>
+            <select id="fPlatform" required>
+              <option value="Общий Discord">Общий Discord</option>
+              <option value="Торговая площадка">Торговая площадка</option>
+              <option value="Форум">Форум</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label>Никнейм администратора (если известен)</label>
+            <input type="text" id="fAdmin" placeholder="необязательно">
+          </div>
+          <div class="f-row">
+            <label>Ссылка на скриншот наказания</label>
+            <input type="url" id="fShot" placeholder="https://...">
+          </div>
+          <div class="f-row">
+            <label>Подробное описание ситуации</label>
+            <textarea id="fDesc" placeholder="Опишите спокойно, без оскорблений..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Отправить заявку на рассмотрение</button>
+        </form>
+        <div id="formLocked" style="display:none">
+          <button class="btn btn-cyan btn-full" id="openAuthFromForm">Войти / Зарегистрироваться, чтобы подать заявку</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Мои заявки</div>
+        <div class="panel-sub">Здесь отображаются все ваши обращения. Нажмите «Открыть чат», чтобы связаться с администратором.</div>
+        <div id="myRequests"><div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div></div>
       </div>
     </div>
 
-    <div class="post-form" id="postForm" style="display:none">
-      <h3>Создать тему</h3>
-      <input type="text" id="postTitle" placeholder="Заголовок темы">
-      <textarea id="postBody" placeholder="Текст сообщения..."></textarea>
-      <button class="btn btn-primary" id="postSubmit">Опубликовать</button>
-    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-title">Официальные каналы</div>
+        <div class="panel-sub">Дополнительные площадки для обжалования</div>
+        <div class="dc-cards">
+          <div class="dc-card">
+            <h4>📋 Официальный форум с правилами.</h4>
+            <p>Правила проекта, заявки на разбан игрового аккаунта и обжалование действий администрации</p>
+            <a href="https://atlantia-rp.github.io/" class="dc-link alt" target="_blank" rel="noopener">🌐 Открыть форум</a>
+          </div>
+        </div>
+      </div>
 
-    <div id="forumPosts"></div>
+      <div class="panel">
+        <div class="panel-title">Памятка</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--dim)">
+          <li>• Укажите Discord ID / тег или Static ID / никнейм.</li>
+          <li>• Прикрепите скриншот выдачи наказания.</li>
+          <li>• Опишите ситуацию спокойно и без оскорблений.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <span>Atlantia RP — Все права защищены</span>
-    <span>Форум</span>
+    <span>© 2026 Atlantia RP. Все права защищены.</span>
+    <a href="/">Вернуться на главную</a>
   </div>
 </footer>
 
@@ -403,705 +337,822 @@ input,textarea{font-family:inherit}
   <div class="modal" id="modalBox"></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-box" id="chatBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
+/* ============================================================
+   СУПЕР-АДМИН: логин и пароль (можешь поменять ниже)
+   ============================================================ */
+const SUPER_ADMIN_LOGIN = 'smokeswag';
+const SUPER_ADMIN_PASS  = 'admin123';
+
 (function(){
-  const SUPABASE_URL = 'https://rtwhwqpmkejnmepqmnlm.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_d912uczV6dq-LBvTmHIfMQ_senUh-8d';
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const ROLES = [
+    {id:'leader', name:'Руководство', cls:'role-leader'},
+    {id:'tech', name:'Технический Админ', cls:'role-tech'},
+    {id:'chief', name:'Главный Админ Chicago', cls:'role-chief'},
+    {id:'admin', name:'Администратор Chicago', cls:'role-admin'},
+    {id:'pr', name:'PR Мененджер', cls:'role-pr'},
+    {id:'media-giant', name:'Медиа-Гигант', cls:'role-media-giant'},
+    {id:'media', name:'Медиа', cls:'role-media'},
+    {id:'player', name:'Игрок', cls:'role-player'}
+  ];
+  const ROLE_BY_ID = Object.fromEntries(ROLES.map(r=>[r.id,r]));
+
+  const LS_USERS = 'atlantia_razban_users_v3';
+  const LS_REQS = 'atlantia_razban_requests_v3';
+  const LS_SESSION = 'atlantia_razban_session_v3';
+  const LS_QUICK = 'atlantia_razban_quick_v1';
+  const LS_AVATARS = 'atlantia_razban_avatars_v1';
 
   const DB = {
-    getSession(){ return JSON.parse(localStorage.getItem('atlantia_session') || 'null'); },
-    saveSession(s){ localStorage.setItem('atlantia_session', JSON.stringify(s)); },
-    clearSession(){ localStorage.removeItem('atlantia_session'); },
-
-    async getUsers(){
-      const { data, error } = await supabase.from('users').select('*').order('id', { ascending: true });
-      if(error){ console.error('getUsers:', error); return []; }
-      return data || [];
-    },
-
-    async getPosts(){
-      const { data, error } = await supabase.from('posts').select('*').order('id', { ascending: false });
-      if(error){ console.error('getPosts:', error); return []; }
-      return data || [];
-    },
-
-    async registerUser(login, pass, email){
-      const { data: existing, error: e1 } = await supabase
-        .from('users').select('id').eq('login', login).limit(1);
-      if(e1){ console.error(e1); return { error: 'Ошибка базы данных' }; }
-      if(existing && existing.length) return { error: 'Логин занят' };
-
-      const { data, error } = await supabase
-        .from('users')
-        .insert([{ login, password: pass, email: email || '' }])
-        .select()
-        .single();
-      if(error){ console.error(error); return { error: 'Не удалось создать аккаунт' }; }
-      return { user: data };
-    },
-
-    async loginUser(login, pass){
-      const { data, error } = await supabase
-        .from('users').select('*').eq('login', login).eq('password', pass).limit(1);
-      if(error){ console.error(error); return { error: 'Ошибка базы данных' }; }
-      if(!data || !data.length) return { error: 'Неверный логин или пароль' };
-      return { user: data[0] };
-    },
-
-    async createPost(title, body, author){
-      const { data, error } = await supabase
-        .from('posts')
-        .insert([{ title, body, author }])
-        .select()
-        .single();
-      if(error){ console.error(error); return { error: 'Не удалось создать тему' }; }
-      return { post: data };
-    }
+    getUsers(){ try{ return JSON.parse(localStorage.getItem(LS_USERS) || '[]'); }catch(e){ return []; } },
+    saveUsers(u){ localStorage.setItem(LS_USERS, JSON.stringify(u)); },
+    getReqs(){ try{ return JSON.parse(localStorage.getItem(LS_REQS) || '[]'); }catch(e){ return []; } },
+    saveReqs(r){ localStorage.setItem(LS_REQS, JSON.stringify(r)); },
+    getSession(){ try{ return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); }catch(e){ return null; } },
+    saveSession(s){ localStorage.setItem(LS_SESSION, JSON.stringify(s)); },
+    clearSession(){ localStorage.removeItem(LS_SESSION); },
+    getQuickAll(){ try{ return JSON.parse(localStorage.getItem(LS_QUICK) || '{}'); }catch(e){ return {}; } },
+    saveQuickAll(o){ localStorage.setItem(LS_QUICK, JSON.stringify(o)); },
+    getAvatars(){ try{ return JSON.parse(localStorage.getItem(LS_AVATARS) || '{}'); }catch(e){ return {}; } },
+    saveAvatars(a){ localStorage.setItem(LS_AVATARS, JSON.stringify(a)); }
   };
 
-  const RULES = [
-    {id:'general',title:'Общие правила проекта',desc:'Основные положения, аккаунт, чаты, RP процесс',content:[
-      {h:'1. Общее положение',items:[
-        '1.1 Первостепенная задача администрации — помощь игрокам. Администрации разрешено пресекать нарушения путем выдачи устного предупреждения игроку и дальнейшей невыдачи наказания, если игрок перестал нарушать правила.',
-        '1.2 Проект позиционирует себя как русскоязычный, все диалоги должны происходить на русском языке. | Mute 60-240 минут. Исключение: отдельные слова и фразы для отыгровки роли своего персонажа.',
-        '1.3 Администрация не компенсирует средства, услуги, предметы и т.д., которые были утрачены в силу функционального воздействия / задумки системы.',
-        '1.4 На проекте существуют различные виды наказаний: PermBan, HardBan, Ban, Demorgan, GunBan, Mute, Warn.',
-        '1.5 Все изменения и дополнения к правилам проекта вступают в силу исключительно после официального оповещения руководством в разделе «новости» официального Discord-сервера проекта.',
-        '1.6 В случае нарушений правил игроком, которые повлекли за собой срыв RP процесса, наказание увеличивается в 1,5 раза.'
-      ]},
-      {h:'2. Положение об аккаунте и персонаже',items:[
-        '2.1 Максимальное количество разрешенных аккаунтов на одного человека — один. | Блокировка всех аккаунтов на 30 дней. Исключение: родственные / близкие друг другу люди играющие на одном аккаунте, но разных персонажах.',
-        '2.2 Запрещено передавать аккаунт 3-м лицам. | Ban / HardBan 15-30 дней.',
-        '2.3 В случае передачи, взлома аккаунта или других мошеннических действий наказание выдается на аккаунт, владелец несет полную ответственность за действия происходящие на аккаунте.',
-        '2.4 Запрещена продажа / обмен игровых аккаунтов. | PermBan.',
-        '2.5 Запрещено одновременно состоять несколькими персонажами во фракции. | WARN персонажей.',
-        '2.6 Ограничения по участию в различного рода мероприятиях накладываются на персонажа, вне зависимости от его фракции/семьи. | WARN / HardBan 7 дней.',
-        '2.7 Запрещено владеть имуществом без игровой активности. | Изъятие имущества.',
-        '2.8 При отсутствии активности администрация выдаст функциональное предупреждение о необходимости возобновления игры для сохранения имущества.',
-        '2.8.1 Запрещено иметь более 1 бизнеса на аккаунте. | Изъятие бизнесов.',
-        '2.9 Персонажу запрещено иметь nonRP "Имя Фамилия". | Demorgan до смены никнейма.',
-        '2.10 Запрещено играть за персонажа противоположного Вам пола. | Demorgan до смены внешности персонажа.'
-      ]},
-      {h:'3. Модерация платформ',items:[
-        '3.1 Администрация сервера вправе вынести наказания по зафиксированному нарушению с модерируемых платформ.',
-        '3.2 Под модерацией находятся: игровые сервера, официальные ресурсы, Twitch/Youtube/Telegram каналы медиа-партнеров, форум проекта, внутриигровые функциональные системы.',
-        '3.3 В случае грубого нарушения можно воспользоваться любым материалом, дабы доказать нарушение игрока.',
-        '3.4 Запрещено использовать запрещенные стримерской платформой слова, высказывания, предложения. | Mute 120 минут / Ban 3-10 дней / HardBan 15-30 дней.',
-        '3.5 Запрещен намеренный "стрим-снайп". | Ban 7-30 дней / HardBan 15-30 дней.',
-        '3.6 Запрещено оказывать помощь стримерам, передавать деньги, подарки, предлагать рукопожатия. | Kick / Demorgan 15 минут / HardBan 7 дней.'
-      ]},
-      {h:'4. Игровые чаты',items:[
-        '4.1 Текстовый и голосовой чат является исключительно IC чатом, где запрещено любое общение по OOC. | Mute 30-90 минут / Demorgan 5 минут.',
-        '4.2 Запрещено завуалированное оскорбление или упоминание родственников в оскорбительном / шуточном характере. | Ban 5-30 дней / HardBan 15 дней.',
-        '4.3 Запрещено прямое оскорбление родственников. | HardBan 30-60 дней.',
-        '4.4 Запрещен спам, флуд сообщениями или текстом в любые текстовые чаты. | Mute 10-60 минут.',
-        '4.5 Запрещено использование программ для изменения тональности голоса. | Mute 10-60 минут.',
-        '4.6 Запрещено издавать громкие или мешающие звуки. | Mute 10-120 минут.',
-        '4.7 Запрещена OOC травля, а также грубое и/или матерное ООС оскорбление игроков. | Demorgan 15-60 минут / Ban 3-10 дней.',
-        '4.8 Запрещены оскорбления в грубой форме, а также использование матерной брани. | WARN.',
-        '4.9 Запрещена MG / OOC информация. | Mute 240 / WARN.',
-        '4.10 Запрещены сообщения / диалоги не несущие смысловую нагрузку. | Mute 30-120 минут / WARN.',
-        '4.11 Запрещено использование CapsLock. | Mute 120-240 минут.'
-      ]},
-      {h:'5. Role Play процесс',items:[
-        '5.1 IC причина для убийства, задержания и других действий работает в рамках одной ситуации.',
-        '5.2 DM — прямое убийство / нанесение урона / стрельба по игроку без IC причины и IC диалога. | GunBan 8 часов / Demorgan 120 минут / WARN / Ban 3-30 дней.',
-        '5.3 DB (DriveBy) — целенаправленный / умышленный наезд на игрока транспортом. | Demorgan 30-90 минут / WARN / Ban / HardBan 3-30 дней.',
-        '5.4 NonRP — действия и поведение персонажа, которые не соответствуют логике реальной жизни и ролевой ситуации. | Demorgan 15-90 минут / WARN / Ban / HardBan 3-30 дней.',
-        '5.5 NLR (New Life Rule) — после получения критических повреждений запрещено нанесение урона, убийство игрока посредством мести. | Demorgan 90 минут / WARN.',
-        '5.6 PG (Power gaming) — преувеличение возможностей своего персонажа. | Demorgan 35-90 минут / WARN / Ban 2-7 дней.',
-        '5.7 SK (Spawn kill) — стрельба по игрокам на месте появления. | GunBan 8 часов / Ban 2-5 дней / HardBan 2-7 дней.',
-        '5.8 TK (Team kill) — намеренное нанесение урона, убийство игроков / напарников своей организации. | GunBan 2-6 часов / Demorgan 50-120 минут / WARN / Ban 3-10 дней.',
-        '5.9 MG (Meta Gaming) — использование OOC информации, которую ваш персонаж не знает. | Demorgan 20-90 минут / WARN / Ban 2-5 дней.',
-        '5.10 Уход от RP. | WARN / HardBan 4-8 дней.',
-        '5.11 Любые криминальные действия по отношению к сотрудникам EMS в рабочее время. | Demorgan 90 минут / WARN всем участникам процесса.',
-        '5.12 Намеренно менять / убирать оружие с целью его сохранения. | Изъятие спец. вооружения + Demorgan 100 минут / Ban 2-5 дней / HardBan 3-7 дней.',
-        '5.13 Запрещен вызов гос. структур с целью провокации или дальнейших криминальных действий. | Demorgan 15-60 минут / Ban 2 дня.',
-        '5.14 Провоцировать игроков на нарушение правил сервера. | Demorgan 35-90 минут / Ban 3-30 дней / HardBan 15-30 дней.',
-        '5.15 Запрещены любые виды ООС / IC обмана, в том числе попытки обмана на имущество. | HardBan 30 дней / PermBan + обнуление.',
-        '5.16 Запрещены любые увольнения / повышения / понижения / премирование с некорректной причиной. | Demorgan 60 минут / WARN / Ban 3-7 дней.',
-        '5.17 В случае намеренного нарушения правил в функциональных зеленых зонах, разрешено игнорировать ситуацию.',
-        '5.18 Запрещены любые оскорбительные и неуместные отыгровки в "/me, /do, /try". | Demorgan 10-35 минут.',
-        '5.19 Запрещены отыгровки в свою пользу. | Demorgan 15-35 минут.',
-        '5.20 Разрешено игнорирование отыгровок /do не несущих смысловую нагрузку.'
-      ]}
-    ]},
-    {id:'robbery',title:'Правила ограблений и похищений',desc:'Ограбления, похищения, выкупы, жертвы',content:[
-      {h:'1. Общее положение',items:[
-        '1.1 При похищении/ограблении следуют опираться на правила игровых зон.',
-        '1.2 Все похищения/ограбления от криминальных организаций / семей могут совершаться на фракционном/личном транспорте окрашенном в цвет фракции / семьи. | Demorgan 35 минут.',
-        '1.3 Запрещено держать жертву в интерьерах с целью наживы. | WARN / Ban 3 дня.',
-        '1.4 Запрещено похищать/грабить более 6 человек за раз. | Demorgan 35-90 минут.',
-        '1.5 Грабителей/похитителей должно быть вдвое больше чем жертв. | Demorgan 35-90 минут.',
-        '1.6 Запрещено грабить/похищать, не имея в руках, за спиной огнестрельного или холодного оружия. | Demorgan 15-35 минут.',
-        '1.7 Ограбления/похищения разрешены только членам криминальных организаций/семей. | Demorgan 15-60 мин.',
-        '1.8 Причиной для убийства может быть: оскорбление, побег, опознание личности преступника, попытка напугать расправой, нарушение правил PG. | GunBan 8 часов / Demorgan 120 минут / WARN / Ban 3-30 дней.',
-        '1.9 Запрещено вызывать сотрудников спец. служб (такси/EMS/силовые структуры и т.д) для последующих криминальных действий. | Demorgan 100 минут / WARN / Ban 2-5 дней.',
-        '1.10 Запрещено требовать от жертвы использование гос. волны. | WARN / Ban 2 дней.',
-        '1.11 Жертве ограбления/похищения запрещено использовать OOC средства коммуникации для вызова подкрепления. | WARN.',
-        '1.12 Запрещено как-либо пытаться унизить жертву в грубом/эротическом характере. | WARN / Ban 2-5 дней.',
-        '1.12.1 Запрещено брить жертву без веской IC причины. | Demorgan 60-100 минут / WARN / Ban 2-5 дней.',
-        '1.13 При похищении / ограблении с жертвой разрешено проводить лишь функциональное взаимодействие. | Demorgan 60-100 минут.',
-        '1.14 Запрещено совместно похищать / грабить при нейтральной и(или) враждебной дипломатии. | Demorgan 35 минут всем игрокам / Выговор лидеру.',
-        '1.15 Запрещено ограбление рабочих в период с 08:00 до 12:00. | Demorgan 35 минут.',
-        '1.15.1 Запрещено похищение рабочих. | Demorgan 60-100 минут.'
-      ]},
-      {h:'2. Ограбления',items:[
-        '2.1 Ограбления разрешено совершать исключительно через функционал сервера. | Demorgan 35-100 минут / WARN.',
-        '2.2 Запрещено требовать передачу недвижимости/транспорта/денежных средств со счёта в банке/одежду/предметов. | Ban 3 дня.',
-        '2.3 Минимальное количество грабителей при ограблении — 2 человека. | Demorgan 15-35 минут.',
-        '2.4 Минимальное количество грабителей для остановки жертвы в движении на транспортном средстве — 4 человека и 2 машины / мотоцикла. | Demorgan 15-35 минут.',
-        '2.4.1 Ограбление легкового авто на мототехнике осуществляется наличием минимум 2-х мотоциклов. | Demorgan 10-35 минут.',
-        '2.5 Запрещено оставлять жертву в стяжках / мешке / веревке / скотче. | Demorgan 60 минут всем участникам.'
-      ]},
-      {h:'3. Похищения',items:[
-        '3.1 Минимальное количество похитителей — 4. | WARN.',
-        '3.2 Разрешено требовать выкуп за лидера/заместителя фракции/семьи.',
-        '3.2.1 Максимальный выкуп за заложника / игрока враждебной фракции — 35.000$.',
-        '3.2.2 Максимальный выкуп за лидера / заместителя фракции — 150.000$.',
-        '3.3 Весь процесс похищения должен быть записан на видео. | Demorgan 15-35 минут всем участникам + Выговор лидеру.',
-        '3.4 После получения выкупа за заложника, его необходимо отпустить в течение 5 минут или до момента выезда с локации похищения. | Demorgan 35 минут всем участникам.',
-        '3.5 Запрещено брать переговорщика в заложники. | WARN.',
-        '3.6 Запрещено совершать похищения в промежуток времени: с 02:00 по 10:00 МСК. | WARN.',
-        '3.7 Каждая фракция / семья может совершить два похищения раз в 12 часов. | Demorgan на 90 минут всем участникам / Выговор лидеру.',
-        '3.8 Выкупающая сторона имеет право 1 раз убедиться в целостности и кол-ве заложников.',
-        '3.9 Запрещено намеренно затягивать похищение. | Demorgan 35 минут всем участникам.',
-        '3.10 Запрещено требовать выкуп менее, чем за 15 минут.',
-        '3.11 Выкуп может осуществляться как сотрудниками LSPD, LSCSD, FIB, так и игроками криминальных структур / семей.'
-      ]},
-      {h:'4. Правила для жертвы',items:[
-        '4.1 Водителям авто запрещено продолжать движение, если дорога полностью перекрыта. | Demorgan 35 минут.',
-        '4.2 Если был похищен лидер / заместитель фракции или семьи, либо министр City Hall, то он обязан вести полную видео запись с момента похищения. | Demorgan 90 минут / Выговор лидеру / Заморозка 5-15 дней.'
-      ]},
-      {h:'5. Правила выкупающей стороны',items:[
-        '5.1 Сторона выкупа обязана соблюдать все требования со стороны похитителей (предоставить выкуп, возможность отхода и т.д.), а также не начинать наступление без весомых причин. | Demorgan 90 минут / Выговор лидеру.',
-        '5.2 Разрешено начать наступление в случае если жертве/ам ничего не угрожает, по оцеплению/переговорщику был открыт огонь, переговорщик был взят в заложники, похитителями были даны неадекватные требования.',
-        '5.3 Разрешено объявлять похитителя в розыск после прямого контакта с ним (встрече/диалоге).',
-        '5.4 Сторона выкупа обязана уведомить сторону захвата о том, что отправляют к ним переговорщика.',
-        '5.5 С момента поступления первого вызова о заложниках у гос. структур есть 20 минут чтобы среагировать. | Выговор лидерам FIB, LSCSD, LSPD.'
-      ]}
-    ]},
-    {id:'capture',title:'Правила захвата цехов / дилеров',desc:'Захват цехов, дилеров, мероприятия',content:[
-      {h:'1. Общее положение',items:[
-        '1.1 В мероприятии могут участвовать игроки состоящие в бандах / семьях / государственных силовых структурах. | Demorgan 90 минут / WARN. Исключение: сотрудники USSS, National Guard.',
-        '1.2 Передвижение на мероприятии должно осуществляться на фракционном / семейном / личном транспорте окрашенным в цвет фракции / семьи. | Demorgan 35 минут.',
-        '1.3 На мероприятиях действуют все правила сервера. Исключение: DM (разрешено убийство лишь причастных к мероприятию); PG; nonRP drive для матовозки; NLR.',
-        '1.4 Запрещено DB. | Ban 3-10 дней / HardBan 7-30 дней.',
-        '1.5 Запрещено перекрывать дилеров / цех транспортными средствами. | WARN.',
-        '1.6 На территории мероприятия запрещено занимать возвышенности и крыши, на которые невозможно попасть без использования летательной техники или парашюта. | Demorgan 100 минут / HardBan 3 дня.',
-        '1.7 От каждой организации-участника требуется вести минимум 1 видеозапись. | Выговор лидеру.'
-      ]},
-      {h:'2. Правила для участников мероприятия',items:[
-        '2.1 Запрещен трансфер / игра за несколько фракций / семей. | HardBan 30 дней.',
-        '2.2 В случае встречи нескольких криминальных организаций обязательно нужно начать перестрелку друг с другом. | Demorgan 35 минут.'
-      ]},
-      {h:'3. Запрещено',items:[
-        '3.1 Запрещено использование тазера, heavy sniper, heavy sniper mk2, стяжек, наручников, веревок и дронов. | Demorgan 90 минут / Ban / HardBan 3-5 дней + Изъятие вооружения.',
-        '3.2 Запрещен любой багоюз. | Ban 3-30 дней / HardBan 3-30 дней.',
-        '3.3 Запрещено входить/сидеть в функциональных интерьерах. | Demorgan 35 минут / Ban 3-30 дней.',
-        '3.4 Запрещено намеренное уничтожение/перехват/удержание вражеских матовозок. | Demorgan 60-100 минут / Ban / HardBan 3-10 дней / Выговор лидеру + изъятие полученного.',
-        '3.5 Запрещено респавнить транспорт. | Ban 10 дней + изъятие содержимого.',
-        '3.6 Запрещены любые союзы. | Выговор лидеру.'
-      ]}
-    ]},
-    {id:'fort',title:'Правила нападения / территории Форта-Занкудо',desc:'Нападение на Форт-Занкудо, SANG, гос. структуры',content:[
-      {h:'Общие правила',items:[
-        '1.1 График нападения на военную базу определяется и устанавливается Главным администратором.',
-        '1.2 На мероприятии действуют все общие правила сервера. Исключение: PG, DM.',
-        '1.3 Запрещено использование heavy sniper, heavy sniper mk2, StunGun, стяжек, веревок, мешка, скотча, дронов. | Demorgan 90 минут / Ban / HardBan 3-5 дней + изъятие оружия.',
-        '1.4 Запрещено занимать возвышенности, на которые невозможно попасть без летной техники или использования парашюта. | Demorgan 35 минут.',
-        '1.5 Запрещено намеренно уничтожать вражескую матовозку. | Demorgan 35-90 минут.',
-        '1.6 Запрещено вести огонь вне обозначенной территории. | Demorgan 90 минут / WARN / Выговор лидеру.',
-        '1.6.1 Запрещено вести огонь из диспетчерской вышки. | Demorgan 90 минут / WARN / Выговор лидеру.',
-        '1.7 Запрещено нахождение игроков, не состоящих во фракции / семье. | Demorgan 90 минут.',
-        '1.8 Материалы/предметы, полученные с нарушением правил, могут быть изъяты на усмотрение главного куратора.',
-        '1.9 От игроков каждой фракции / семьи требуется вести минимум 1 видеозапись с момента нападения на территорию ФЗ. | Выговор лидеру.'
-      ]},
-      {h:'Правила для Национальной гвардии',items:[
-        '2.1 Запрещено выходить из лазарета после смерти (NLR). | Demorgan 90 минут / WARN.',
-        '2.2 Запрещено заранее готовиться к мероприятию. | Выговор лидеру.',
-        '2.3 Разрешено запрашивать поддержку других государственных структур при какой-либо информации о нападении.',
-        '2.4 Разрешено использовать фракционный транспорт в качестве баррикад и укрытий.'
-      ]},
-      {h:'Правила для государственных фракций',items:[
-        '3.1 Разрешено оказывать подкрепление национальной гвардии только после сообщения в /dep или функционального вызова в планшете. | WARN / Выговор лидеру.',
-        '3.2 Максимальное кол-во сотрудников со стороны одной государственной структуры — 20.',
-        '3.3 Помощь национальной гвардии осуществляется на территории Форта-Занкудо. | WARN / Выговор лидерам.',
-        '3.4 Запрещено перекрывать КПП-1 / КПП-2. | Demorgan 90 минут / Выговор лидерам.',
-        '3.5 Запрещено использовать наручники. | Demorgan 35 минут.',
-        '3.6 Запрещено использование матовозки криминальных организаций. | Demorgan 35 минут.'
-      ]},
-      {h:'Правила для криминальных фракций / семей',items:[
-        '4.1 Разрешен один IC союз. | Demorgan 90 минут / Выговор лидеру.',
-        '4.2 Минимальное количество участников — 10 человек. | Demorgan 60 минут / Выговор лидеру.',
-        '4.3 Максимальное количество участников — 80 человек. | Demorgan 60 минут / Выговор лидеру.',
-        '4.4 Подъезд к территории Форт-Занкудо разрешен на фракционном / семейном транспорте, а так же на личном транспорте, который окрашен в цвет фракции / семьи. | WARN.',
-        '4.5 Разрешено проникать на территорию военной базы только через КПП-1/КПП-2. | Demorgan 15 минут.',
-        '4.6 Запрещено загружать матовозку во время перестрелки около точки загрузки. | Demorgan 35 минут + уничтожение матовозки / изъятие материалов.',
-        '4.7 При столкновении нескольких криминальных фракций / семей на территории ФЗ они обязаны начать перестрелку. | Demorgan 60 минут / Выговор лидеру.',
-        '4.8 На территории форта запрещено передвижение на любом транспорте (в т.ч. на лётном). | Demorgan 35-90 минут.',
-        '4.9 Запрещено ограбление / похищение. | WARN.',
-        '4.10 Запрещено намеренно бездействовать при нападении на территорию Форта-Занкудо. | Demorgan 35-90 минут / Выговор лидеру.',
-        '4.11 Запрещено захватывать / удерживать территорию игровой зоны #286 / поджидать гос. сотрудников у входа / выхода из неё. | Demorgan 35-90 минут.',
-        '4.12 Запрещено удерживать вражескую матовозку на респавне своей / союзной фракции / семьи. | Demorgan 90 минут / Выговор лидеру.',
-        '4.13 Запрещено перехватывать вражеские матовозки на территории мероприятия, а также после самого мероприятия. | Demorgan 90 минут / Выговор лидеру.',
-        '4.14 Запрещено респавнить транспорт до окончания нападения на ФЗ. | WARN / Выговор лидеру.',
-        '4.15 Материалы можно вывозить исключительно на матовозке (speedo/bobcat/guardian). | Demorgan на 60 минут / Выговор лидеру + изъятие материалов.',
-        '4.16 Запрещено захватывать / активировать точки во время заморозки мероприятия.',
-        '4.17 Запрещено загружать материалы, полученные в ходе нападения, в матовозку вне обозначенной территории. | Demorgan 90 минут / Выговор лидеру.'
-      ]}
-    ]},
-    {id:'business',title:'Правила ограбления бизнесов',desc:'Ограбление бизнесов, заложники, союзы',content:[
-      {h:'1. Общее положение',items:[
-        '1.1 Ограбления бизнесов проводятся функционально с 12:00 до 01:00.',
-        '1.2 Разрешено использование любого огнестрельного оружия.',
-        '1.3 Запрещено приезжать на ограбления, не имея при себе огнестрельного оружия. | Demorgan 15-35 минут.',
-        '1.4 Запрещено караулить грабителей на респаунах фракции / семей, а так же на территории бизнеса. | Demorgan 35 минут.',
-        '1.5 Игрокам, не находящимся в криминальной организации / семье, запрещено длительное время находится поблизости к месту ограбления. | Demorgan 15-60 минут.',
-        '1.6 Запрещено перекрывать входы/выходы из бизнеса транспортом / щитом и предметами, из-за которых невозможно попасть в интерьер. | Demorgan 35 минут.',
-        '1.7 Если ограбление бизнеса происходит с участием заложника, то на данный процесс распространяются все правила похищения и ограбления.',
-        '1.8 Подъезд к бизнесу можно совершать на фракционном / семейном / личном транспорте, окрашенным в цвет фракции / семьи. | Demorgan 35 минут.'
-      ]},
-      {h:'2. Правила для криминальных организаций / семей',items:[
-        '2.1 Минимальное количество участников — 2. | Demorgan 15 минут всем участникам.',
-        '2.2 Если криминальные организации / семьи сталкиваются между собой на территории ограбления одного бизнеса, то они обязаны начать перестрелку. | Demorgan 35 минут / Выговор лидеру.',
-        '2.3 Разрешено нападать на бизнес в союзе. | Demorgan 90 минут / Выговор лидеру.',
-        '2.4 Похищать человека на ограблении бизнеса разрешено лишь в том случае, если он заранее находился в интерьере данного бизнеса.',
-        '2.4.1 В заложниках разрешено удерживать максимум 1 человека. | Demorgan 90 минут / Выговор лидеру.',
-        '2.4.2 Запрещено удержание заложника более 30 минут с момента вызова переговорщика. | Demorgan 90 минут / Выговор лидеру.'
-      ]}
-    ]},
-    {id:'supply',title:'Правила перехвата поставок',desc:'Поставки, перехваты, матовозки, безопасные часы',content:[
-      {h:'Общее положение',items:[
-        '1.1 Поставка — любое передвижение матовозки, в т.ч. транспортировка / разгрузка / загрузка материалов.',
-        '1.2 При поставках / перехватах материалов фракции могут выбирать любой удобный им маршрут.',
-        '1.3 Перевозка материалов с целью крафта, а также закупаемых предметов может осуществляться в любое время суток.',
-        '1.4 В случае нападения игроки обязаны остановиться и начать перестрелку. | Demorgan 60 минут.',
-        '1.5 Во время мероприятия распространяются все основные правила проекта, а также правила ограблений и похищений.',
-        '1.6 Запрещено поджидать организации на точке загрузки / выгрузки / переработки материалов, а так же в зоне менее 350м от неё. | Demorgan 90 минут.',
-        '1.7 Запрещено использовать heavy sniper, heavy sniper mk2. | HardBan 3-5 дня + изъятие спец. вооружения.',
-        '1.8 Запрещено намеренно затягивать процесс поставки крафта. | Demorgan 90 минут.',
-        '1.9 Неприкосновенные поставки материалов для государственных структур могут осуществляться с 15:00 до 16:00.',
-        '1.9.3 С 15:00 до 16:00 криминальным структурам запрещено нападать на государственные поставки. | Demorgan 90 минут / Выговор лидеру + Изъятие содержимого.',
-        '1.10 Безопасные часы "крафта" для фракции EMS и WN с 15:30 до 16:00.',
-        '1.11 Запрещен трансфер состава на время мероприятия. | WARN / Снятие лидера.',
-        '1.12 Запрещено респавнить матовозку до окончания поставки. | WARN / Выговор лидеру.',
-        '1.13 Запрещено намеренно удерживать чужую матовозку. | Demorgan 35 минут.',
-        '1.14 Начинать перестрелку можно при полной остановке колонны. | Demorgan 60 минут.',
-        '1.15 Разгрузка / загрузка материалов производится исключительно на функциональных метках. | Demorgan 60 минут.',
-        '1.16 Поставки осуществляются исключительно наземным путём. | Demorgan 60 минут + изъятие доставленных материалов.',
-        '1.17 Запрещено намеренно отдавать преимущество и поставки. | Выговор лидеру / Снятие лидера.',
-        '1.19 Запрещено садиться, увозить, удерживать, похищать и взаимодействовать с грузом матовозки до окончания перестрелки. | Demorgan 90 минут / Ban 5-10 дней / Hardban 3-7 дней / Выговор + изъятие содержимого матовозки.',
-        '1.20 Запрещено намеренно уничтожать матовозку. | Ban 5-7 дней / Hardban 3-7 дней / Выговор лидеру.',
-        '1.21 Во время поставки запрещено намеренно разворачиваться либо менять маршрут. | Выговор лидеру.'
-      ]},
-      {h:'Правила для государственных организаций',items:[
-        '2.1 Минимальное количество участников со стороны гос. фракций — 10 человек. | Demorgan 45 минут / Выговор лидерам.',
-        '2.2 Максимальное количество участников со стороны гос. фракций — 100 человек.',
-        '2.2.1 Запрещена перевозка материалов для крафта ниже указанного минимума. Оружейные — 5000 шт. Медицинские — 4000 шт. Технические — 3500 шт.',
-        '2.3 Запрещено использование личного транспорта. | Demorgan 45 минут.',
-        '2.4 Запрещено вызывать подкрепление во время нападения на поставку. | Demorgan 60 минут / Выговор лидерам.',
-        '2.5 От сотрудников всех государственных фракций требуется вести минимум 2 видеозаписи с поставки. | Выговор лидерам.'
-      ]},
-      {h:'Правила для SANG',items:[
-        '3.1 Колонна SANG должна начинать движение с территории Форта-Занкудо и не разделяться на группы во время поставки. | Demorgan 45 минут / Выговор лидеру.',
-        '3.2 Запрещено намеренно не поставлять материалы другим государственным фракциям. | Выговор лидеру.',
-        '3.3 От сотрудников SANG требуется вести минимум 2 видеозаписи с поставки материалов. | Выговор лидеру.',
-        '3.4 Поставку материалов необходимо осуществлять согласно активным заказам до момента начала выезда колонны с Форта Занкудо. | Выговор лидеру.'
-      ]},
-      {h:'Правила для криминальных фракций / семей',items:[
-        '4.2 Все поставки, а также их перехват должен осуществляться на фракционном / семейном / личном транспорте окрашенным в цвет фракции / семьи. | Demorgan 35 минут.',
-        '4.3 Нападать на колонну государственной фракции в движении, можно только путем перекрытия дороги автомобилями, минимальное количество авто для перекрытия — 4. | Demorgan 60-120 минут / Ban 5 дней + изъятие полученных материалов.',
-        '4.3.1 Запрещено перекрывать дорогу в зеленой зоне. | Demorgan 90 минут / Выговор лидеру.',
-        '4.3.2 Запрещено нападать на поставку, если она подвергается нападению со стороны других игроков криминальных структур. | Demorgan 45 минут / Выговор лидеру.',
-        '4.4 Во время боя запрещено передвигаться на транспортных средствах. | Demorgan 90 минут.',
-        '4.5 Запрещено участие посторонних игроков, игроков без фракции / семьи. | Demorgan 35-90 минут / Ban 3-10 дня / Выговор лидеру / Снятие.',
-        '4.6 При нападении разрешен 1 IC союз. | Выговор лидеру.',
-        '4.6.2 Максимальное количество участников со стороны криминальных структур — 85. | Demorgan 45 минут / Выговор лидеру(-ам).',
-        '4.6.3 Минимальное количество участников со стороны криминальных структур — 8. | Demorgan 60 минут / Выговор лидеру(ам).',
-        '4.7 Запрещено похищать / грабить сотрудников гос. структур на поставке. | WARN / Ban 3 дня.',
-        '4.9 При нападении на колонну необходимо иметь видео доказательства полученной информации о поставке материалов. | Изъятие материалов + Выговор лидеру.',
-        '4.11 Одна криминальная организация может напасть на поставку государственных структур только 2 раза в день. | Выговор лидеру.',
-        '4.11.2 Запрещено повторно перехватывать одну и ту же поставку, после неудачного нападения. | Demorgan 90 минут / Выговор лидеру.',
-        '4.12 От игроков криминальной фракции / семьи требуется вести минимум 2 видеозаписи с поставки / перехвата материалов. | Выговор лидеру.',
-        '4.13 Весь процесс взлома матовозки должен сопровождаться записью видео. | HardBan 7-15 дней + изъятие вещей.',
-        '4.14 Во время поставки запрещено заезжать на титульные районы криминальных организаций / семей, не с целью разгрузки материалов. | Demorgan 90 минут.'
-      ]}
-    ]},
-    {id:'terror',title:'Правила проведения игровых захватов',desc:'Террористические акты, захваты зданий, поездов',content:[
-      {h:'Общее положение',items:[
-        '1.1 Инициатором террористического акта может быть только банда (при одобрении главного куратора фракции).',
-        '1.2 Террористические акты разрешено проводить не чаще одного раза в 3 дня (общий интервал).',
-        '1.2.1 После организации теракта, на фракцию-организатора накладывается заморозка на 7 дней (на теракт), союзные фракции получают заморозку на 7 дней.',
-        '1.3 Банда-организатор может привлечь союзную банду в целях повышения боевой мощи.',
-        '1.4 Максимальное количество преступных организаций при акте — 3.',
-        '1.5 Минимальное количество участников со стороны террора — 15.',
-        '1.6 На террористическом акте обязан присутствовать лидер организации со стороны фракции организатора.',
-        '1.7 Разрешено использование любого вида оружия и амуниции.',
-        '1.8 Для организации террористического акта необходимо получить одобрение гл. куратора, ГА.',
-        '1.9 Максимальные требования выкупа за одного заложника: 40.000$ + 4 эпинефрина.',
-        '1.10 При террористическом акте работают все основные правила сервера.',
-        '1.11 Слив информации о террористическом акте должен происходить исключительно через IC-взаимодействие.'
-      ]},
-      {h:'Правила для нападающей стороны',items:[
-        '2.1 У каждого агрессора должно быть огнестрельное оружие. | Demorgan 35 минут / Выговор лидеру.',
-        '2.1.1 Подъезд к месту проведения теракта можно совершать на фракционном / семейном / личном транспорте, окрашенным в цвет фракции / семьи. | Demorgan 35 минут.',
-        '2.2 Разрешено убивать заложника один раз в 7 минут. | Выговор лидеру.',
-        '2.3 Запрещено брать переговорщика в заложники. | WARN / Выговор лидеру.',
-        '2.4 Запрещено намеренно затягивать похищение. | Demorgan 35 минут всем участникам / Выговор лидеру.',
-        '2.5 Запрещено требовать выкуп менее, чем за 15 минут. | Demorgan 35 минут всем участникам / Выговор лидеру.',
-        '2.6 Запрещено как-либо унижать/издеваться, заставлять раздеваться, петь, танцевать жертву. | Выговор лидеру.',
-        '2.7 Запрещено покидать зону террористического акта вместе с заложником. | Выговор лидеру.',
-        '2.8 Выкупающая сторона имеет право 1 раз убедиться в целостности и кол-ве заложников.',
-        '2.9 Нападения разрешены с 17:00 до 22:00. | Выговор лидеру.',
-        '2.10 Запрещен уход на вражеский / союзный респавн фракции. | WARN + Выговор лидеру.',
-        '2.11 Запрещено похищать игроков и привозить их с собой на теракт.',
-        '2.12 Запрещено брать в заложники инициаторов самого теракта, а также союзников (всех участников).'
-      ]},
-      {h:'Правила для государственных структур',items:[
-        '3.1 На теракты и захваты зданий могут выезжать сотрудники всех силовых структур.',
-        '3.2 Запрещено использование спец.средств, не предусмотренных механикой сервера.',
-        '3.3 Сторона выкупа обязана соблюдать все требования со стороны похитителей (предоставить выкуп, возможность отхода и т.д.). | Demorgan 90 минут / Выговор лидеру.',
-        '3.3.1 Переговорщиком могут выступать только старшие ранги фракции.',
-        '3.4 Запрещено подвергать жизнь заложников опасности. | WARN / Выговор лидеру.',
-        '3.4.1 Разрешено нападать, если переговорщика взяли в заложники или убили.',
-        '3.5 Разрешено преследовать агрессоров, перекрывать шоссе/автострады, патрулировать улицы вне зоны радиуса выдвигаемых требований. | Выговор лидеру в случае нарушения.',
-        '3.6 Хотя бы одной силовой структуре необходимо отреагировать на террористический акт. | Выговоры всем лидерам силовых структур в случае игнорирования.'
-      ]},
-      {h:'Захват офиса LS News / Захват поезда / Захват газовой компании',items:[
-        'Захват офиса Weazel News: RP мероприятие направленное на массовый захват заложников. Атакующая сторона имеет право взять в заложники всех людей, которые находились на тот момент в офисе. При удачном взломе главного компьютера (2 компьютера - 4 попытки /try) появляется возможность 1 раз использовать глобальную волну (/wnews).',
-        'Захват грузового поезда: необходимо добраться до первого вагона (с машинистом) и наставить оружие на машиниста. Машинист нажимает кнопку тревоги (объявляется в глобальный чат). Все контейнеры плотно заперты, необходимо срезать петли с вагонов (на каждый вагон 2 попытки /try).',
-        'Захват городской газовой компании: необходим минимум 1 водный транспорт. Необходимо подойти ко всем доступным резервуарам и попробовать открыть краник для выкачки (/try 2 попытки на каждую). Каждый резервуар выкачивается в лодку 5 минут.'
-      ]}
-    ]},
-    {id:'family',title:'Общие правила семейных организаций',desc:'Семьи, союзы, войны, территории',content:[
-      {h:'Общее положение',items:[
-        '1.1 На участников семей распространяются все правила, которые действуют на обычных игроков.',
-        '1.2 При совершении криминальных действий на игроков семьи распространяются все основные правила проекта.',
-        '1.3 Запрещено сливать склад/баланс/имущество семьи. | Demorgan 60-100 минут / Ban 3-30 дней / HardBan 15-30 дней / PermBan.',
-        '1.4 Разрешено иметь 4 союза с другими семьями.',
-        '1.5 Запрещено использовать склад фракций для нужд семейных организаций. | HardBan 30 дней / PermBan.',
-        '1.6 В случае массовых нарушений состава семейной организации к ней могут быть применены санкции, вплоть до расформирования.',
-        '1.7 Респавном семьи является дом / офис, который был оформлен на семейную организацию.',
-        '1.8 Если игрок состоит во фракции и семейной организации, то цвет при криминальных действиях определяется характером действий (фракционные / семейные). | Demorgan 35-60 минут.',
-        '1.9 Запрещен трансфер состава на любые семейные мероприятия, включая капты. | Заморозка семьи на 2-7 дней / HardBan 15-30 дней / Понижение на один уровень семьи.',
-        '1.10 Запрещено принимать участие в мероприятиях, которые функционально закрыты у семейной организации. | Заморозка семьи на 3-5 дней / HardBan 5-10 дней / Понижение на 1 уровень семьи.',
-        '1.11 Запрещена покупка/продажа/передача материалов, а также скрафченных предметов между разными типами организаций. | HardBan 15-30 / Заморозка семьи на 5-10 дней + откат сделки.',
-        '1.12 Семье запрещено иметь оскорбительное/неуместное название. | Заморозка cемьи до смены названия / Расформирование семьи.',
-        '1.13 Запрещено любое стороннее вмешательство в систему рейтинга / очков влиятельности. | Заморозка на 21-30 дней / Обнуление рейтинга семьи.',
-        '1.14 Во время рейда разрешено запрашивать / оказывать помощь исключительно союзным семьям. | Demorgan 90 минут / Ban 3-30 дней / Заморозка семьи на 7 дней.'
-      ]},
-      {h:'Правила войны за семейную территорию',items:[
-        '2.1 Обычные квадраты захватываются в "свободном" формате.',
-        '2.2 Контрольные точки (особняки, помещения, предприятия и прочее), а также прилегающие к ним квадраты, и особые квадраты (бизнесы, точки крафта и т.д.), находятся под модерацией администрации сервера.',
-        '2.3 На каптах, которые находятся под модерацией администрации, каждый участник обязан вести видеозапись от начала и до конца капта, а также хранить её в течение 48 часов. | Заморозка каптов у семьи на 1-7 дней / HardBan 7-30 дней / Permban.',
-        '2.4 Любой администратор вправе запросить видеозапись от конкретных игроков с капта в течение 48 часов. В случае, если игрок не предоставляет видеозапись в течение 24-х часов — наказание.'
-      ]}
-    ]},
-    {id:'zones',title:'Правила игровых зон',desc:'Зеленые, красные зоны, ограничения',content:[
-      {h:'Общее положение',items:[
-        '1.1 Зеленые зоны — территории, где запрещены любые криминальные действия.',
-        '1.2 В красных зонах разрешены криминальные действия с соблюдением общих правил.',
-        '1.3 Нарушение правил в зеленой зоне влечет за собой повышенное наказание.',
-        '1.4 Запрещено провоцировать игроков на нарушение правил в зеленых зонах.',
-        '1.5 В случае намеренного нарушения правил в зеленых зонах разрешено игнорировать ситуацию.'
-      ]}
-    ]},
-    {id:'leaders',title:'Правила для лидеров фракций',desc:'Лидеры, заместители, обязанности',content:[
-      {h:'Общее положение',items:[
-        '1.1 Лидер фракции несет полную ответственность за действия своих сотрудников.',
-        '1.2 Лидер обязан вести видеозапись всех мероприятий с участием фракции.',
-        '1.3 Запрещено бездействие лидера при нарушениях со стороны состава.',
-        '1.4 Лидер обязан своевременно реагировать на жалобы и обращения.',
-        '1.5 Запрещено использовать лидерские полномочия в личных целях.'
-      ]}
-    ]},
-    {id:'cayo',title:'Правила нападения / обороны острова Кайо-Перико',desc:'Кайо-Перико, нападение, оборона',content:[
-      {h:'Общее положение',items:[
-        '1.1 Нападение на остров Кайо-Перико является IC мероприятием.',
-        '1.2 В мероприятии могут участвовать криминальные структуры и государственные фракции.',
-        '1.3 Запрещено использование heavy sniper, heavy sniper mk2.',
-        '1.4 Запрещено занимать возвышенности без летной техники.',
-        '1.5 Запрещено намеренно уничтожать вражескую матовозку.',
-        '1.6 От каждой организации требуется вести минимум 1 видеозапись.'
-      ]}
-    ]},
-    {id:'banks',title:'Правила ограбления банков',desc:'Ограбление банков, Fleeca, Pacific',content:[
-      {h:'Общее положение',items:[
-        '1.1 Ограбление банков — функциональное RP мероприятие.',
-        '1.2 Минимальное количество участников — 4.',
-        '1.3 Запрещено использовать heavy sniper, heavy sniper mk2.',
-        '1.4 Запрещено брать переговорщика в заложники.',
-        '1.5 Запрещено намеренно затягивать ограбление.',
-        '1.6 Весь процесс ограбления должен быть записан на видео.'
-      ]}
-    ]},
-    {id:'martial',title:'Правила военного положения',desc:'Военное положение, ограничения',content:[
-      {h:'Общее положение',items:[
-        '1.1 Военное положение вводится главным администратором сервера.',
-        '1.2 На время военного положения действуют дополнительные ограничения.',
-        '1.3 Запрещено игнорировать требования военного положения.',
-        '1.4 Нарушение правил военного положения влечет повышенное наказание.'
-      ]}
-    ]},
-    {id:'forum',title:'Правила форума',desc:'Форум, общение, модерация',content:[
-      {h:'Общее положение',items:[
-        '1.1 Форум является официальной площадкой проекта Atlantia RP.',
-        '1.2 Запрещено оскорбление участников форума.',
-        '1.3 Запрещен спам, флуд, реклама сторонних ресурсов.',
-        '1.4 Запрещено распространение личной информации.',
-        '1.5 Модерация форума вправе удалять сообщения, нарушающие правила.'
-      ]}
-    ]},
-    {id:'anticheat',title:'Правила проверки на стороннее ПО',desc:'Проверка ПК, читы, запрещенное ПО',content:[
-      {h:'Общее положение',items:[
-        '1.1 Администрация имеет право провести проверку ПК подозрительного игрока.',
-        '1.2 Отказ от проверки / выход во время проверки воспринимается как наличие стороннего ПО.',
-        '1.3 Запрещено использование файлов/утилит для получения игрового преимущества.',
-        '1.4 Запрещено использование постороннего ПО для получения игрового преимущества.'
-      ]}
-    ]}
+  const DEFAULT_QUICK = [
+    'Могу закрывать заявку?',
+    'Чем еще помочь?',
+    'Не заметил нарушения!',
+    'Игрок будет наказан!',
+    'Предоставьте доказательства!'
   ];
 
-  function renderRules(){
-    const el = document.getElementById('rulesList');
-    el.innerHTML = RULES.map(r => `
-      <div class="rule-item" data-id="${r.id}">
-        <div class="rule-icon">💬</div>
-        <div>
-          <div class="rule-title">${r.title}</div>
-          <div class="rule-desc">${r.desc}</div>
-        </div>
-        <div class="rule-stats">
-          <div><span class="stat-num">0</span><span class="stat-label">Темы</span></div>
-          <div><span class="stat-num">0</span><span class="stat-label">Сообщения</span></div>
-        </div>
-        <div class="rule-last">
-          <div class="avatar">A</div>
-          <div>
-            <div class="last-title">—</div>
-            <div class="last-meta">—</div>
-          </div>
-        </div>
-      </div>
-    `).join('');
-
-    el.querySelectorAll('.rule-item').forEach(item => {
-      item.addEventListener('click', () => openRule(item.dataset.id));
-    });
-  }
-
-  function openRule(id){
-    const rule = RULES.find(r => r.id === id);
-    if(!rule) return;
-    document.getElementById('rulesListView').style.display = 'none';
-    document.getElementById('ruleDetailView').classList.add('open');
-
-    let html = `<h2>${rule.title}</h2>`;
-    rule.content.forEach(sec => {
-      html += `<h3>${sec.h}</h3>`;
-      sec.items.forEach(it => {
-        html += `<div class="clause">${it}</div>`;
-      });
-    });
-    document.getElementById('ruleContent').innerHTML = html;
-    window.scrollTo({top:0, behavior:'smooth'});
-  }
-
-  document.getElementById('ruleBack').addEventListener('click', () => {
-    document.getElementById('ruleDetailView').classList.remove('open');
-    document.getElementById('rulesListView').style.display = 'block';
-    window.scrollTo({top:0, behavior:'smooth'});
-  });
-
-  async function renderStats(){
-    const users = await DB.getUsers();
-    const posts = await DB.getPosts();
-    const stats = document.getElementById('forumStats');
-    const lastUser = users.length ? users[users.length-1].login : '—';
-    stats.innerHTML = `
-      <div><span>Темы:</span><b>${posts.length}</b></div>
-      <div><span>Сообщения:</span><b>${posts.length}</b></div>
-      <div><span>Пользователи:</span><b>${users.length}</b></div>
-      <div><span>Новый пользователь:</span><b>${lastUser}</b></div>
-    `;
-  }
-
-  async function renderRecent(){
-    const posts = await DB.getPosts();
-    const latest = posts.slice(0, 3);
-    const el = document.getElementById('recentContent');
-    if(!latest.length){
-      el.innerHTML = '<div class="empty">Пока нет записей</div>';
-      return;
-    }
-    el.innerHTML = latest.map(p => `
-      <div class="side-item">
-        <div class="avatar small">${(p.author||'?')[0].toUpperCase()}</div>
-        <div>
-          <div class="side-title">${p.title}</div>
-          <div class="side-meta">${p.author} · ${new Date(p.created_at).toLocaleString('ru-RU')}</div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  async function renderForum(){
-    const posts = await DB.getPosts();
-    const el = document.getElementById('forumPosts');
-    if(!posts.length){
-      el.innerHTML = '<div class="empty">Тем пока нет. Создайте первую!</div>';
+  function ensureSuperAdmin(){
+    const users = DB.getUsers();
+    let u = users.find(x => x.login === SUPER_ADMIN_LOGIN);
+    if(!u){
+      users.push({login: SUPER_ADMIN_LOGIN, password: SUPER_ADMIN_PASS, role:'leader'});
     } else {
-      el.innerHTML = posts.map(p => `
-        <div class="post">
-          <div class="post-header">
-            <div class="avatar small">${(p.author||'?')[0].toUpperCase()}</div>
-            <span class="post-author">${p.author}</span>
-            <span class="post-date">${new Date(p.created_at).toLocaleString('ru-RU')}</span>
-          </div>
-          <div class="post-title">${p.title}</div>
-          <div class="post-body">${p.body}</div>
-        </div>
-      `).join('');
+      u.password = SUPER_ADMIN_PASS;
+      u.role = 'leader';
     }
-    document.getElementById('postForm').style.display = DB.getSession() ? 'block' : 'none';
+    DB.saveUsers(users);
   }
 
-  function renderAuth(){
+  function currentUser(){
+    const s = DB.getSession();
+    if(!s) return null;
+    return DB.getUsers().find(u => u.login === s.login) || null;
+  }
+
+  function toast(msg, type){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(el._t);
+    el._t = setTimeout(()=>el.className='toast', 2600);
+  }
+
+  function roleBadge(roleId){
+    const r = ROLE_BY_ID[roleId] || ROLE_BY_ID['player'];
+    return `<span class="role-badge ${r.cls}">${r.name}</span>`;
+  }
+
+  function statusBadge(status){
+    const map = {
+      pending:['status-pending','На рассмотрении'],
+      approved:['status-approved','Одобрено'],
+      rejected:['status-rejected','Отклонено']
+    };
+    const [cls, label] = map[status] || map.pending;
+    return `<span class="status-badge ${cls}">${label}</span>`;
+  }
+
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function timeStr(iso){ try { return new Date(iso).toLocaleString('ru-RU'); } catch(e){ return ''; } }
+
+  function getAvatar(login){
+    const av = DB.getAvatars();
+    return av[login] || '';
+  }
+  function setAvatar(login, dataUrl){
+    const av = DB.getAvatars();
+    if(dataUrl) av[login] = dataUrl; else delete av[login];
+    DB.saveAvatars(av);
+  }
+
+  function avatarHtml(login, cls){
+    const url = getAvatar(login);
+    if(url){
+      return `<div class="${cls}"><img src="${url}" alt=""></div>`;
+    }
+    return `<div class="${cls}">${esc((login||'?')[0].toUpperCase())}</div>`;
+  }
+
+  function botAvatarHtml(){
+    return `<div class="cm-ava"><img src="/logoweb.png" alt="Atlantia Bot" onerror="this.style.display='none';this.parentNode.textContent='AB';"></div>`;
+  }
+
+  function renderHeader(){
     const area = document.getElementById('authArea');
-    const session = DB.getSession();
-    if(session){
+    const user = currentUser();
+    if(user){
+      const canAdmin = ['leader','tech'].includes(user.role);
       area.innerHTML = `
-        <div class="user-badge">
-          <div class="avatar small">${session.login[0].toUpperCase()}</div>
-          <span>${session.login}</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${canAdmin ? `<button class="h-btn gold" id="adminBtn">⚙️ Админ-панель</button>` : ''}
+          <div class="user-chip" id="userChip" title="Профиль / аватар">
+            ${avatarHtml(user.login, 'ava')}
+            <div>
+              <div class="uname">${esc(user.login)}</div>
+              <div class="role-badge ${ROLE_BY_ID[user.role].cls}">${ROLE_BY_ID[user.role].name}</div>
+            </div>
+          </div>
+          <button class="h-btn" id="logoutBtn">Выйти</button>
         </div>
-        <button class="btn btn-danger" id="logoutBtn">Выйти</button>
       `;
-      document.getElementById('logoutBtn').addEventListener('click', () => {
+      document.getElementById('logoutBtn').onclick = () => {
         DB.clearSession();
-        renderAuth();
-        renderForum();
-      });
+        renderHeader(); renderFormState(); renderMyRequests();
+        toast('Вы вышли из аккаунта');
+      };
+      document.getElementById('userChip').onclick = openProfileModal;
+      if(canAdmin) document.getElementById('adminBtn').onclick = openAdminPanel;
     } else {
-      area.innerHTML = `
-        <button class="btn" id="loginBtn">Вход</button>
-        <button class="btn btn-primary" id="regBtn">Регистрация</button>
-      `;
-      document.getElementById('loginBtn').addEventListener('click', () => openModal('login'));
-      document.getElementById('regBtn').addEventListener('click', () => openModal('register'));
+      area.innerHTML = `<button class="h-btn primary" id="openAuthBtn">Войти / Профиль</button>`;
+      document.getElementById('openAuthBtn').onclick = () => openAuthModal('login');
     }
   }
 
-  function openModal(type){
+  function openProfileModal(){
+    const user = currentUser();
+    if(!user) return;
     const backdrop = document.getElementById('modalBackdrop');
     const box = document.getElementById('modalBox');
-    if(type === 'login'){
-      box.innerHTML = `
-        <h2>Вход</h2>
-        <label>Логин</label>
-        <input type="text" id="loginInput" placeholder="Ваш логин">
-        <label>Пароль</label>
-        <input type="password" id="passInput" placeholder="Пароль">
-        <div class="modal-error" id="modalError"></div>
-        <div class="modal-actions">
-          <button class="btn" id="modalCancel">Отмена</button>
-          <button class="btn btn-primary" id="modalSubmit">Войти</button>
+    box.classList.remove('wide');
+    const hasAva = !!getAvatar(user.login);
+    box.innerHTML = `
+      <button class="close" id="mClose">✕</button>
+      <h2>Профиль — ${esc(user.login)}</h2>
+      <p class="sub">${ROLE_BY_ID[user.role].name}</p>
+      <div style="display:flex;align-items:center;gap:16px;margin:14px 0">
+        <div style="width:72px;height:72px;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--cyan2));border:2px solid rgba(88,101,242,.5)">
+          ${hasAva ? `<img src="${getAvatar(user.login)}" style="width:100%;height:100%;object-fit:cover;display:block">` : esc(user.login[0].toUpperCase())}
         </div>
-      `;
-      document.getElementById('modalSubmit').addEventListener('click', async () => {
-        const login = document.getElementById('loginInput').value.trim();
-        const pass = document.getElementById('passInput').value;
-        const err = document.getElementById('modalError');
-        err.textContent = '';
-        if(!login || !pass){ err.textContent = 'Заполните все поля'; return; }
-        const res = await DB.loginUser(login, pass);
-        if(res.error){ err.textContent = res.error; return; }
-        DB.saveSession({ login: res.user.login });
-        backdrop.classList.remove('open');
-        renderAuth();
-        renderForum();
-        renderStats();
-      });
-    } else {
-      box.innerHTML = `
-        <h2>Регистрация</h2>
-        <label>Логин</label>
-        <input type="text" id="loginInput" placeholder="Придумайте логин">
-        <label>Email</label>
-        <input type="email" id="emailInput" placeholder="Ваш email (необязательно)">
-        <label>Пароль</label>
-        <input type="password" id="passInput" placeholder="Пароль">
-        <label>Повторите пароль</label>
-        <input type="password" id="passInput2" placeholder="Ещё раз">
-        <div class="modal-error" id="modalError"></div>
-        <div class="modal-actions">
-          <button class="btn" id="modalCancel">Отмена</button>
-          <button class="btn btn-primary" id="modalSubmit">Создать</button>
+        <div style="flex:1">
+          <div class="f-row" style="margin-bottom:6px">
+            <label>Загрузить аватарку</label>
+            <input type="file" id="avaFile" accept="image/*">
+          </div>
+          ${hasAva ? `<button class="btn btn-ghost btn-sm" id="avaRemove">Удалить аватарку</button>` : ''}
         </div>
-      `;
-      document.getElementById('modalSubmit').addEventListener('click', async () => {
-        const login = document.getElementById('loginInput').value.trim();
-        const email = document.getElementById('emailInput').value.trim();
-        const pass = document.getElementById('passInput').value;
-        const pass2 = document.getElementById('passInput2').value;
-        const err = document.getElementById('modalError');
-        err.textContent = '';
-        if(login.length < 3){ err.textContent = 'Логин минимум 3 символа'; return; }
-        if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
-        if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
-        const res = await DB.registerUser(login, pass, email);
-        if(res.error){ err.textContent = res.error; return; }
-        DB.saveSession({ login: res.user.login });
-        backdrop.classList.remove('open');
-        renderAuth();
-        renderStats();
-        renderForum();
-        renderRecent();
-      });
-    }
-    document.getElementById('modalCancel').addEventListener('click', () => backdrop.classList.remove('open'));
+      </div>
+      <div class="modal-actions" style="display:flex;justify-content:flex-end;margin-top:10px">
+        <button class="btn btn-primary" id="avaSave">Сохранить</button>
+      </div>
+    `;
+    document.getElementById('mClose').onclick = () => backdrop.classList.remove('open');
+    let pending = getAvatar(user.login);
+    document.getElementById('avaFile').onchange = e => {
+      const file = e.target.files[0];
+      if(!file) return;
+      if(file.size > 1024*1024){ toast('Файл больше 1 МБ', 'error'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pending = ev.target.result;
+        const preview = box.querySelector('div[style*="width:72px"]');
+        if(preview) preview.innerHTML = `<img src="${pending}" style="width:100%;height:100%;object-fit:cover;display:block">`;
+      };
+      reader.readAsDataURL(file);
+    };
+    const rm = document.getElementById('avaRemove');
+    if(rm) rm.onclick = () => { pending = ''; box.querySelector('div[style*="width:72px"]').textContent = user.login[0].toUpperCase(); toast('Аватарка удалена'); };
+    document.getElementById('avaSave').onclick = () => {
+      setAvatar(user.login, pending);
+      backdrop.classList.remove('open');
+      renderHeader();
+      renderMyRequests();
+      toast('Аватарка сохранена', 'success');
+    };
     backdrop.classList.add('open');
   }
 
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-      const page = link.dataset.page;
-      document.getElementById('page-home').style.display = page === 'home' ? 'block' : 'none';
-      document.getElementById('page-forum').style.display = page === 'forum' ? 'block' : 'none';
-      document.getElementById('page-forum').classList.toggle('active', page === 'forum');
-      if(page === 'forum') renderForum();
+  function renderFormState(){
+    const user = currentUser();
+    const form = document.getElementById('appealForm');
+    const locked = document.getElementById('formLocked');
+    if(user){ form.style.display='block'; locked.style.display='none'; }
+    else { form.style.display='none'; locked.style.display='block'; }
+  }
+
+  document.getElementById('openAuthFromForm').onclick = () => openAuthModal('login');
+
+  function renderMyRequests(){
+    const el = document.getElementById('myRequests');
+    const user = currentUser();
+    if(!user){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">Войдите, чтобы увидеть свои заявки.</div>'; return; }
+    const reqs = DB.getReqs().filter(r => r.author === user.login).sort((a,b)=>b.id-a.id);
+    if(!reqs.length){ el.innerHTML = '<div class="req-row" style="color:var(--muted)">У вас пока нет заявок.</div>'; return; }
+    el.innerHTML = reqs.map(r => renderReqCard(r, 'player')).join('');
+    bindPlayerActions(el);
+  }
+
+  function renderChatMsgs(r){
+    const msgs = r.chat || [];
+    if(!msgs.length) return '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:20px">Сообщений пока нет</div>';
+    return msgs.map(m => {
+      if(m.type === 'bot'){
+        return `<div class="cm from-bot">
+          ${botAvatarHtml()}
+          <div class="cm-body">
+            <div class="cm-meta">
+              <span class="cm-name bot">Atlantia Bot</span>
+              <span class="role-badge role-media" style="font-size:9px">Бот</span>
+              <span class="cm-time">${timeStr(m.date)}</span>
+            </div>
+            <div class="cm-text">${m.text}</div>
+          </div>
+        </div>`;
+      }
+      const isAdminMsg = m.author !== r.author;
+      const roleId = m.role || 'player';
+      const roleHtml = ROLE_BY_ID[roleId] ? roleBadge(roleId) : '';
+      return `<div class="cm ${isAdminMsg ? 'from-admin' : ''}">
+        ${avatarHtml(m.author, 'cm-ava')}
+        <div class="cm-body">
+          <div class="cm-meta">
+            <span class="cm-name">${esc(m.author)}</span>
+            ${roleHtml}
+            <span class="cm-time">${timeStr(m.date)}</span>
+          </div>
+          <div class="cm-text">${esc(m.text)}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderReqCard(r, mode){
+    const verdict = r.status === 'approved' ? `
+      <div class="req-verdict approved">✅ Разбан одобрен${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
+    ` : r.status === 'rejected' ? `
+      <div class="req-verdict rejected">❌ Заявка отклонена${r.adminComment ? ' — ' + esc(r.adminComment) : ''}</div>
+    ` : '';
+    const resolved = r.resolvedBy ? `
+      <div class="req-row" style="margin-top:6px">Рассмотрел: <b>${esc(r.resolvedBy)}</b> ${roleBadge(r.resolvedRole||'player')}</div>
+    ` : '';
+    const assigned = r.assignedTo ? `
+      <div class="req-row" style="margin-top:4px">Взял в работу: <b>${esc(r.assignedTo)}</b> ${roleBadge(r.assignedRole||'tech')}</div>
+    ` : '';
+
+    const msgCount = (r.chat || []).length;
+
+    let actions = '';
+    if(mode === 'player'){
+      actions += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат${msgCount ? ' (' + msgCount + ')' : ''}</button>
+        <button class="btn btn-ghost btn-sm" data-delreq="${r.id}">Удалить</button>
+      </div>`;
+    }
+    if(mode === 'admin'){
+      const canTake = r.status === 'pending' && !r.assignedTo;
+      actions += `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        ${canTake ? `<button class="btn btn-cyan btn-sm" data-take="${r.id}">Взять</button>` : ''}
+        ${r.assignedTo ? `<button class="btn btn-cyan btn-sm" data-openchat="${r.id}">💬 Открыть чат (${msgCount})</button>` : ''}
+        <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
+      </div>`;
+    }
+
+    return `
+      <div class="req-card" data-req="${r.id}">
+        <div class="req-head">
+          ${avatarHtml(r.author, 'cm-ava')}
+          <span class="req-author">${esc(r.author)}</span>
+          ${statusBadge(r.status)}
+          <span class="req-date">${timeStr(r.date)}</span>
+        </div>
+        <div class="req-row">Discord: <b>${esc(r.discord)}</b></div>
+        <div class="req-row">Площадка: <b>${esc(r.platform)}</b></div>
+        ${r.adminNick ? `<div class="req-row">Администратор: <b>${esc(r.adminNick)}</b></div>` : ''}
+        ${r.screenshot ? `<div class="req-row">Скриншот: <a href="${esc(r.screenshot)}" target="_blank" rel="noopener" style="color:var(--cyan)">открыть</a></div>` : ''}
+        <div class="req-text">${esc(r.description)}</div>
+        ${assigned}
+        ${verdict}
+        ${resolved}
+        ${actions}
+      </div>
+    `;
+  }
+
+  function bindPlayerActions(container){
+    container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+    container.querySelectorAll('[data-openchat]').forEach(b => b.onclick = () => openChatWindow(+b.dataset.openchat));
+  }
+
+  function bindAdminActions(container){
+    container.querySelectorAll('[data-take]').forEach(b => b.onclick = () => takeReq(+b.dataset.take));
+    container.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(+b.dataset.delreq));
+    container.querySelectorAll('[data-openchat]').forEach(b => b.onclick = () => openChatWindow(+b.dataset.openchat));
+  }
+
+  function deleteReq(id){
+    const user = currentUser();
+    if(!user){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const idx = reqs.findIndex(x => x.id === id);
+    if(idx === -1) return;
+    const r = reqs[idx];
+    const canDelete = ['leader','tech'].includes(user.role) || r.author === user.login;
+    if(!canDelete){ toast('Нет прав', 'error'); return; }
+    reqs.splice(idx, 1);
+    DB.saveReqs(reqs);
+    closeChatWindow();
+    renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    renderMyRequests();
+    toast('Заявка удалена', 'error');
+  }
+
+  function takeReq(id){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(r.assignedTo){ toast('Заявка уже взята', 'error'); return; }
+    r.assignedTo = user.login;
+    r.assignedRole = user.role;
+    r.chat = r.chat || [];
+    r.chat.push({
+      type:'bot',
+      text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} взял вашу заявку на <b>рассмотрение.</b>`,
+      date: new Date().toISOString()
     });
+    DB.saveReqs(reqs);
+    openChatWindow(id);
+  }
+
+  function openChatWindow(id){
+    const win = document.getElementById('chatWindow');
+    win.classList.add('open');
+    renderChatWindow(id);
+  }
+  function closeChatWindow(){
+    document.getElementById('chatWindow').classList.remove('open');
+  }
+
+  function renderChatWindow(id){
+    const user = currentUser();
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r) return;
+    const box = document.getElementById('chatBox');
+    const isAdmin = user && ['leader','tech'].includes(user.role);
+    const isOwner = user && user.login === r.author;
+
+    const people = [];
+    people.push(`<span class="people-item"><span class="dot"></span><span class="pava">${getAvatar(r.author) ? `<img src="${getAvatar(r.author)}">` : esc(r.author[0].toUpperCase())}</span>${esc(r.author)} <span style="opacity:.7">(игрок)</span></span>`);
+    people.push(`<span class="people-item"><span class="dot"></span><span class="pava"><img src="/logoweb.png" onerror="this.style.display='none';this.parentNode.textContent='AB';"></span>Atlantia Bot <span style="opacity:.7">(бот)</span></span>`);
+    if(r.assignedTo){
+      const ada = getAvatar(r.assignedTo);
+      people.push(`<span class="people-item"><span class="dot"></span><span class="pava">${ada ? `<img src="${ada}">` : esc(r.assignedTo[0].toUpperCase())}</span>${esc(r.assignedTo)} ${roleBadge(r.assignedRole||'tech')}</span>`);
+    }
+
+    let bottomActions = '';
+    if(r.status === 'pending' && isAdmin && r.assignedTo === user.login){
+      bottomActions += `
+        <div class="chat-bottom-actions">
+          <button class="btn btn-green btn-sm" data-approve="${r.id}">✅ Одобрить разбан</button>
+          <button class="btn btn-red btn-sm" data-reject="${r.id}">❌ Отклонить</button>
+          <button class="btn btn-ghost btn-sm" data-close="${r.id}">Закрыть заявку</button>
+          <button class="btn btn-red btn-sm" data-delreq="${r.id}">Удалить</button>
+        </div>
+      `;
+    }
+    if(r.status === 'pending' && isOwner){
+      const hasAdminReply = (r.chat||[]).some(m => m.author !== r.author && m.type !== 'bot');
+      if(hasAdminReply){
+        bottomActions += `
+          <div class="chat-bottom-actions">
+            <button class="btn btn-green btn-sm" data-player-help="${r.id}">👍 Мне помогли</button>
+            <button class="btn btn-red btn-sm" data-player-nohelp="${r.id}">👎 Мне не помогли</button>
+          </div>
+        `;
+      }
+    }
+
+    const canSend = r.status === 'pending' && (
+      (isAdmin && r.assignedTo === user.login) || isOwner
+    );
+
+    box.innerHTML = `
+      <div class="chat-top">
+        <h3>Заявка #${r.id} — ${esc(r.author)}</h3>
+        ${statusBadge(r.status)}
+        <button class="btn btn-ghost btn-sm" id="chatClose">✕ Закрыть</button>
+      </div>
+      <div class="chat-people">
+        <b>People:</b>
+        <div class="people-list">${people.join('')}</div>
+        <div style="margin-top:8px;font-size:11.5px;color:var(--muted)">
+          Discord: <b style="color:#dbe4ff">${esc(r.discord)}</b> · Площадка: <b style="color:#dbe4ff">${esc(r.platform)}</b>
+          ${r.adminNick ? ` · Админ: <b style="color:#dbe4ff">${esc(r.adminNick)}</b>` : ''}
+        </div>
+      </div>
+      <div class="chat-msg-list" id="chatMsgList">${renderChatMsgs(r)}</div>
+      ${canSend ? `
+        <div class="chat-send-row">
+          <input type="text" id="chatInput" placeholder="Написать сообщение...">
+          <button class="btn btn-cyan btn-sm" id="chatSend">Отправить</button>
+        </div>
+      ` : (r.status !== 'pending' ? `<div style="font-size:12px;color:var(--muted);margin-bottom:8px">Заявка закрыта. Отправка сообщений недоступна.</div>` : '')}
+      ${(isAdmin && r.status === 'pending' && r.assignedTo === user.login) ? renderQuickTools(r) : ''}
+      ${bottomActions}
+    `;
+
+    const list = document.getElementById('chatMsgList');
+    if(list) list.scrollTop = list.scrollHeight;
+
+    document.getElementById('chatClose').onclick = closeChatWindow;
+    const sendBtn = document.getElementById('chatSend');
+    if(sendBtn){
+      sendBtn.onclick = () => {
+        const inp = document.getElementById('chatInput');
+        const val = inp.value.trim();
+        if(!val) return;
+        sendMessage(id, val);
+      };
+      const inp = document.getElementById('chatInput');
+      inp.addEventListener('keydown', e => { if(e.key === 'Enter') sendBtn.click(); });
+      inp.focus();
+    }
+    box.querySelectorAll('[data-quick]').forEach(b => b.onclick = () => sendMessage(id, b.dataset.quick));
+    box.querySelectorAll('[data-addquick]').forEach(b => b.onclick = () => addQuick());
+    box.querySelectorAll('[data-delquick]').forEach(b => b.onclick = () => delQuick(+b.dataset.delquick));
+    box.querySelectorAll('[data-approve]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    box.querySelectorAll('[data-reject]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'admin'));
+    box.querySelectorAll('[data-close]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'admin'));
+    box.querySelectorAll('[data-delreq]').forEach(b => b.onclick = () => deleteReq(id));
+    box.querySelectorAll('[data-player-help]').forEach(b => b.onclick = () => resolveReq(id, 'approved', 'player'));
+    box.querySelectorAll('[data-player-nohelp]').forEach(b => b.onclick = () => resolveReq(id, 'rejected', 'player'));
+  }
+
+  function renderQuickTools(r){
+    const user = currentUser();
+    if(!user) return '';
+    const all = DB.getQuickAll();
+    const custom = all[user.login] || [];
+    return `
+      <div class="quick-box">
+        <div class="quick-title">Быстрые ответы (заготовки)</div>
+        <div class="quick-list">
+          ${DEFAULT_QUICK.map(q => `<button class="quick-btn" data-quick="${esc(q)}">${esc(q)}</button>`).join('')}
+        </div>
+        <div class="quick-title" style="margin-top:10px">Мои заготовки</div>
+        <div class="quick-custom-list">
+          ${custom.length ? custom.map((q, i) => `
+            <span class="quick-custom-item">
+              <button class="quick-btn" data-quick="${esc(q)}">${esc(q)}</button>
+              <button class="del" data-delquick="${i}" title="Удалить">×</button>
+            </span>
+          `).join('') : `<span style="font-size:11.5px;color:var(--muted)">Пока нет своих заготовок</span>`}
+        </div>
+        <div class="quick-input-row">
+          <input type="text" id="newQuick" placeholder="Добавить свою заготовку...">
+          <button data-addquick="1">Добавить</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function sendMessage(id, text){
+    const user = currentUser();
+    if(!user){ toast('Сначала войдите', 'error'); return; }
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    const isAdmin = ['leader','tech'].includes(user.role) && r.assignedTo === user.login;
+    const isOwner = r.author === user.login;
+    if(!isAdmin && !isOwner){ toast('Нет прав', 'error'); return; }
+    r.chat = r.chat || [];
+    r.chat.push({
+      type:'msg', author: user.login, role: user.role, text: text, date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    renderChatWindow(id);
+    renderMyRequests();
+    if(document.getElementById('tabContent')) {
+      if(!document.getElementById('chatWindow').classList.contains('open')){
+        renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+      }
+    }
+  }
+
+  function addQuick(){
+    const user = currentUser();
+    if(!user) return;
+    const input = document.getElementById('newQuick');
+    const val = input.value.trim();
+    if(!val) return;
+    const all = DB.getQuickAll();
+    all[user.login] = all[user.login] || [];
+    all[user.login].push(val);
+    DB.saveQuickAll(all);
+    const activeReq = document.querySelector('.chat-top h3')?.textContent.match(/#(\d+)/);
+    if(activeReq) renderChatWindow(+activeReq[1]);
+  }
+
+  function delQuick(idx){
+    const user = currentUser();
+    if(!user) return;
+    const all = DB.getQuickAll();
+    if(all[user.login]){
+      all[user.login].splice(idx, 1);
+      DB.saveQuickAll(all);
+      const activeReq = document.querySelector('.chat-top h3')?.textContent.match(/#(\d+)/);
+      if(activeReq) renderChatWindow(+activeReq[1]);
+    }
+  }
+
+  function resolveReq(id, status, by){
+    const user = currentUser();
+    const reqs = DB.getReqs();
+    const r = reqs.find(x => x.id === id);
+    if(!r || r.status !== 'pending') return;
+    if(by === 'admin'){
+      if(!user || !['leader','tech'].includes(user.role)){ toast('Нет прав', 'error'); return; }
+      if(r.assignedTo !== user.login){ toast('Сначала возьмите заявку', 'error'); return; }
+      r.resolvedBy = user.login;
+      r.resolvedRole = user.role;
+      r.status = status;
+      r.chat = r.chat || [];
+      r.chat.push({
+        type:'bot',
+        text:`<b>Администратор:</b> ${esc(user.login)} ${roleBadge(user.role)} ${status==='approved'?'<b>одобрил</b>':'<b>отклонил</b>'} вашу заявку.`,
+        date: new Date().toISOString()
+      });
+    } else {
+      if(!user || user.login !== r.author){ toast('Нет прав', 'error'); return; }
+      r.resolvedBy = user.login;
+      r.resolvedRole = 'player';
+      r.status = status;
+      r.chat = r.chat || [];
+      r.chat.push({
+        type:'msg', author: user.login, role: 'player',
+        text: status === 'approved' ? 'Мне помогли' : 'Мне не помогли',
+        date: new Date().toISOString()
+      });
+    }
+    DB.saveReqs(reqs);
+    renderChatWindow(id);
+    renderMyRequests();
+    if(document.getElementById('tabContent')){
+      renderAdminRequests(document.querySelector('.filter-btn.active')?.dataset.f || 'all');
+    }
+    toast(status === 'approved' ? 'Заявка закрыта: одобрено' : 'Заявка закрыта: отклонено', status === 'approved' ? 'success' : 'error');
+  }
+
+  document.getElementById('appealForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const user = currentUser();
+    if(!user){ toast('Сначала войдите', 'error'); return; }
+    const discord = document.getElementById('fDiscord').value.trim();
+    const platform = document.getElementById('fPlatform').value;
+    const adminNick = document.getElementById('fAdmin').value.trim();
+    const screenshot = document.getElementById('fShot').value.trim();
+    const description = document.getElementById('fDesc').value.trim();
+    if(!discord || !description){ toast('Заполните обязательные поля', 'error'); return; }
+    const reqs = DB.getReqs();
+    const id = reqs.length ? Math.max(...reqs.map(r=>r.id)) + 1 : 1;
+    reqs.push({
+      id, author:user.login, discord, platform, adminNick, screenshot,
+      description, status:'pending', adminComment:'', resolvedBy:'', resolvedRole:'',
+      assignedTo:'', assignedRole:'', chat:[],
+      date: new Date().toISOString()
+    });
+    DB.saveReqs(reqs);
+    document.getElementById('appealForm').reset();
+    renderMyRequests();
+    toast('Заявка отправлена на рассмотрение', 'success');
   });
 
-  document.getElementById('postSubmit').addEventListener('click', async () => {
-    const session = DB.getSession();
-    if(!session) return;
-    const title = document.getElementById('postTitle').value.trim();
-    const body = document.getElementById('postBody').value.trim();
-    if(!title || !body) return;
-    const res = await DB.createPost(title, body, session.login);
-    if(res.error){ alert(res.error); return; }
-    document.getElementById('postTitle').value = '';
-    document.getElementById('postBody').value = '';
-    await renderForum();
-    await renderStats();
-    await renderRecent();
-  });
+  function openAuthModal(mode){
+    const backdrop = document.getElementById('modalBackdrop');
+    const box = document.getElementById('modalBox');
+    box.classList.remove('wide');
+    if(mode === 'login'){
+      box.innerHTML = `
+        <button class="close" id="mClose">✕</button>
+        <h2>Вход</h2>
+        <p class="sub">Войдите по никнейму и паролю или зарегистрируйтесь.</p>
+        <div class="f-row"><label>Никнейм</label><input id="aLogin" type="text" placeholder="Ваш ник"></div>
+        <div class="f-row"><label>Пароль</label><input id="aPass" type="password" placeholder="Пароль"></div>
+        <div class="modal-error" id="aErr"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="aSubmit" style="flex:1">Войти</button>
+          <button class="btn btn-ghost" id="aSwitch">Регистрация</button>
+        </div>
+      `;
+      document.getElementById('aSubmit').onclick = () => {
+        const login = document.getElementById('aLogin').value.trim();
+        const pass = document.getElementById('aPass').value;
+        const err = document.getElementById('aErr');
+        err.textContent = '';
+        if(!login || !pass){ err.textContent = 'Заполните все поля'; return; }
+        const users = DB.getUsers();
+        const u = users.find(x => x.login === login && x.password === pass);
+        if(!u){ err.textContent = 'Неверный ник или пароль'; return; }
+        DB.saveSession({login: u.login});
+        backdrop.classList.remove('open');
+        renderHeader(); renderFormState(); renderMyRequests();
+        toast('Добро пожаловать, ' + u.login, 'success');
+      };
+      document.getElementById('aSwitch').onclick = () => openAuthModal('register');
+    } else {
+      box.innerHTML = `
+        <button class="close" id="mClose">✕</button>
+        <h2>Регистрация</h2>
+        <p class="sub">Создайте аккаунт, чтобы подавать заявки на разбан.</p>
+        <div class="f-row"><label>Никнейм</label><input id="aLogin" type="text" placeholder="Минимум 3 символа"></div>
+        <div class="f-row"><label>Пароль</label><input id="aPass" type="password" placeholder="Минимум 4 символа"></div>
+        <div class="f-row"><label>Повторите пароль</label><input id="aPass2" type="password" placeholder="Ещё раз"></div>
+        <div class="modal-error" id="aErr"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="aSubmit" style="flex:1">Создать</button>
+          <button class="btn btn-ghost" id="aSwitch">Вход</button>
+        </div>
+      `;
+      document.getElementById('aSubmit').onclick = () => {
+        const login = document.getElementById('aLogin').value.trim();
+        const pass = document.getElementById('aPass').value;
+        const pass2 = document.getElementById('aPass2').value;
+        const err = document.getElementById('aErr');
+        err.textContent = '';
+        if(login.length < 3){ err.textContent = 'Ник минимум 3 символа'; return; }
+        if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
+        if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
+        const users = DB.getUsers();
+        if(users.find(u => u.login === login)){ err.textContent = 'Ник занят'; return; }
+        users.push({login, password:pass, role:'player'});
+        DB.saveUsers(users);
+        DB.saveSession({login});
+        backdrop.classList.remove('open');
+        renderHeader(); renderFormState(); renderMyRequests();
+        toast('Аккаунт создан', 'success');
+      };
+      document.getElementById('aSwitch').onclick = () => openAuthModal('login');
+    }
+    document.getElementById('mClose').onclick = () => backdrop.classList.remove('open');
+    backdrop.classList.add('open');
+  }
 
-  document.getElementById('modalBackdrop').addEventListener('click', (e) => {
-    if(e.target.id === 'modalBackdrop') e.target.classList.remove('open');
-  });
+  function openAdminPanel(){
+    const user = currentUser();
+    if(!user || !['leader','tech'].includes(user.role)) return;
+    const backdrop = document.getElementById('modalBackdrop');
+    const box = document.getElementById('modalBox');
+    box.classList.add('wide');
+    box.innerHTML = `
+      <button class="close" id="mClose">✕</button>
+      <h2>Админ-панель</h2>
+      <p class="sub">Управление ролями и рассмотрение заявок.</p>
+      <div class="tabs">
+        ${user.role === 'leader' ? `<button class="tab active" data-tab="roles">👥 Управление ролями</button>` : ''}
+        <button class="tab ${user.role !== 'leader' ? 'active' : ''}" data-tab="requests">📋 Рассмотрение заявок</button>
+        <button class="btn btn-ghost btn-sm" id="refreshAdmin" style="margin-left:auto">🔄 Обновить</button>
+      </div>
+      <div id="tabContent"></div>
+    `;
+    document.getElementById('mClose').onclick = () => { backdrop.classList.remove('open'); box.classList.remove('wide'); };
+    backdrop.classList.add('open');
+    const tabs = box.querySelectorAll('.tab');
+    tabs.forEach(t => t.onclick = () => {
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      if(t.dataset.tab === 'roles') renderAdminRoles();
+      else renderAdminRequests();
+    });
+    document.getElementById('refreshAdmin').onclick = () => {
+      const active = box.querySelector('.tab.active')?.dataset.tab || 'requests';
+      if(active === 'roles') renderAdminRoles(); else renderAdminRequests();
+      toast('Список обновлён');
+    };
+    if(user.role === 'leader') renderAdminRoles();
+    else renderAdminRequests();
+  }
 
-  renderRules();
-  renderAuth();
-  renderStats();
-  renderRecent();
-  renderForum();
+  function renderAdminRoles(){
+    const cont = document.getElementById('tabContent');
+    const users = DB.getUsers();
+    cont.innerHTML = `
+      <div class="panel" style="margin-bottom:14px">
+        <div class="panel-title" style="font-size:14px">Выдать роль по логину</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <input id="grantLogin" type="text" placeholder="Логин игрока" style="flex:1;min-width:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#08111f;color:var(--text)">
+          <select id="grantRole" style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0e1a2e;color:var(--text)">
+            ${ROLES.map(r=>`<option value="${r.id}">${r.name}</option>`).join('')}
+          </select>
+          <button class="btn btn-cyan btn-sm" id="grantBtn">Выдать роль</button>
+        </div>
+        <div class="modal-error" id="grantErr"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="font-size:14px">Пользователи (${users.length})</div>
+        <div id="userList" style="margin-top:10px"></div>
+      </div>
+    `;
+    document.getElementById('grantBtn').onclick = () => {
+      const login = document.getElementById('grantLogin').value.trim();
+      const role = document.getElementById('grantRole').value;
+      const err = document.getElementById('grantErr');
+      err.textContent = '';
+      if(login.length < 2){ err.textContent = 'Введите логин'; return; }
+      const list = DB.getUsers();
+      let u = list.find(x => x.login === login);
+      if(!u){
+        list.push({login, password:'', role});
+        DB.saveUsers(list);
+        toast('Логин создан с ролью ' + ROLE_BY_ID[role].name, 'success');
+      } else {
+        if(u.login === SUPER_ADMIN_LOGIN){ err.textContent = 'Нельзя изменить роль супер-админа'; return; }
+        u.role = role;
+        DB.saveUsers(list);
+        toast('Роль обновлена', 'success');
+      }
+      renderAdminRoles(); renderHeader();
+    };
+    const listEl = document.getElementById('userList');
+    listEl.innerHTML = users.map(u => `
+      <div class="admin-user-row">
+        ${avatarHtml(u.login, 'cm-ava')}
+        <span class="name">${esc(u.login)}</span>
+        ${roleBadge(u.role)}
+        <div class="actions">
+          <select data-user="${esc(u.login)}">
+            ${ROLES.map(r=>`<option value="${r.id}" ${r.id===u.role?'selected':''}>${r.name}</option>`).join('')}
+          </select>
+          <button class="btn btn-cyan btn-sm" data-save="${esc(u.login)}">Сохранить</button>
+        </div>
+      </div>
+    `).join('');
+    listEl.querySelectorAll('[data-save]').forEach(btn => {
+      btn.onclick = () => {
+        const login = btn.dataset.save;
+        const sel = listEl.querySelector(`select[data-user="${CSS.escape(login)}"]`);
+        const role = sel.value;
+        if(login === SUPER_ADMIN_LOGIN){ toast('Нельзя изменить супер-админа', 'error'); return; }
+        const list = DB.getUsers();
+        const u = list.find(x => x.login === login);
+        if(u){ u.role = role; DB.saveUsers(list); toast('Роль сохранена', 'success'); renderAdminRoles(); renderHeader(); }
+      };
+    });
+  }
+
+  function renderAdminRequests(filter){
+    filter = filter || 'all';
+    const cont = document.getElementById('tabContent');
+    if(!cont) return;
+    const all = DB.getReqs().sort((a,b)=>b.id-a.id);
+    const filtered = filter === 'all' ? all : all.filter(r => r.status === filter);
+    cont.innerHTML = `
+      <div class="filters">
+        <button class="filter-btn ${filter==='all'?'active':''}" data-f="all">Все (${all.length})</button>
+        <button class="filter-btn ${filter==='pending'?'active':''}" data-f="pending">На рассмотрении (${all.filter(r=>r.status==='pending' && !r.assignedTo).length})</button>
+        <button class="filter-btn ${filter==='approved'?'active':''}" data-f="approved">Одобрено (${all.filter(r=>r.status==='approved').length})</button>
+        <button class="filter-btn ${filter==='rejected'?'active':''}" data-f="rejected">Отклонено (${all.filter(r=>r.status==='rejected').length})</button>
+      </div>
+      <div id="adminReqList"></div>
+    `;
+    cont.querySelectorAll('.filter-btn').forEach(b => b.onclick = () => renderAdminRequests(b.dataset.f));
+    const listEl = document.getElementById('adminReqList');
+    let toShow = filtered;
+    if(filter === 'pending'){
+      toShow = filtered.filter(r => !r.assignedTo);
+    }
+    if(!toShow.length){
+      listEl.innerHTML = '<div class="req-row" style="color:var(--muted);text-align:center;padding:20px">Заявок нет.</div>';
+    } else {
+      listEl.innerHTML = toShow.map(r => renderReqCard(r, 'admin')).join('');
+      bindAdminActions(listEl);
+    }
+  }
+
+  ensureSuperAdmin();
+  renderHeader();
+  renderFormState();
+  renderMyRequests();
+
+  document.getElementById('modalBackdrop').addEventListener('click', e => {
+    if(e.target.id === 'modalBackdrop'){
+      e.target.classList.remove('open');
+      document.getElementById('modalBox').classList.remove('wide');
+    }
+  });
+  document.getElementById('chatWindow').addEventListener('click', e => {
+    if(e.target.id === 'chatWindow') closeChatWindow();
+  });
 })();
 </script>
 
