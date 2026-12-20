@@ -532,4 +532,171 @@ function renderRecent(){
   }
   el.innerHTML = posts.map(p => `
     <div class="side-item">
-      <div class="avatar small">${p
+      <div class="avatar small">${p.author[0].toUpperCase()}</div>
+      <div>
+        <div class="side-title">${p.title}</div>
+        <div class="side-meta">${p.author} · ${p.date}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderForum(){
+  const posts = DB.getPosts().slice().reverse();
+  const el = document.getElementById('forumPosts');
+  if(!posts.length){
+    el.innerHTML = '<div class="empty">Тем пока нет. Создайте первую!</div>';
+  } else {
+    el.innerHTML = posts.map(p => `
+      <div class="post">
+        <div class="post-header">
+          <div class="avatar small">${p.author[0].toUpperCase()}</div>
+          <span class="post-author">${p.author}</span>
+          <span class="post-date">${p.date}</span>
+        </div>
+        <div class="post-title">${p.title}</div>
+        <div class="post-body">${p.body}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('postForm').style.display = DB.getSession() ? 'block' : 'none';
+}
+
+function renderAuth(){
+  const area = document.getElementById('authArea');
+  const session = DB.getSession();
+  if(session){
+    area.innerHTML = `
+      <div class="user-badge">
+        <div class="avatar small">${session.login[0].toUpperCase()}</div>
+        <span>${session.login}</span>
+      </div>
+      <button class="btn btn-danger" id="logoutBtn">Выйти</button>
+    `;
+    document.getElementById('logoutBtn').onclick = () => {
+      DB.clearSession();
+      renderAuth();
+      renderForum();
+    };
+  } else {
+    area.innerHTML = `
+      <button class="btn" id="loginBtn">Вход</button>
+      <button class="btn btn-primary" id="regBtn">Регистрация</button>
+    `;
+    document.getElementById('loginBtn').onclick = () => openModal('login');
+    document.getElementById('regBtn').onclick = () => openModal('register');
+  }
+}
+
+function openModal(type){
+  const backdrop = document.getElementById('modalBackdrop');
+  const box = document.getElementById('modalBox');
+  if(type === 'login'){
+    box.innerHTML = `
+      <h2>Вход</h2>
+      <label>Логин</label>
+      <input type="text" id="loginInput" placeholder="Ваш логин">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="Пароль">
+      <div class="modal-error" id="modalError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalSubmit">Войти</button>
+      </div>
+    `;
+    document.getElementById('modalSubmit').onclick = () => {
+      const login = document.getElementById('loginInput').value.trim();
+      const pass = document.getElementById('passInput').value;
+      const users = DB.getUsers();
+      const user = users.find(u => u.login === login && u.pass === pass);
+      if(!user){
+        document.getElementById('modalError').textContent = 'Неверный логин или пароль';
+        return;
+      }
+      DB.saveSession({login: user.login});
+      backdrop.classList.remove('open');
+      renderAuth();
+      renderForum();
+    };
+  } else {
+    box.innerHTML = `
+      <h2>Регистрация</h2>
+      <label>Логин</label>
+      <input type="text" id="loginInput" placeholder="Придумайте логин">
+      <label>Пароль</label>
+      <input type="password" id="passInput" placeholder="Пароль">
+      <label>Повторите пароль</label>
+      <input type="password" id="passInput2" placeholder="Ещё раз">
+      <div class="modal-error" id="modalError"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalSubmit">Создать</button>
+      </div>
+    `;
+    document.getElementById('modalSubmit').onclick = () => {
+      const login = document.getElementById('loginInput').value.trim();
+      const pass = document.getElementById('passInput').value;
+      const pass2 = document.getElementById('passInput2').value;
+      const err = document.getElementById('modalError');
+      if(login.length < 3){ err.textContent = 'Логин минимум 3 символа'; return; }
+      if(pass.length < 4){ err.textContent = 'Пароль минимум 4 символа'; return; }
+      if(pass !== pass2){ err.textContent = 'Пароли не совпадают'; return; }
+      const users = DB.getUsers();
+      if(users.find(u => u.login === login)){ err.textContent = 'Логин занят'; return; }
+      users.push({login, pass});
+      DB.saveUsers(users);
+      DB.saveSession({login});
+      backdrop.classList.remove('open');
+      renderAuth();
+      renderStats();
+      renderForum();
+    };
+  }
+  document.getElementById('modalCancel').onclick = () => backdrop.classList.remove('open');
+  backdrop.classList.add('open');
+}
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.onclick = () => {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    const page = link.dataset.page;
+    document.getElementById('page-home').style.display = page === 'home' ? 'block' : 'none';
+    document.getElementById('page-forum').style.display = page === 'forum' ? 'block' : 'none';
+    document.getElementById('page-forum').classList.toggle('active', page === 'forum');
+    if(page === 'forum') renderForum();
+  };
+});
+
+document.getElementById('postSubmit').onclick = () => {
+  const session = DB.getSession();
+  if(!session) return;
+  const title = document.getElementById('postTitle').value.trim();
+  const body = document.getElementById('postBody').value.trim();
+  if(!title || !body) return;
+  const posts = DB.getPosts();
+  posts.push({
+    title, body, author: session.login,
+    date: new Date().toLocaleString('ru-RU')
+  });
+  DB.savePosts(posts);
+  document.getElementById('postTitle').value = '';
+  document.getElementById('postBody').value = '';
+  renderForum();
+  renderStats();
+  renderRecent();
+};
+
+document.getElementById('modalBackdrop').onclick = (e) => {
+  if(e.target.id === 'modalBackdrop') e.target.classList.remove('open');
+};
+
+renderRules();
+renderAuth();
+renderStats();
+renderRecent();
+renderForum();
+</script>
+
+</body>
+</html>
